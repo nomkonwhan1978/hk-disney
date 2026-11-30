@@ -2931,19 +2931,31 @@
         <span style="font-size:11px; font-weight:800; background:#ffedd5; color:#c2410c; padding:3px 9px; border-radius:10px;">🧧 ทริปปีใหม่ 2027</span>
       </div>
 
-      <!-- Stamp Passport Bar -->
+      <!-- Stamp Passport Bar (Collapsible Dropdown) -->
       <div class="temple-passport-bar">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <div style="font-size:12.5px; font-weight:800; color:#9a3412; display:flex; align-items:center; gap:6px;">
-            <span>🧧</span> <span>พาสปอร์ตมูเตลู 8 วัดดังฮ่องกง 2027</span>
+        <div onclick="toggleTemplePassport()" style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; user-select:none;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:18px;">🧧</span>
+            <div>
+              <div style="font-size:13px; font-weight:900; color:#9a3412;">พาสปอร์ตมูเตลู 8 วัดดังฮ่องกง 2027</div>
+              <div style="font-size:10.5px; color:#c2410c; font-weight:700;">สะสมตราประทับ & คำอวยพรมงคล</div>
+            </div>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
-            <span id="templeStampCountBadge" style="font-size:11px; font-weight:800; background:#ea580c; color:#ffffff; padding:2px 8px; border-radius:10px;">0 / 8 วัด</span>
-            <button onclick="resetTempleStamps()" title="รีเซ็ตพาสปอร์ตสะสมใหม่" style="background:#fee2e2; border:1px solid #fca5a5; color:#b91c1c; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:8px; cursor:pointer;">🔄 รีเซ็ต</button>
+            <span id="templeStampCountBadge" style="font-size:11px; font-weight:800; background:#ea580c; color:#ffffff; padding:2.5px 8px; border-radius:10px;">0 / 8 วัด</span>
+            <span id="templePassportChevron" style="font-size:11px; font-weight:800; background:#fed7aa; color:#9a3412; padding:3px 8px; border-radius:8px;">▼ กางดู</span>
+            <button onclick="event.stopPropagation(); resetTempleStamps();" title="รีเซ็ตพาสปอร์ตสะสมใหม่" style="background:#fee2e2; border:1px solid #fca5a5; color:#b91c1c; font-size:10.5px; font-weight:700; padding:2.5px 7px; border-radius:8px; cursor:pointer;">🔄 รีเซ็ต</button>
           </div>
         </div>
-        <div id="templeStampsRow" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch; scrollbar-width:none;">
-          <!-- Rendered dynamically by renderTempleStamps() -->
+
+        <div id="templePassportBody" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed #fdba74;">
+          <div style="font-size:11px; color:#9a3412; font-weight:700; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span>แตะที่เหรียญแต่ละวัดเพื่อเปิดพิธีมูเตลู:</span>
+            <span style="font-size:10px; opacity:0.8;">(สะสมครบรับโชคตลอดปี)</span>
+          </div>
+          <div id="templeStampsRow" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch; scrollbar-width:none;">
+            <!-- Rendered dynamically by renderTempleStamps() -->
+          </div>
         </div>
       </div>
       
@@ -7376,6 +7388,7 @@ let isNavigatingBack = false;
 function openTempleModal() {
   document.getElementById('templeModal').classList.add('active');
   pushModalHistory('templeModal');
+  renderTempleStamps();
 }
 
 function closeTempleModal() {
@@ -7686,6 +7699,20 @@ function toggleTempleAccordion(key) {
     }
   } else {
     currentOpenTemple = null;
+  }
+}
+
+function toggleTemplePassport() {
+  const body = document.getElementById('templePassportBody');
+  const chevron = document.getElementById('templePassportChevron');
+  if (!body) return;
+  if (body.style.display === 'none' || body.style.display === '') {
+    body.style.display = 'block';
+    if (chevron) chevron.innerHTML = '▲ พับเก็บ';
+    renderTempleStamps();
+  } else {
+    body.style.display = 'none';
+    if (chevron) chevron.innerHTML = '▼ กางดู';
   }
 }
 
@@ -8779,6 +8806,12 @@ async function deleteExpenseItem(id) {
     loadAndRenderExpenses();
   }
 }
+
+// Initial render calls
+try {
+  renderTempleStamps();
+  loadAndRenderExpenses();
+} catch(e) {}
 </script>
 </body>
 </html>
