@@ -574,7 +574,7 @@
 
   .home-hero-title {
     background: #ffffff;
-    padding: 18px 16px 12px;
+    padding: 12px 16px 10px;
     text-align: center;
     border-bottom: 1px solid #f1f5f9;
   }
@@ -596,8 +596,8 @@
   .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    padding: 14px 14px 20px;
+    gap: 10px;
+    padding: 10px 14px 10px;
     max-width: 540px;
     margin: 0 auto;
   }
@@ -606,7 +606,7 @@
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 18px;
-    padding: 16px 12px;
+    padding: 12px 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1397,6 +1397,202 @@
   border-color: #059669;
   color: #ffffff;
 }
+
+/* === RETRO FAMILY ARCADE 7-IN-1 CSS === */
+#arcadeModal.fullscreen-view {
+  background: #0f172a;
+  color: #f8fafc;
+}
+#arcadeModal .fullscreen-header {
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid #334155;
+  color: #f8fafc;
+}
+#arcadeModal .fullscreen-back-btn {
+  background: #1e293b;
+  border-color: #475569;
+  color: #f8fafc;
+}
+.arcade-btn-pill {
+  background: #1e293b;
+  border: 1px solid #475569;
+  color: #fef08a;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.arcade-btn-pill:active {
+  transform: scale(0.95);
+}
+.arcade-cartridge-card {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1.5px solid #334155;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s;
+}
+.arcade-cartridge-card:active {
+  transform: scale(0.98);
+  border-color: #facc15;
+}
+.arcade-stat-pill {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.arcade-stat-pill.high { color: #fef08a; border-color: rgba(250,204,21,0.3); }
+.arcade-stat-pill.low { color: #93c5fd; border-color: rgba(147,197,253,0.3); }
+
+/* Console Screen & Controls */
+.arcade-bezel {
+  background: #334155;
+  border: 3px solid #475569;
+  border-radius: 16px;
+  padding: 8px;
+  max-width: 340px;
+  margin: 0 auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.15);
+  position: relative;
+}
+#arcadeCanvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 300 / 320;
+  background: #020617;
+  border-radius: 10px;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.arcade-canvas-overlay {
+  position: absolute;
+  inset: 8px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(4px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  z-index: 10;
+}
+.arcade-canvas-overlay.active {
+  display: flex;
+}
+.arcade-controller-deck {
+  max-width: 340px;
+  margin: 12px auto 0;
+  background: #e2e8f0;
+  border: 3px solid #94a3b8;
+  border-radius: 20px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 0 #64748b;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  grid-template-rows: repeat(3, 34px);
+  gap: 2px;
+}
+.dpad-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #020617;
+  touch-action: none;
+  user-select: none;
+}
+.dpad-btn:active, .dpad-btn.pressed {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #020617;
+  background: #334155;
+}
+.ab-cluster {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+.retro-action-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ef4444 0%, #b91c1c 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  border: 2px solid #7f1d1d;
+  box-shadow: 0 4px 0 #7f1d1d;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+}
+.retro-action-btn:active, .retro-action-btn.pressed {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #7f1d1d;
+}
+.retro-meta-btn {
+  background: #475569;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #1e293b;
+}
+.retro-meta-btn:active {
+  transform: translateY(1px);
+}
+.runner-char-chip {
+  background: #1e293b;
+  border: 1.5px solid #334155;
+  color: #cbd5e1;
+  border-radius: 12px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.runner-char-chip.active {
+  background: #facc15;
+  border-color: #eab308;
+  color: #0f172a;
+}
+
 </style>
 </head>
 <body>
@@ -1495,6 +1691,21 @@
         <div class="card-action-link" style="color:#dc2626;">[เบอร์โทร & ป้ายจีน ➔]</div>
       </div>
 
+    </div>
+
+
+    <!-- Slim Arcade Pill Banner (Under 6 Sub Cards) -->
+    <div style="max-width:540px; margin:0 auto 14px; padding:0 14px;">
+      <div id="homeArcadeSlimPill" onclick="openArcadeModal()" style="background:linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); border:1.5px solid #4f46e5; border-radius:14px; padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; box-shadow:0 4px 12px rgba(49, 46, 129, 0.22); transition:transform 0.15s;">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+          <span style="font-size:19px; flex-shrink:0;">🕹️</span>
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:12px; font-weight:800; color:#fef08a; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">พักเบรกเล่นเกมส์ Retro (7 เกมส์ Family)</div>
+            <div id="homeArcadeSubtext" style="font-size:10px; color:#c7d2fe; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">งู • ดาวตก • วิ่งกระโดด • รถแข่ง • ยานอวกาศ • ตีอิฐ • เตอติส</div>
+          </div>
+        </div>
+        <span style="font-size:11px; font-weight:900; background:#facc15; color:#1e1b4b; padding:4px 10px; border-radius:10px; white-space:nowrap; flex-shrink:0;">เล่นเลย ➔</span>
+      </div>
     </div>
 
     <!-- Safari Bottom Bar Simulation -->
@@ -4494,6 +4705,154 @@
     <button style="position:absolute; top:-12px; right:-12px; background:#ffffff; border:none; border-radius:50%; width:32px; height:32px; font-size:16px; font-weight:900; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.3);" onclick="closeFullPhoto()">✕</button>
   </div>
 </div>
+
+  <!-- =====================================================================
+       RETRO FAMILY ARCADE MODAL (7-IN-1 CARTRIDGE)
+       ===================================================================== -->
+  <div id="arcadeModal" class="fullscreen-view">
+    <div class="fullscreen-header" style="gap:6px;">
+      <button class="fullscreen-back-btn" style="white-space:nowrap; padding:6px 10px; font-size:12px; flex-shrink:0;" onclick="closeArcadeModal()">
+        <span>←</span> <span>หน้าหลัก</span>
+      </button>
+      <div style="font-size:12.5px; font-weight:900; color:#facc15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🕹️ 7-in-1</div>
+      <div style="display:flex; gap:5px; flex-shrink:0;">
+        <button id="arcadeMuteBtn" class="arcade-btn-pill" style="white-space:nowrap;" onclick="toggleArcadeMute()">🔊</button>
+        <button id="arcadeHeaderPlayerBtn" class="arcade-btn-pill" style="white-space:nowrap; max-width:95px; overflow:hidden; text-overflow:ellipsis;" onclick="showArcadePlayerSetup()">👤 ชื่อ</button>
+      </div>
+    </div>
+
+    <div class="fullscreen-container" style="padding:12px 14px 36px;">
+
+      <!-- 1. FIRST-TIME / EDIT PLAYER NAME SETUP -->
+      <div id="arcadeSetupScreen" style="display:none; max-width:420px; margin:20px auto; background:#1e293b; border:2px solid #4f46e5; border-radius:20px; padding:22px 18px; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,0.4);">
+        <div style="font-size:44px; margin-bottom:8px;">🎮</div>
+        <div style="font-size:18px; font-weight:900; color:#fef08a; margin-bottom:4px;">Family Arcade 7-in-1</div>
+        <div style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:16px;">
+          ตั้งชื่อผู้เล่นของคุณ เพื่อบันทึกสถิติ <b>คะแนนสูงสุด</b> และ <b>คะแนนต่ำสุด</b> ส่วนตัวในทุกเกมส์!
+        </div>
+        <input type="text" id="arcadePlayerInput" maxlength="20" onkeydown="if(event.key==='Enter') saveArcadePlayerName()" placeholder="พิมพ์ชื่อเล่นของคุณ (เช่น พ่อ, แม่, ฟ้า)..." style="width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px; border:2px solid #6366f1; background:#0f172a; color:#ffffff; font-size:15px; font-weight:700; text-align:center; outline:none; margin-bottom:12px;">
+        
+        <div id="arcadeRecentPlayersRow" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:14px;">
+          <!-- Previous player chips rendered dynamically -->
+        </div>
+
+        <button onclick="saveArcadePlayerName()" style="width:100%; padding:12px; background:linear-gradient(135deg, #facc15 0%, #eab308 100%); color:#0f172a; border:none; border-radius:12px; font-size:14px; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(250,204,21,0.3);">
+          ▶️ บันทึกชื่อ & เข้าสู่ตลับเกมส์
+        </button>
+      </div>
+
+      <!-- 2. 7-IN-1 CARTRIDGE GAME MENU -->
+      <div id="arcadeMenuScreen" style="display:none; max-width:460px; margin:0 auto;">
+        <!-- Player Stats Banner -->
+        <div style="background:linear-gradient(135deg, #312e81 0%, #1e1b4b 100%); border:1.5px solid #4f46e5; border-radius:16px; padding:12px 14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:11px; color:#c7d2fe; font-weight:700;">ผู้เล่นปัจจุบัน</div>
+            <div style="font-size:16px; font-weight:900; color:#fef08a; display:flex; align-items:center; gap:6px;">
+              <span>👾</span> <span id="arcadePlayerLabel">-</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div id="arcadeTotalPlaysLabel" style="font-size:11.5px; font-weight:800; color:#e0e7ff;">เล่นรวม 0 ครั้ง</div>
+            <button onclick="showArcadePlayerSetup()" style="margin-top:4px; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.25); color:#ffffff; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:8px; cursor:pointer;">✏️ เปลี่ยนชื่อผู้เล่น</button>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:800; color:#94a3b8; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+          <span>เลือกตลับเกมส์ (7 เกมส์คลาสสิก)</span>
+          <span style="font-size:10.5px; color:#facc15;">ออฟไลน์ 100%</span>
+        </div>
+
+        <div id="arcadeGameListContainer">
+          <!-- Rendered dynamically by renderArcadeMenu() -->
+        </div>
+      </div>
+
+      <!-- 3. ACTIVE GAME CONSOLE SCREEN -->
+      <div id="arcadePlayScreen" style="display:none; max-width:360px; margin:0 auto;">
+        <!-- Top Game HUD -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <button onclick="backToArcadeMenu()" style="background:#1e293b; border:1px solid #475569; color:#f8fafc; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:10px; cursor:pointer;">◀ เปลี่ยนเกมส์</button>
+          <div id="arcadeActiveTitle" style="font-size:13.5px; font-weight:900; color:#fef08a;">-</div>
+        </div>
+
+        <!-- Score + Personal High & Low HUD -->
+        <div style="background:#1e293b; border:1px solid #334155; border-radius:12px; padding:7px 10px; margin-bottom:8px; display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; text-align:center;">
+          <div>
+            <div style="font-size:9.5px; color:#94a3b8; font-weight:700;">คะแนน</div>
+            <div id="arcadeHudScore" style="font-size:13.5px; font-weight:900; color:#ffffff;">0</div>
+          </div>
+          <div>
+            <div style="font-size:9.5px; color:#fde047; font-weight:700;">🏆 สูงสุด</div>
+            <div id="arcadeHudHigh" style="font-size:13.5px; font-weight:900; color:#fef08a;">-</div>
+          </div>
+          <div>
+            <div style="font-size:9.5px; color:#93c5fd; font-weight:700;">📉 ต่ำสุด</div>
+            <div id="arcadeHudLow" style="font-size:13.5px; font-weight:900; color:#bfdbfe;">-</div>
+          </div>
+          <div>
+            <div id="arcadeHudExtraLabel" style="font-size:9.5px; color:#fca5a5; font-weight:700;">❤️ ชีวิต</div>
+            <div id="arcadeHudExtraVal" style="font-size:13.5px; font-weight:900; color:#fecaca;">3</div>
+          </div>
+        </div>
+
+        <!-- Animal Character Selector (Visible only in Runner game) -->
+        <div id="arcadeRunnerCharRow" style="display:none; justify-content:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+          <button class="runner-char-chip active" onclick="selectRunnerChar('🐼', this)">🐼 แพนด้า</button>
+          <button class="runner-char-chip" onclick="selectRunnerChar('🐰', this)">🐰 กระต่าย</button>
+          <button class="runner-char-chip" onclick="selectRunnerChar('🦊', this)">🦊 จิ้งจอก</button>
+          <button class="runner-char-chip" onclick="selectRunnerChar('🐱', this)">🐱 แมวเหมียว</button>
+        </div>
+
+        <!-- Retro CRT Canvas Bezel -->
+        <div class="arcade-bezel">
+          <canvas id="arcadeCanvas" width="300" height="320"></canvas>
+          <div id="arcadeCanvasOverlay" class="arcade-canvas-overlay">
+            <div id="arcadeOverlayContent"></div>
+          </div>
+        </div>
+
+        <!-- Famicom Handheld Controller -->
+        <div class="arcade-controller-deck">
+          <!-- Left Cross D-Pad -->
+          <div class="dpad-grid">
+            <div></div>
+            <button class="dpad-btn" data-dir="up" ontouchstart="arcadeInputStart('up', event)" ontouchend="arcadeInputEnd('up', event)" onmousedown="arcadeInputStart('up', event)" onmouseup="arcadeInputEnd('up', event)">▲</button>
+            <div></div>
+            <button class="dpad-btn" data-dir="left" ontouchstart="arcadeInputStart('left', event)" ontouchend="arcadeInputEnd('left', event)" onmousedown="arcadeInputStart('left', event)" onmouseup="arcadeInputEnd('left', event)">◀</button>
+            <div style="background:#0f172a; border-radius:4px;"></div>
+            <button class="dpad-btn" data-dir="right" ontouchstart="arcadeInputStart('right', event)" ontouchend="arcadeInputEnd('right', event)" onmousedown="arcadeInputStart('right', event)" onmouseup="arcadeInputEnd('right', event)">▶</button>
+            <div></div>
+            <button class="dpad-btn" data-dir="down" ontouchstart="arcadeInputStart('down', event)" ontouchend="arcadeInputEnd('down', event)" onmousedown="arcadeInputStart('down', event)" onmouseup="arcadeInputEnd('down', event)">▼</button>
+            <div></div>
+          </div>
+
+          <!-- Center Start/Pause -->
+          <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+            <div style="font-size:8.5px; font-weight:900; color:#475569; letter-spacing:0.8px;">FAMILY</div>
+            <button class="retro-meta-btn" onclick="toggleArcadePause()">⏸️ พัก</button>
+            <button class="retro-meta-btn" onclick="restartArcadeGame()">🔄 ใหม่</button>
+          </div>
+
+          <!-- Right B / A Buttons -->
+          <div class="ab-cluster">
+            <div style="text-align:center;">
+              <button class="retro-action-btn" data-dir="b" ontouchstart="arcadeInputStart('b', event)" ontouchend="arcadeInputEnd('b', event)" onmousedown="arcadeInputStart('b', event)" onmouseup="arcadeInputEnd('b', event)">B</button>
+              <div style="font-size:9px; font-weight:900; color:#475569; margin-top:2px;" id="arcadeBtnBLabel">B</div>
+            </div>
+            <div style="text-align:center; margin-bottom:10px;">
+              <button class="retro-action-btn" data-dir="a" ontouchstart="arcadeInputStart('a', event)" ontouchend="arcadeInputEnd('a', event)" onmousedown="arcadeInputStart('a', event)" onmouseup="arcadeInputEnd('a', event)">A</button>
+              <div style="font-size:9px; font-weight:900; color:#475569; margin-top:2px;" id="arcadeBtnALabel">A</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="arcadeControlHint" style="text-align:center; font-size:11px; color:#94a3b8; margin-top:8px; font-weight:600;">
+          -
+        </div>
+      </div>
+
+    </div>
+  </div>
 
 <div id="templeRitualOverlay" class="ritual-overlay" onclick="closeTempleRitual()">
   <div class="ritual-box" onclick="event.stopPropagation()">
@@ -7515,6 +7874,11 @@ window.addEventListener('popstate', (e) => {
   if (em && em.classList.contains('active')) {
     em.classList.remove('active');
   }
+  const am = document.getElementById('arcadeModal');
+  if (am && am.classList.contains('active')) {
+    stopArcadeLoop();
+    am.classList.remove('active');
+  }
 
   // 4. Close Park Guide Screen
   const park = document.getElementById('parkGuideScreen');
@@ -7806,17 +8170,26 @@ let drumHitCounter = 0;
 let ribbonKnotStep = 0;
 let bridgeWalkStep = 0;
 let caiShenSwipeStep = 0;
-let echoHoldTimer = null;
+let ritualBusyFlag = false;
+
+function playTempleChime(freq = 660, duration = 0.12) {
+  try {
+    if (window.playRetroSound) {
+      window.playRetroSound('chime', freq, duration);
+    }
+  } catch(e) {}
+}
 
 function openTempleRitual(ritualKey) {
   const overlay = document.getElementById('templeRitualOverlay');
   const content = document.getElementById('templeRitualContent');
   if (!overlay || !content) return;
+  ritualBusyFlag = false;
 
   // 1. วัดเจ้าแม่กวนอิม ฮองฮำ: ยืมเงิน & ซองอั่งเปา 888,000,000 HKD
   if (ritualKey === 'hunghom') {
     content.innerHTML = `
-      <div style="font-size:36px; margin-bottom:4px;">🪷</div>
+      <div onclick="openAngpaoEffect()" style="font-size:36px; margin-bottom:4px; cursor:pointer; display:inline-block;" title="แตะเพื่อเริ่มพิธี">🪷</div>
       <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:2px;">วัดเจ้าแม่กวนอิม ฮองฮำ</div>
       <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:14px;">พิธียืมเงินเจ้าแม่กวนอิม & รับอั่งเปาขวัญถุงมงคล 2027</div>
       
@@ -7832,16 +8205,16 @@ function openTempleRitual(ritualKey) {
   // 2. วัดหวังต้าเซียน: เซียมซีดิจิทัล & ตรวจจับการเขย่ามือถือจริง
   else if (ritualKey === 'wts_chim') {
     content.innerHTML = `
-      <div style="font-size:36px; margin-bottom:4px;">🎋</div>
+      <div onclick="shakeChimEffect()" style="font-size:36px; margin-bottom:4px; cursor:pointer; display:inline-block;" title="แตะกระบอกเซียมซีเพื่อเขย่า">🎋</div>
       <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:2px;">วัดหวังต้าเซียน (Wong Tai Sin)</div>
-      <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:12px;">เซียมซีนำโชคดิจิทัล 2027 (เขย่ามือถือจริงได้)</div>
+      <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:12px;">เซียมซีนำโชคดิจิทัล 2027 (แตะรูปหรือเขย่ามือถือจริงได้)</div>
       
       <div id="chimStage" style="background:#fffbeb; border:2px dashed #f59e0b; border-radius:18px; padding:22px 16px; margin-bottom:14px; text-align:center;">
-        <div id="chimCylinder" style="font-size:54px; margin-bottom:6px; display:inline-block; transition:transform 0.15s;">
+        <div id="chimCylinder" onclick="shakeChimEffect()" style="font-size:58px; margin-bottom:6px; display:inline-block; cursor:pointer; transition:transform 0.15s;" title="แตะเขย่ากระบอกเซียมซี">
           🎋
         </div>
         <div id="chimPromptText" style="font-size:12.5px; color:#78350f; font-weight:700; line-height:1.4;">
-          📱 ตั้งจิตอธิษฐาน แล้ว <b>"เขย่าโทรศัพท์ของคุณ"</b><br><span style="font-size:11px; opacity:0.85;">(หรือแตะปุ่มเขย่าด้านล่าง)</span>
+          📱 ตั้งจิตอธิษฐาน แล้ว <b>"แตะที่กระบอกหรือเขย่าโทรศัพท์"</b>
         </div>
         <button id="chimShakeBtn" class="temple-ritual-btn" style="margin-top:14px; background:#d97706;" onclick="shakeChimEffect()">
           <span>🎋</span> <span>แตะเขย่ากระบอกเซียมซี</span>
@@ -7857,15 +8230,15 @@ function openTempleRitual(ritualKey) {
   // วัดหวังต้าเซียน: ผูกด้ายแดงเฒ่าจันทรา
   else if (ritualKey === 'wts_redthread') {
     content.innerHTML = `
-      <div style="font-size:36px; margin-bottom:4px;">🎀</div>
+      <div onclick="completeTempleAction('wts_chim', 'จดจำท่าผูกด้ายแดงสำเร็จ ขอให้สมหวังในความรักและมิตรภาพ!')" style="font-size:36px; margin-bottom:4px; cursor:pointer; display:inline-block;">🎀</div>
       <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:2px;">วิธีผูกด้ายแดงเฒ่าจันทรา (เทพหยุกลก)</div>
       <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:14px;">ท่าประสานนิ้ว 4 สเต็ปขอพรคู่ครอง & มิตรภาพที่ดี</div>
       
       <div style="text-align:left; background:#fff1f2; border:1px solid #fecdd3; border-radius:14px; padding:12px 14px; font-size:12px; line-height:1.6; color:#9f1239;">
-        <div style="margin-bottom:6px;"><b>1. กางมือทั้งสองข้าง:</b> นิ้วโป้งกดที่ปลายนิ้วนางทั้งสองข้าง</div>
-        <div style="margin-bottom:6px;"><b>2. เกี่ยวปลายนิ้ว:</b> ใช้นิ้วก้อยสอดเกี่ยวกับนิ้วกลางฝั่งตรงข้าม</div>
-        <div style="margin-bottom:6px;"><b>3. หนีบด้ายแดง:</b> นำด้ายแดงที่ได้รับสอดระหว่างนิ้วชี้และนิ้วโป้ง</div>
-        <div><b>4. คำอธิษฐาน:</b> ไหว้บอกชื่อ-สกุล สเปกที่ปรารถนา แล้วเดินไปผูกด้ายแดงที่รูปปั้น</div>
+        <div onclick="this.style.opacity='0.6'; playTempleChime(520,0.08);" style="margin-bottom:6px; cursor:pointer;"><b>1. กางมือทั้งสองข้าง:</b> นิ้วโป้งกดที่ปลายนิ้วนางทั้งสองข้าง</div>
+        <div onclick="this.style.opacity='0.6'; playTempleChime(580,0.08);" style="margin-bottom:6px; cursor:pointer;"><b>2. เกี่ยวปลายนิ้ว:</b> ใช้นิ้วก้อยสอดเกี่ยวกับนิ้วกลางฝั่งตรงข้าม</div>
+        <div onclick="this.style.opacity='0.6'; playTempleChime(640,0.08);" style="margin-bottom:6px; cursor:pointer;"><b>3. หนีบด้ายแดง:</b> นำด้ายแดงที่ได้รับสอดระหว่างนิ้วชี้และนิ้วโป้ง</div>
+        <div onclick="this.style.opacity='0.6'; playTempleChime(720,0.08);" style="cursor:pointer;"><b>4. คำอธิษฐาน:</b> ไหว้บอกชื่อ-สกุล สเปกที่ปรารถนา แล้วเดินไปผูกด้ายแดงที่รูปปั้น</div>
       </div>
       <button class="temple-ritual-btn" style="margin-top:14px; background:#e11d48;" onclick="completeTempleAction('wts_chim', 'จดจำท่าผูกด้ายแดงสำเร็จ ขอให้สมหวังในความรักและมิตรภาพ!')">
         <span>✔️</span> <span>เข้าใจแล้ว & ประทับตราสำเร็จ</span>
@@ -7876,35 +8249,35 @@ function openTempleRitual(ritualKey) {
   else if (ritualKey === 'chekung') {
     drumHitCounter = 0;
     content.innerHTML = `
-      <div style="font-size:36px; margin-bottom:4px;">🌀</div>
+      <div onclick="chekungTopAction()" style="font-size:36px; margin-bottom:4px; cursor:pointer; display:inline-block;">🌀</div>
       <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:2px;">วัดแชกงหมิว (Che Kung Temple)</div>
       <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:12px;">หมุนกังหัน 4 ใบพัด & ตีกลองฟ้า 3 ครั้งส่งสารสวรรค์</div>
       
       <div id="chekungStage" style="background:#fffbeb; border:2px solid #fde68a; border-radius:18px; padding:18px 14px; margin-bottom:12px; text-align:center;">
         <!-- Phase 1: Windmill -->
         <div id="chekungPhaseWindmill">
-          <div id="windmillFan" onclick="spinWindmillEffect()" style="font-size:56px; display:inline-block; cursor:pointer; transition:transform 3s cubic-bezier(0.2, 0.9, 0.3, 1);">
+          <div id="windmillFan" onclick="spinWindmillEffect()" style="font-size:60px; display:inline-block; cursor:pointer; transition:transform 2.2s cubic-bezier(0.2, 0.9, 0.3, 1);">
             🌀
           </div>
           <div style="font-size:13px; font-weight:800; color:#78350f; margin-top:8px;">สเต็ปที่ 1: แตะที่กังหันทองเหลือง</div>
           <div style="font-size:11px; color:#92400e; margin-top:2px;">(หมุนกังหันเพื่อพัดสิ่งไม่ดีออกไป พัดพาโชคลาภเข้าตัว)</div>
-          <button class="temple-ritual-btn" style="margin-top:12px; background:#ca8a04;" onclick="spinWindmillEffect()">
+          <button id="windmillSpinBtn" class="temple-ritual-btn" style="margin-top:12px; background:#ca8a04;" onclick="spinWindmillEffect()">
             <span>🌀</span> <span>แตะหมุนกังหันนำโชค</span>
           </button>
         </div>
 
         <!-- Phase 2: Drum (Initially hidden) -->
         <div id="chekungPhaseDrum" style="display:none;">
-          <div id="chekungDrumEl" onclick="hitDrumStep()" style="font-size:58px; display:inline-block; cursor:pointer; margin-bottom:6px; transition:transform 0.15s;">
+          <div id="chekungDrumEl" onclick="hitDrumStep()" style="font-size:60px; display:inline-block; cursor:pointer; margin-bottom:6px; transition:transform 0.15s;">
             🥁
           </div>
           <div style="font-size:14px; font-weight:900; color:#15803d;" id="drumTitleText">สเต็ปที่ 2: เคาะกลองฟ้า 3 ครั้ง</div>
-          <div style="font-size:11.5px; color:#166534; margin:4px 0 10px;" id="drumSubText">แตะที่หน้ากลองจริงๆ 3 ครั้งเพื่อส่งสารคำขอถึงสวรรค์</div>
+          <div style="font-size:11.5px; color:#166534; margin:4px 0 10px;" id="drumSubText">แตะที่หน้ากลองหรือปุ่มด้านล่าง 3 ครั้งเพื่อส่งสารถึงสวรรค์</div>
           
           <div style="display:flex; justify-content:center; gap:8px; margin-bottom:12px;">
-            <span id="drumLight1" style="width:30px; height:30px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#64748b;">1</span>
-            <span id="drumLight2" style="width:30px; height:30px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#64748b;">2</span>
-            <span id="drumLight3" style="width:30px; height:30px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#64748b;">3</span>
+            <span id="drumLight1" onclick="hitDrumStep()" style="width:32px; height:32px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#64748b; cursor:pointer;">1</span>
+            <span id="drumLight2" onclick="hitDrumStep()" style="width:32px; height:32px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#64748b; cursor:pointer;">2</span>
+            <span id="drumLight3" onclick="hitDrumStep()" style="width:32px; height:32px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#64748b; cursor:pointer;">3</span>
           </div>
 
           <button id="drumHitBtn" class="temple-ritual-btn" style="background:#15803d; margin-top:0;" onclick="hitDrumStep()">
@@ -7917,12 +8290,12 @@ function openTempleRitual(ritualKey) {
   // 4. วัดปักไต หว่านไจ๋: กระจกแปดทิศ 3D พลิกดวงชะตา
   else if (ritualKey === 'paktai') {
     content.innerHTML = `
-      <div style="font-size:36px; margin-bottom:4px;">☯️</div>
+      <div onclick="spinBaguaEffect()" style="font-size:36px; margin-bottom:4px; cursor:pointer; display:inline-block;">☯️</div>
       <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:2px;">วัดปักไต หว่านไจ๋ (Wan Chai)</div>
       <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:12px;">กระจกแปดทิศ 3D พลิกดวงชะตา (เปลี่ยนร้ายกลายเป็นดี)</div>
       
       <div style="background:#f8fafc; border:2px solid #cbd5e1; border-radius:18px; padding:22px 14px; margin-bottom:12px; text-align:center;">
-        <div id="baguaMirror" onclick="spinBaguaEffect()" style="font-size:62px; display:inline-block; cursor:pointer; filter:drop-shadow(0 4px 12px rgba(0,0,0,0.25)); transition:transform 1.2s cubic-bezier(0.2, 0.8, 0.3, 1);">
+        <div id="baguaMirror" onclick="spinBaguaEffect()" style="font-size:64px; display:inline-block; cursor:pointer; filter:drop-shadow(0 4px 12px rgba(0,0,0,0.25)); transition:transform 1.2s cubic-bezier(0.2, 0.8, 0.3, 1);">
           ☯️
         </div>
         <div id="baguaText" style="font-size:13px; font-weight:800; color:#0f172a; margin-top:10px;">
@@ -7930,7 +8303,7 @@ function openTempleRitual(ritualKey) {
         </div>
         <div style="font-size:11px; color:#64748b; margin-top:2px;">(สลายพลังเคราะห์ ปัดเป่าสิ่งอัปมงคล เสริมดวงปีใหม่)</div>
       </div>
-      <button class="temple-ritual-btn" style="background:#0f172a;" onclick="spinBaguaEffect()">
+      <button id="baguaBtn" class="temple-ritual-btn" style="background:#0f172a;" onclick="spinBaguaEffect()">
         <span>☯️</span> <span>หมุนพลิกดวงชะตา 3D</span>
       </button>
     `;
@@ -7938,27 +8311,27 @@ function openTempleRitual(ritualKey) {
   // 5. วัดหม่านโหม่ว: จุดธูปขดยักษ์ & สัมผัสพู่กันทองคำปัญญา
   else if (ritualKey === 'manmo') {
     content.innerHTML = `
-      <div style="font-size:36px; margin-bottom:4px;">🕯️</div>
+      <div onclick="manmoTopAction()" style="font-size:36px; margin-bottom:4px; cursor:pointer; display:inline-block;">🕯️</div>
       <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:2px;">วัดหม่านโหม่ว ถนนฮอลลีวูด</div>
       <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:12px;">จุดธูปขดยักษ์ถวายเทพ & สัมผัสพู่กันทองคำแห่งปัญญา</div>
       
       <div style="background:#fffbeb; border:2px solid #fde68a; border-radius:18px; padding:18px 14px; margin-bottom:12px; text-align:center;">
-        <div id="incenseCoil" style="font-size:54px; display:inline-block; transition:all 0.4s;">
-          🌀
+        <div id="incenseCoil" onclick="lightIncenseEffect()" style="font-size:58px; display:inline-block; cursor:pointer; transition:all 0.4s;">
+          🕯️
         </div>
         <div id="incenseSmoke" style="font-size:13px; font-weight:800; color:#b45309; min-height:22px; margin-top:6px;">
-          แตะเพื่อจุดไฟที่ปลายธูปขดสีแดง
+          แตะที่ธูปขดหรือปุ่มด้านล่างเพื่อจุดไฟถวายเทพ
         </div>
         <div style="font-size:11px; color:#92400e; margin-top:2px;">(ส่งคำอธิษฐานขึ้นสู่สรวงสวรรค์ตลอดวันคืน)</div>
         
-        <div id="wisdomBrushBox" style="display:none; margin-top:14px; background:#ffffff; border-radius:12px; padding:10px; border:1px solid #fde68a;">
-          <div style="font-size:42px; cursor:pointer;" onclick="touchBrushStep()">🖌️✨</div>
-          <div style="font-size:12px; font-weight:800; color:#b45309;">แตะสัมผัสพู่กันทองคำ "หม่านไช่ซิน"</div>
-          <div style="font-size:10.5px; color:#64748b;">(ขอพรสอบผ่าน ชนะการแข่งขัน และธุรกิจก้าวไกล)</div>
+        <div id="wisdomBrushBox" onclick="touchBrushStep()" style="display:none; margin-top:14px; background:#ffffff; border-radius:12px; padding:12px; border:2px solid #f59e0b; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.18);">
+          <div style="font-size:44px;">🖌️✨</div>
+          <div style="font-size:13px; font-weight:900; color:#b45309;">แตะสัมผัสพู่กันทองคำ "หม่านไช่ซิน"</div>
+          <div style="font-size:11px; color:#64748b; margin-top:2px;">(ขอพรสอบผ่าน ชนะการแข่งขัน และธุรกิจก้าวไกล)</div>
         </div>
       </div>
       <button id="incenseBtn" class="temple-ritual-btn" style="background:#b45309;" onclick="lightIncenseEffect()">
-        <span>🕯️</span> <span>จุดธูปขดถวายสวรรค์</span>
+        <span>🔥</span> <span>จุดธูปขดถวายสวรรค์</span>
       </button>
     `;
   }
@@ -7966,23 +8339,23 @@ function openTempleRitual(ritualKey) {
   else if (ritualKey === 'tinhau') {
     ribbonKnotStep = 0;
     content.innerHTML = `
-      <div style="font-size:36px; margin-bottom:4px;">🎗️</div>
+      <div onclick="tieRibbonStep()" style="font-size:36px; margin-bottom:4px; cursor:pointer; display:inline-block;">🎗️</div>
       <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:2px;">วัดเจ้าแม่ทับทิม ทินหัว ยามาเต</div>
       <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:12px;">ผูกริบบิ้นแดง 3 ปมมงคล คุ้มครองการเดินทาง 3 วัน</div>
       
       <div style="background:#f0fdf4; border:2px solid #bbf7d0; border-radius:18px; padding:18px 14px; margin-bottom:12px; text-align:center;">
-        <div id="ribbonIcon" style="font-size:52px; display:inline-block; transition:transform 0.3s;">
+        <div id="ribbonIcon" onclick="tieRibbonStep()" style="font-size:58px; display:inline-block; cursor:pointer; transition:transform 0.3s;">
           🎗️
         </div>
         <div id="ribbonStepText" style="font-size:13px; font-weight:800; color:#15803d; margin-top:6px;">
-          แตะผูกปมที่ 1: เดินทางแคล้วคลาดปลอดภัย
+          แตะที่ริบบิ้น (ปมที่ 1): เดินทางแคล้วคลาดปลอดภัย
         </div>
-        <div style="font-size:11px; color:#166534; margin-top:2px;">(ขอพรเจ้าแม่ทับทิมคุ้มครองทุกการเดินทาง)</div>
+        <div style="font-size:11px; color:#166534; margin-top:2px;">(แตะผูกให้ครบ 3 ปมเพื่อรับพรเจ้าแม่ทับทิม)</div>
         
         <div style="display:flex; justify-content:center; gap:8px; margin-top:12px;">
-          <span id="ribbonKnot1" style="width:28px; height:28px; border-radius:50%; background:#dcfce7; color:#15803d; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #86efac;">1</span>
-          <span id="ribbonKnot2" style="width:28px; height:28px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1;">2</span>
-          <span id="ribbonKnot3" style="width:28px; height:28px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1;">3</span>
+          <span id="ribbonKnot1" onclick="tieRibbonStep()" style="width:30px; height:30px; border-radius:50%; background:#dcfce7; color:#15803d; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #86efac; cursor:pointer;">1</span>
+          <span id="ribbonKnot2" onclick="tieRibbonStep()" style="width:30px; height:30px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1; cursor:pointer;">2</span>
+          <span id="ribbonKnot3" onclick="tieRibbonStep()" style="width:30px; height:30px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1; cursor:pointer;">3</span>
         </div>
       </div>
       <button id="ribbonBtn" class="temple-ritual-btn" style="background:#15803d;" onclick="tieRibbonStep()">
@@ -7995,24 +8368,24 @@ function openTempleRitual(ritualKey) {
     bridgeWalkStep = 0;
     caiShenSwipeStep = 0;
     content.innerHTML = `
-      <div style="font-size:36px; margin-bottom:4px;">🌉</div>
+      <div onclick="repulseTopAction()" style="font-size:36px; margin-bottom:4px; cursor:pointer; display:inline-block;">🌉</div>
       <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:2px;">วัดเจ้าแม่กวนอิม รีพัลส์เบย์</div>
       <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:12px;">ก้าวข้ามสะพานต่ออายุ (+3 วัน) & ลูบก้อนทองไฉ่ซิงเอี้ย</div>
       
       <div style="background:#eff6ff; border:2px solid #bfdbfe; border-radius:18px; padding:18px 14px; margin-bottom:12px; text-align:center;">
         <!-- Phase 1: Bridge -->
         <div id="repulseBridgePhase">
-          <div style="font-size:46px; margin-bottom:4px;">🌉</div>
+          <div id="bridgeHeroIcon" onclick="walkBridgeStep()" style="font-size:52px; margin-bottom:4px; cursor:pointer; display:inline-block; transition:transform 0.15s;">🌉</div>
           <div id="bridgeStepTitle" style="font-size:13px; font-weight:800; color:#1e40af;">
-            สเต็ปที่ 1: ก้าวเท้าซ้ายขึ้นสะพาน (ห้ามเดินย้อนกลับ)
+            สเต็ปที่ 1: แตะสะพานเพื่อก้าวเท้าซ้าย (ห้ามเดินย้อนกลับ)
           </div>
           <div id="bridgeStepCounter" style="font-size:11px; color:#3b82f6; margin:4px 0 10px;">
-            ก้าวไปข้างหน้าเพื่อต่ออายุขัย (+3 วัน 3 คืน)
+            ก้าวไปข้างหน้า 3 ครั้งเพื่อต่ออายุขัย (+3 วัน 3 คืน)
           </div>
           <div style="display:flex; justify-content:center; gap:8px; margin-bottom:12px;">
-            <span id="stepIcon1" style="width:32px; height:32px; border-radius:50%; background:#dbeafe; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #93c5fd;">👣 1</span>
-            <span id="stepIcon2" style="width:32px; height:32px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1;">👣 2</span>
-            <span id="stepIcon3" style="width:32px; height:32px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1;">👣 3</span>
+            <span id="stepIcon1" onclick="walkBridgeStep()" style="width:34px; height:34px; border-radius:50%; background:#dbeafe; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #93c5fd; cursor:pointer;">👣 1</span>
+            <span id="stepIcon2" onclick="walkBridgeStep()" style="width:34px; height:34px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1; cursor:pointer;">👣 2</span>
+            <span id="stepIcon3" onclick="walkBridgeStep()" style="width:34px; height:34px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1; cursor:pointer;">👣 3</span>
           </div>
           <button id="bridgeWalkBtn" class="temple-ritual-btn" style="background:#1d4ed8; margin-top:0;" onclick="walkBridgeStep()">
             <span>👣</span> <span>ก้าวเท้าข้ามสะพาน</span>
@@ -8021,19 +8394,19 @@ function openTempleRitual(ritualKey) {
 
         <!-- Phase 2: Cai Shen Gold (Initially hidden) -->
         <div id="repulseGoldPhase" style="display:none;">
-          <div id="caiShenGoldEl" onclick="swipeGoldStep()" style="font-size:58px; display:inline-block; cursor:pointer; margin-bottom:6px; transition:transform 0.2s;">
+          <div id="caiShenGoldEl" onclick="swipeGoldStep()" style="font-size:60px; display:inline-block; cursor:pointer; margin-bottom:6px; transition:transform 0.2s;">
             💰
           </div>
           <div id="goldTitleText" style="font-size:13.5px; font-weight:900; color:#b45309;">
-            สเต็ปที่ 2: ลูบก้อนทองคำไฉ่ซิงเอี้ย 3 ครั้ง
+            สเต็ปที่ 2: แตะลูบก้อนทองคำไฉ่ซิงเอี้ย 3 ครั้ง
           </div>
           <div id="goldSubText" style="font-size:11px; color:#78350f; margin:4px 0 10px;">
-            แตะลูบก้อนทองคำขึ้น เพื่อกวาดเงินทองเข้ากระเป๋า
+            แตะที่ก้อนทองคำเพื่อกวาดเงินทองเข้ากระเป๋า
           </div>
           <div style="display:flex; justify-content:center; gap:8px; margin-bottom:12px;">
-            <span id="goldIcon1" style="width:32px; height:32px; border-radius:50%; background:#fef3c7; color:#b45309; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #fcd34d;">1</span>
-            <span id="goldIcon2" style="width:32px; height:32px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1;">2</span>
-            <span id="goldIcon3" style="width:32px; height:32px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1;">3</span>
+            <span id="goldIcon1" onclick="swipeGoldStep()" style="width:34px; height:34px; border-radius:50%; background:#fef3c7; color:#b45309; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #fcd34d; cursor:pointer;">1</span>
+            <span id="goldIcon2" onclick="swipeGoldStep()" style="width:34px; height:34px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1; cursor:pointer;">2</span>
+            <span id="goldIcon3" onclick="swipeGoldStep()" style="width:34px; height:34px; border-radius:50%; background:#f1f5f9; color:#94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; border:1px solid #cbd5e1; cursor:pointer;">3</span>
           </div>
           <button id="goldSwipeBtn" class="temple-ritual-btn" style="background:#d97706; margin-top:0;" onclick="swipeGoldStep()">
             <span>💰</span> <span>แตะลูบรับทรัพย์เข้ากระเป๋า</span>
@@ -8045,19 +8418,19 @@ function openTempleRitual(ritualKey) {
   // 8. พระใหญ่เทียนถาน & วัดโป่หลิน: จุดรับพลังฟ้าดิน Echo Center
   else if (ritualKey === 'buddha') {
     content.innerHTML = `
-      <div style="font-size:36px; margin-bottom:4px;">✨</div>
+      <div onclick="startEchoEnergyFlow()" style="font-size:36px; margin-bottom:4px; cursor:pointer; display:inline-block;">✨</div>
       <div style="font-size:16px; font-weight:900; color:#0f172a; margin-bottom:2px;">พระใหญ่เทียนถาน & วัดโป่หลิน</div>
       <div style="font-size:12px; color:#c2410c; font-weight:700; margin-bottom:12px;">จุดสะท้อนเสียง Echo Center รับคลื่นพลังจักรวาลฟ้าดิน</div>
       
       <div style="background:#faf5ff; border:2px solid #e9d5ff; border-radius:18px; padding:20px 14px; margin-bottom:12px; text-align:center;">
-        <div id="echoCircleStage" style="position:relative; width:90px; height:90px; margin:0 auto; display:flex; align-items:center; justify-content:center;">
+        <div id="echoCircleStage" onclick="startEchoEnergyFlow()" style="position:relative; width:96px; height:96px; margin:0 auto; display:flex; align-items:center; justify-content:center; cursor:pointer;">
           <div id="echoWaveRing" style="position:absolute; inset:0; border-radius:50%; border:2px solid #a855f7; opacity:0; transition:all 0.5s;"></div>
-          <div id="echoCenterIcon" style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg, #9333ea 0%, #6b21a8 100%); color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:32px; cursor:pointer; box-shadow:0 6px 18px rgba(147, 51, 234, 0.35);">
+          <div id="echoCenterIcon" style="width:74px; height:74px; border-radius:50%; background:linear-gradient(135deg, #9333ea 0%, #6b21a8 100%); color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:34px; box-shadow:0 6px 18px rgba(147, 51, 234, 0.35); transition:transform 0.2s;">
             🧘
           </div>
         </div>
         <div id="echoStatusText" style="font-size:13px; font-weight:800; color:#6b21a8; margin-top:10px;">
-          แตะปุ่มเพื่อเริ่มรับคลื่นพลังสะท้อนเสียงฟ้าดิน
+          แตะวงกลมพลังหรือปุ่มด้านล่างเพื่อรับคลื่นพลังฟ้าดิน
         </div>
         <div id="echoPercentText" style="font-size:11px; color:#9333ea; margin-top:2px;">(ยืนหงายฝ่ามือทำสมาธิ ณ ศูนย์กลางวงกลมหิน)</div>
       </div>
@@ -8070,25 +8443,45 @@ function openTempleRitual(ritualKey) {
   overlay.classList.add('active');
 }
 
+function chekungTopAction() {
+  const p1 = document.getElementById('chekungPhaseWindmill');
+  if (p1 && p1.style.display !== 'none') spinWindmillEffect();
+  else hitDrumStep();
+}
+
+function manmoTopAction() {
+  const brush = document.getElementById('wisdomBrushBox');
+  if (brush && brush.style.display === 'block') touchBrushStep();
+  else lightIncenseEffect();
+}
+
+function repulseTopAction() {
+  const p1 = document.getElementById('repulseBridgePhase');
+  if (p1 && p1.style.display !== 'none') walkBridgeStep();
+  else swipeGoldStep();
+}
+
 // ---------------------------------------------------------------------
 // EFFECT IMPLEMENTATIONS
 // ---------------------------------------------------------------------
 
 // 1. Angpao Fountain Effect
 function openAngpaoEffect() {
+  if (ritualBusyFlag) return;
   const env = document.getElementById('angpaoEnvelope');
   const stage = document.getElementById('angpaoStage');
-  if (!env || !stage) return;
+  if (!env || !stage || document.getElementById('angpaoOdometer')) return;
+  ritualBusyFlag = true;
 
   if (navigator.vibrate) navigator.vibrate([40, 40, 80]);
+  playTempleChime(880, 0.12);
 
-  // Fountain coins eruption
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 12; i++) {
     const coin = document.createElement('div');
     coin.innerText = (i % 2 === 0) ? '💰' : ((i % 3 === 0) ? '💸' : '🪙');
     coin.style.cssText = `
       position: absolute;
-      left: ${30 + Math.random() * 40}%;
+      left: ${20 + Math.random() * 60}%;
       top: 50%;
       font-size: ${22 + Math.random() * 14}px;
       animation: coinFountainBurst 1s ease-out forwards;
@@ -8112,25 +8505,26 @@ function openAngpaoEffect() {
     </div>
   `;
 
-  // Number Odometer animation up to 888,000,000
   const odo = document.getElementById('angpaoOdometer');
   const targets = ['88,888 HKD', '8,888,888 HKD', '88,888,888 HKD', '888,000,000 HKD'];
   let step = 0;
   const odoInterval = setInterval(() => {
     if (step < targets.length) {
       if (odo) odo.innerText = targets[step];
+      playTempleChime(660 + step * 110, 0.08);
       step++;
     } else {
       clearInterval(odoInterval);
       saveTempleStamp('hunghom');
+      ritualBusyFlag = false;
     }
-  }, 250);
+  }, 240);
 }
 
 // 2. Shake Chim Phone Motion & Button
 function setupPhoneShakeDetector() {
   if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-    // iOS permission trigger on shake button
+    // Permission handled natively on tap if needed
   } else if ('ondevicemotion' in window) {
     let lastX = 0, lastY = 0, lastZ = 0;
     let lastTime = 0;
@@ -8153,18 +8547,22 @@ function setupPhoneShakeDetector() {
 }
 
 function shakeChimEffect() {
+  if (ritualBusyFlag) return;
   const cyl = document.getElementById('chimCylinder');
   const stage = document.getElementById('chimStage');
   const btn = document.getElementById('chimShakeBtn');
   if (!cyl || !stage) return;
+  ritualBusyFlag = true;
 
   if (navigator.vibrate) navigator.vibrate([30, 40, 50, 40]);
+  playTempleChime(440, 0.1);
 
-  cyl.style.animation = 'chimVigorousShake 0.6s ease-in-out infinite';
+  cyl.style.animation = 'chimVigorousShake 0.55s ease-in-out infinite';
   if (btn) btn.disabled = true;
 
   setTimeout(() => {
     cyl.style.animation = '';
+    playTempleChime(880, 0.18);
     const chimList = [
       { num: 8, title: 'ไม้ที่ 8 (มหาลาภเอก)', text: 'เงินทองไหลมาเทมา มีลาภลอยรับปีใหม่ สิ่งที่ลงทุนไว้จะออกดอกผลเกินคาด ร่ำรวยมั่งคั่ง' },
       { num: 1, title: 'ไม้ที่ 1 (ยอดแห่งความสำเร็จ)', text: 'การงานก้าวหน้า ค้าขายได้กำไรสูง คนรอบตัวเมตตา สุขภาพแข็งแรง ไร้โรคา ปรารถนาสิ่งใดสำเร็จ' },
@@ -8186,26 +8584,34 @@ function shakeChimEffect() {
       </div>
     `;
     saveTempleStamp('wts_chim');
-  }, 1000);
+    ritualBusyFlag = false;
+  }, 950);
 }
 
 // 3. Che Kung: Windmill & 3 Drum Hits
 function spinWindmillEffect() {
+  if (ritualBusyFlag) return;
   const fan = document.getElementById('windmillFan');
-  if (fan) {
-    fan.style.transform = 'rotate(1800deg)';
-  }
+  const btn = document.getElementById('windmillSpinBtn');
+  if (!fan) return;
+  ritualBusyFlag = true;
+  if (btn) btn.disabled = true;
+
+  fan.style.transform = 'rotate(1800deg)';
   if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+  playTempleChime(660, 0.15);
 
   setTimeout(() => {
     const phase1 = document.getElementById('chekungPhaseWindmill');
     const phase2 = document.getElementById('chekungPhaseDrum');
     if (phase1) phase1.style.display = 'none';
     if (phase2) phase2.style.display = 'block';
+    ritualBusyFlag = false;
   }, 2200);
 }
 
 function hitDrumStep() {
+  if (ritualBusyFlag) return;
   drumHitCounter++;
   const drumEl = document.getElementById('chekungDrumEl');
   const light = document.getElementById('drumLight' + drumHitCounter);
@@ -8213,10 +8619,11 @@ function hitDrumStep() {
   const btn = document.getElementById('drumHitBtn');
 
   if (drumEl) {
-    drumEl.style.transform = 'scale(0.86)';
+    drumEl.style.transform = 'scale(0.84)';
     setTimeout(() => drumEl.style.transform = 'scale(1)', 150);
   }
   if (navigator.vibrate) navigator.vibrate([60, 50, 80]);
+  playTempleChime(220 + drumHitCounter * 120, 0.14);
 
   if (light) {
     light.style.background = '#15803d';
@@ -8229,6 +8636,7 @@ function hitDrumStep() {
   } else if (drumHitCounter === 2) {
     if (subText) subText.innerHTML = '💥 <b>ตึง! (ครั้งที่ 2):</b> โชคลาภเงินทองหลั่งไหล ธุรกิจการค้ารุ่งเรือง';
   } else if (drumHitCounter >= 3) {
+    ritualBusyFlag = true;
     if (subText) subText.innerHTML = '🎉 <b>ตึง! (ครั้งที่ 3):</b> สารส่งถึงสวรรค์ สมปรารถนาทุกประการ!';
     if (btn) btn.disabled = true;
 
@@ -8247,45 +8655,63 @@ function hitDrumStep() {
         `;
       }
       saveTempleStamp('chekung');
-    }, 800);
+      ritualBusyFlag = false;
+    }, 750);
   }
 }
 
 // 4. Pak Tai: 3D Bagua Reversal
 function spinBaguaEffect() {
+  if (ritualBusyFlag) return;
   const mirror = document.getElementById('baguaMirror');
   const text = document.getElementById('baguaText');
-  if (mirror) mirror.style.animation = 'baguaFlip3D 1.2s ease-in-out forwards';
+  const btn = document.getElementById('baguaBtn');
+  if (!mirror) return;
+  ritualBusyFlag = true;
+  if (btn) btn.disabled = true;
+
+  mirror.style.animation = 'baguaFlip3D 1.2s ease-in-out forwards';
   if (navigator.vibrate) navigator.vibrate([50, 60, 100]);
+  playTempleChime(740, 0.16);
 
   setTimeout(() => {
     if (text) text.innerHTML = '✨ <b>พลิกดวงชะตาสำเร็จ!</b> เปลี่ยนร้ายกลายเป็นดี';
-    saveTempleStamp('paktai');
     completeTempleAction('paktai', 'พลิกดวงชะตาสำเร็จ! กระจกแปดทิศปัดเป่าเคราะห์ร้าย กลืนกินพลังลบ เปลี่ยนศัตรูกลายเป็นมิตร เมตตามหานิยมตลอดปี 2027!');
-  }, 1200);
+  }, 1150);
 }
 
 // 5. Man Mo: Spiral Incense & Brush
 function lightIncenseEffect() {
+  const coil = document.getElementById('incenseCoil');
   const smoke = document.getElementById('incenseSmoke');
   const brushBox = document.getElementById('wisdomBrushBox');
   const btn = document.getElementById('incenseBtn');
+  if (coil) {
+    coil.innerText = '🔥';
+    coil.style.transform = 'scale(1.15)';
+    setTimeout(() => coil.style.transform = 'scale(1)', 250);
+  }
   if (smoke) {
-    smoke.innerHTML = '☁️✨ <b>ธูปขดติดไฟแล้ว!</b> ควันหอมลอยวนส่งถึงสวรรค์';
+    smoke.innerHTML = '☁️✨ <b>ธูปขดติดไฟแล้ว!</b> แตะพู่กันทองด้านล่างเพื่อรับพรปัญญา';
     smoke.style.color = '#15803d';
   }
   if (brushBox) brushBox.style.display = 'block';
   if (btn) btn.style.display = 'none';
   if (navigator.vibrate) navigator.vibrate([40, 40]);
+  playTempleChime(587, 0.12);
 }
 
 function touchBrushStep() {
+  if (ritualBusyFlag) return;
+  ritualBusyFlag = true;
   if (navigator.vibrate) navigator.vibrate([50, 80]);
+  playTempleChime(880, 0.15);
   completeTempleAction('manmo', 'สัมผัสพู่กันทองคำสำเร็จ! เสริมสติปัญญา การงานก้าวหน้า สอบแข่งขันได้ดั่งใจ ธุรกิจสำเร็จไร้อุปสรรค!');
 }
 
 // 6. Tin Hau: 3 Ribbon Knots
 function tieRibbonStep() {
+  if (ritualBusyFlag) return;
   ribbonKnotStep++;
   const icon = document.getElementById('ribbonIcon');
   const knot = document.getElementById('ribbonKnot' + ribbonKnotStep);
@@ -8297,6 +8723,7 @@ function tieRibbonStep() {
     setTimeout(() => icon.style.animation = '', 350);
   }
   if (navigator.vibrate) navigator.vibrate([40, 50]);
+  playTempleChime(520 + ribbonKnotStep * 110, 0.11);
 
   if (knot) {
     knot.style.background = '#15803d';
@@ -8309,6 +8736,7 @@ function tieRibbonStep() {
   } else if (ribbonKnotStep === 2) {
     if (text) text.innerHTML = 'แตะผูกปมที่ 3: คุ้มครองครอบครัวทั้ง 5 ท่านตลอดปี 2027';
   } else if (ribbonKnotStep >= 3) {
+    ritualBusyFlag = true;
     if (btn) btn.disabled = true;
     completeTempleAction('tinhau', 'ผูกริบบิ้นมงคล 3 ปมสำเร็จ! เจ้าแม่ทับทิมคุ้มครองการเดินทางทั้ง 3 วัน แคล้วคลาดปลอดภัยทุกเส้นทาง!');
   }
@@ -8316,12 +8744,18 @@ function tieRibbonStep() {
 
 // 7. Repulse Bay: Bridge & Cai Shen Gold
 function walkBridgeStep() {
+  if (ritualBusyFlag) return;
   bridgeWalkStep++;
+  const hero = document.getElementById('bridgeHeroIcon');
   const icon = document.getElementById('stepIcon' + bridgeWalkStep);
   const title = document.getElementById('bridgeStepTitle');
-  const counter = document.getElementById('bridgeStepCounter');
 
+  if (hero) {
+    hero.style.transform = 'scale(1.12)';
+    setTimeout(() => hero.style.transform = 'scale(1)', 150);
+  }
   if (navigator.vibrate) navigator.vibrate([40, 40]);
+  playTempleChime(440 + bridgeWalkStep * 80, 0.1);
 
   if (icon) {
     icon.style.background = '#1d4ed8';
@@ -8329,9 +8763,9 @@ function walkBridgeStep() {
   }
 
   if (bridgeWalkStep === 1) {
-    if (title) title.innerHTML = '👣 ก้าวที่ 1 (+อายุขัย 1 วัน)';
+    if (title) title.innerHTML = '👣 ก้าวที่ 1 (+อายุขัย 1 วัน) — แตะก้าวต่อ!';
   } else if (bridgeWalkStep === 2) {
-    if (title) title.innerHTML = '👣 ก้าวที่ 2 (+อายุขัย 2 วัน)';
+    if (title) title.innerHTML = '👣 ก้าวที่ 2 (+อายุขัย 2 วัน) — อีก 1 ก้าว!';
   } else if (bridgeWalkStep >= 3) {
     if (title) title.innerHTML = '🎉 ข้ามสะพานสำเร็จ (+อายุขัย 3 วัน 3 คืน!)';
     setTimeout(() => {
@@ -8339,11 +8773,12 @@ function walkBridgeStep() {
       const p2 = document.getElementById('repulseGoldPhase');
       if (p1) p1.style.display = 'none';
       if (p2) p2.style.display = 'block';
-    }, 500);
+    }, 450);
   }
 }
 
 function swipeGoldStep() {
+  if (ritualBusyFlag) return;
   caiShenSwipeStep++;
   const goldEl = document.getElementById('caiShenGoldEl');
   const icon = document.getElementById('goldIcon' + caiShenSwipeStep);
@@ -8351,10 +8786,11 @@ function swipeGoldStep() {
   const btn = document.getElementById('goldSwipeBtn');
 
   if (goldEl) {
-    goldEl.style.transform = 'translateY(-10px) scale(1.1)';
+    goldEl.style.transform = 'translateY(-10px) scale(1.12)';
     setTimeout(() => goldEl.style.transform = 'translateY(0) scale(1)', 200);
   }
   if (navigator.vibrate) navigator.vibrate([50, 60]);
+  playTempleChime(660 + caiShenSwipeStep * 110, 0.12);
 
   if (icon) {
     icon.style.background = '#d97706';
@@ -8367,6 +8803,7 @@ function swipeGoldStep() {
   } else if (caiShenSwipeStep === 2) {
     if (title) title.innerHTML = '🪙 ลูบครั้งที่ 2: โชคลาภพูนทวี';
   } else if (caiShenSwipeStep >= 3) {
+    ritualBusyFlag = true;
     if (title) title.innerHTML = '💰 ลูบครั้งที่ 3: เงินทองไม่รั่วไหลตลอดปี!';
     if (btn) btn.disabled = true;
     completeTempleAction('repulse', 'ข้ามสะพานต่ออายุ (+3 วัน) และลูบรับทองคำไฉ่ซิงเอี้ยสำเร็จ! สุขภาพแข็งแรงยืนยาว เงินทองไหลมาเทมาตลอดปี 2027!');
@@ -8375,34 +8812,44 @@ function swipeGoldStep() {
 
 // 8. Buddha: Echo Center Meditation
 function startEchoEnergyFlow() {
+  if (ritualBusyFlag) return;
   const ring = document.getElementById('echoWaveRing');
   const icon = document.getElementById('echoCenterIcon');
   const status = document.getElementById('echoStatusText');
   const percent = document.getElementById('echoPercentText');
   const btn = document.getElementById('echoStartBtn');
+  if (!ring || !icon) return;
+  ritualBusyFlag = true;
 
   if (btn) btn.disabled = true;
-  if (ring) ring.style.animation = 'echoEnergyExpandingWave 1s ease-out infinite';
+  icon.style.transform = 'scale(1.08)';
+  ring.style.animation = 'echoEnergyExpandingWave 1s ease-out infinite';
 
   let p = 0;
   const pInterval = setInterval(() => {
     p += 25;
     if (navigator.vibrate) navigator.vibrate([30, 30]);
+    playTempleChime(500 + p * 4, 0.1);
     if (percent) percent.innerText = 'กำลังดูดซับพลังจักรวาล: ' + p + '%';
     if (p >= 100) {
       clearInterval(pInterval);
-      if (icon) icon.innerText = '✨';
+      if (icon) {
+        icon.innerText = '✨';
+        icon.style.transform = 'scale(1)';
+      }
       if (status) status.innerHTML = '🙏 <b>รับคลื่นพลังฟ้าดินเต็มเปี่ยม 100%!</b>';
       completeTempleAction('buddha', 'ยืนรับพลัง ณ จุดสะท้อนเสียง Echo Center สำเร็จ! ฟ้าดินเปิดทาง จิตใจสงบผ่องใส พลังกายพลังใจเต็มเปี่ยมตลอดปี 2027!');
     }
-  }, 400);
+  }, 380);
 }
 
 function completeTempleAction(templeId, blessingMessage) {
   saveTempleStamp(templeId);
+  playTempleChime(987, 0.2);
   setTimeout(() => {
     const content = document.getElementById('templeRitualContent');
     if (!content) return;
+    ritualBusyFlag = false;
     content.innerHTML = `
       <div style="font-size:48px; margin-bottom:6px;">🎉✨🙏</div>
       <div style="font-size:18px; font-weight:900; color:#0f172a; margin-bottom:6px;">ขอพรสำเร็จสมปรารถนา!</div>
@@ -8419,9 +8866,6 @@ function completeTempleAction(templeId, blessingMessage) {
   }, 400);
 }
 
-// =====================================================================
-
-// =====================================================================
 // 💱 CURRENCY & PHOTO EXPENSE DIARY LOGIC
 // =====================================================================
 function switchCurrencySubTab(tab) {
@@ -8807,10 +9251,1506 @@ async function deleteExpenseItem(id) {
   }
 }
 
+// =====================================================================
+// 🕹️ RETRO FAMILY ARCADE 7-IN-1 (GAME ENGINE & PLAYER STATS)
+// =====================================================================
+let arcadeAudioCtx = null;
+let arcadeMuted = localStorage.getItem('hk_arcade_muted') === '1';
+let arcadeRafId = null;
+let arcadeLastTime = 0;
+let arcadeCurrentGame = null;
+let arcadeIsPaused = false;
+let arcadeIsGameOver = false;
+let arcadeScore = 0;
+let arcadeInputState = { up: false, down: false, left: false, right: false, a: false, b: false };
+let runnerAnimalEmoji = '🐼';
+
+const ARCADE_GAMES_CATALOG = [
+  { id: 'snake', icon: '🐍', name: 'งูกินหาง (Snake)', desc: 'กินแอปเปิ้ล & ดาวทอง หางยาวขึ้นเรื่อยๆ ห้ามชนกำแพง', hint: 'ปัดจอ 4 ทิศ หรือกดปุ่มลูกศร ▲▼◀▶', aLabel: 'เร่ง', bLabel: 'พัก' },
+  { id: 'stars', icon: '🌠', name: 'เก็บดาวตก (Star Catcher)', desc: 'รับดาวตก +10 / ดาวรุ้ง +30 หลบอุกกาบาตระเบิด!', hint: 'ลากนิ้วซ้าย-ขวาบนจอ หรือกด ◀ ▶', aLabel: 'เร็ว', bLabel: 'พัก' },
+  { id: 'runner', icon: '🐾', name: 'สัตว์น้อยวิ่งข้ามด่าน', desc: 'เลือกสัตว์น่ารัก กระโดด 2 จังหวะข้ามสิ่งกีดขวาง', hint: 'แตะตรงไหนของจอ หรือกด A / ▲ เพื่อกระโดด 2 ชั้น', aLabel: 'กระโดด', bLabel: 'กระโดด' },
+  { id: 'racing', icon: '🏎️', name: 'รถแข่งทางด่วน (Road Fighter)', desc: 'รถอยู่ด้านล่าง ถนนเลื่อนลงมาเรื่อยๆ หลบรถ & เก็บน้ำมัน', hint: 'แตะ/ลากซ้าย-ขวา หรือกด ◀ ▶ (A = เทอร์โบ)', aLabel: 'เทอร์โบ', bLabel: 'เบรก' },
+  { id: 'shooter', icon: '🚀', name: 'ยานอวกาศยิงศัตรู', desc: 'ยิงเลเซอร์รัวถล่มเอเลี่ยน & หลบกระสุนอวกาศ', hint: 'ลากนิ้วยานบนจอ หรือกด ▲▼◀▶ (ยิงอัตโนมัติ / กด A)', aLabel: 'ยิงรัว', bLabel: 'โล่' },
+  { id: 'brick', icon: '🧱', name: 'ตีอิฐทำลายบล็อก (Breakout)', desc: 'เดาะลูกบอลทำลายกำแพงอิฐหลากสี 5 ชั้น', hint: 'ลากนิ้วเลื่อนแป้นบนจอ หรือกด ◀ ▶ (A = ปล่อยบอล)', aLabel: 'ปล่อย', bLabel: 'พัก' },
+  { id: 'tetris', icon: '🧩', name: 'เตอติส (Retro Tetris)', desc: 'ต่อบล็อก 7 แบบ หมุนวางให้เต็มแถว เคลียร์คอมโบ!', hint: '◀▶ เลื่อน • ▲/A หมุน • ▼ ลงเร็ว • B ทิ้งดิ่ง! (แตะจอ=หมุน)', aLabel: 'หมุน', bLabel: 'ทิ้งดิ่ง' }
+];
+
+window.playRetroSound = function(type, customFreq, customDur) {
+  if (arcadeMuted) return;
+  try {
+    if (!arcadeAudioCtx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) arcadeAudioCtx = new AudioCtx();
+    }
+    if (!arcadeAudioCtx) return;
+    if (arcadeAudioCtx.state === 'suspended') arcadeAudioCtx.resume();
+
+    const ctx = arcadeAudioCtx;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    const now = ctx.currentTime;
+    if (type === 'chime') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(customFreq || 660, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + (customDur || 0.14));
+      osc.start(now);
+      osc.stop(now + (customDur || 0.14));
+    } else if (type === 'coin' || type === 'eat') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(587, now);
+      osc.frequency.setValueAtTime(880, now + 0.05);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.start(now);
+      osc.stop(now + 0.14);
+    } else if (type === 'jump') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(580, now + 0.11);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    } else if (type === 'shoot') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(760, now);
+      osc.frequency.exponentialRampToValueAtTime(180, now + 0.08);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    } else if (type === 'hit' || type === 'brick') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(360, now);
+      osc.frequency.exponentialRampToValueAtTime(120, now + 0.09);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.start(now);
+      osc.stop(now + 0.09);
+    } else if (type === 'line') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.setValueAtTime(554, now + 0.06);
+      osc.frequency.setValueAtTime(659, now + 0.12);
+      osc.frequency.setValueAtTime(880, now + 0.18);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    } else if (type === 'gameover') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.setValueAtTime(280, now + 0.12);
+      osc.frequency.setValueAtTime(210, now + 0.24);
+      osc.frequency.setValueAtTime(140, now + 0.36);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+      osc.start(now);
+      osc.stop(now + 0.55);
+    }
+  } catch(e) {}
+};
+
+function toggleArcadeMute() {
+  arcadeMuted = !arcadeMuted;
+  localStorage.setItem('hk_arcade_muted', arcadeMuted ? '1' : '0');
+  updateArcadeMuteUI();
+}
+
+function updateArcadeMuteUI() {
+  const btn = document.getElementById('arcadeMuteBtn');
+  if (btn) btn.innerText = arcadeMuted ? '🔇 ปิด' : '🔊 เสียง';
+}
+
+// Player Profile & Per-Player High / Low Stats
+function getArcadeDB() {
+  try {
+    return JSON.parse(localStorage.getItem('hk_arcade_db') || '{"currentPlayer":"","players":{}}');
+  } catch(e) {
+    return { currentPlayer: '', players: {} };
+  }
+}
+
+function saveArcadeDB(db) {
+  try {
+    localStorage.setItem('hk_arcade_db', JSON.stringify(db));
+  } catch(e) {}
+}
+
+function getCurrentPlayerStats() {
+  const db = getArcadeDB();
+  const name = db.currentPlayer;
+  if (!name) return {};
+  return db.players[name] || {};
+}
+
+function recordArcadeScore(gameId, scoreVal) {
+  const db = getArcadeDB();
+  const name = db.currentPlayer || 'Player 1';
+  if (!db.players[name]) db.players[name] = {};
+  const st = db.players[name][gameId] || { high: null, low: null, plays: 0 };
+
+  let isNewHigh = false;
+  if (st.high === null || scoreVal > st.high) {
+    st.high = scoreVal;
+    isNewHigh = true;
+  }
+  if (st.low === null || scoreVal < st.low) {
+    st.low = scoreVal;
+  }
+  st.plays = (st.plays || 0) + 1;
+  db.players[name][gameId] = st;
+  saveArcadeDB(db);
+  updateHomeArcadeBanner();
+  return { stat: st, isNewHigh: isNewHigh };
+}
+
+function updateHomeArcadeBanner() {
+  const sub = document.getElementById('homeArcadeSubtext');
+  if (!sub) return;
+  const db = getArcadeDB();
+  if (db.currentPlayer) {
+    const pStats = db.players[db.currentPlayer] || {};
+    const totalPlays = Object.values(pStats).reduce((s, x) => s + (x.plays || 0), 0);
+    sub.innerText = `ผู้เล่น: ${db.currentPlayer} • เล่นแล้ว ${totalPlays} ครั้ง • มีเตอติส!`;
+  } else {
+    sub.innerText = 'งู • ดาวตก • วิ่งกระโดด • รถแข่ง • ยานอวกาศ • ตีอิฐ • เตอติส';
+  }
+}
+
+function openArcadeModal() {
+  const modal = document.getElementById('arcadeModal');
+  if (!modal) return;
+  modal.classList.add('active');
+  pushModalHistory('arcadeModal');
+  updateArcadeMuteUI();
+
+  const db = getArcadeDB();
+  if (!db.currentPlayer) {
+    showArcadePlayerSetup();
+  } else {
+    showArcadeMenuScreen();
+  }
+}
+
+function closeArcadeModal() {
+  stopArcadeLoop();
+  dismissModal('arcadeModal', () => {
+    const modal = document.getElementById('arcadeModal');
+    if (modal) modal.classList.remove('active');
+  });
+}
+
+function showArcadePlayerSetup() {
+  stopArcadeLoop();
+  document.getElementById('arcadeSetupScreen').style.display = 'block';
+  document.getElementById('arcadeMenuScreen').style.display = 'none';
+  document.getElementById('arcadePlayScreen').style.display = 'none';
+
+  const db = getArcadeDB();
+  const inp = document.getElementById('arcadePlayerInput');
+  if (inp) {
+    inp.value = db.currentPlayer || '';
+    setTimeout(() => inp.focus(), 100);
+  }
+
+  // Render recent player pills
+  const row = document.getElementById('arcadeRecentPlayersRow');
+  if (row) {
+    const names = Object.keys(db.players || {});
+    if (names.length > 0) {
+      row.innerHTML = `<span style="font-size:11px; color:#94a3b8; width:100%; margin-bottom:2px;">หรือเลือกผู้เล่นเดิม:</span>` +
+        names.map(n => `<button onclick="switchArcadePlayer('${n.replace(/'/g, "\\'")}')" style="background:#334155; color:#fef08a; border:1px solid #475569; border-radius:12px; padding:4px 10px; font-size:11.5px; font-weight:700; cursor:pointer;">👤 ${n}</button>`).join('');
+    } else {
+      row.innerHTML = '';
+    }
+  }
+}
+
+function switchArcadePlayer(name) {
+  const db = getArcadeDB();
+  db.currentPlayer = name;
+  if (!db.players[name]) db.players[name] = {};
+  saveArcadeDB(db);
+  updateHomeArcadeBanner();
+  showArcadeMenuScreen();
+}
+
+function saveArcadePlayerName() {
+  const inp = document.getElementById('arcadePlayerInput');
+  const val = inp ? inp.value.trim() : '';
+  if (!val) {
+    alert('กรุณาพิมพ์ชื่อเล่นของคุณก่อนเริ่มเล่นนะครับ!');
+    if (inp) inp.focus();
+    return;
+  }
+  switchArcadePlayer(val);
+}
+
+function showArcadeMenuScreen() {
+  stopArcadeLoop();
+  document.getElementById('arcadeSetupScreen').style.display = 'none';
+  document.getElementById('arcadeMenuScreen').style.display = 'block';
+  document.getElementById('arcadePlayScreen').style.display = 'none';
+  renderArcadeMenu();
+}
+
+function backToArcadeMenu() {
+  showArcadeMenuScreen();
+}
+
+function renderArcadeMenu() {
+  const db = getArcadeDB();
+  const player = db.currentPlayer || 'Player 1';
+  const stats = db.players[player] || {};
+
+  const pLabel = document.getElementById('arcadePlayerLabel');
+  const hBtn = document.getElementById('arcadeHeaderPlayerBtn');
+  const totalEl = document.getElementById('arcadeTotalPlaysLabel');
+  const listEl = document.getElementById('arcadeGameListContainer');
+
+  if (pLabel) pLabel.innerText = player;
+  if (hBtn) hBtn.innerText = '👤 ' + player;
+
+  let totalPlays = 0;
+  Object.values(stats).forEach(s => { totalPlays += (s.plays || 0); });
+  if (totalEl) totalEl.innerText = `เล่นรวม ${totalPlays} ครั้ง`;
+
+  if (listEl) {
+    listEl.innerHTML = ARCADE_GAMES_CATALOG.map(g => {
+      const st = stats[g.id] || { high: null, low: null, plays: 0 };
+      const highStr = st.high !== null ? st.high.toLocaleString() : '-';
+      const lowStr = st.low !== null ? st.low.toLocaleString() : '-';
+      return `
+        <div class="arcade-cartridge-card" onclick="launchArcadeGame('${g.id}')">
+          <div style="font-size:32px; width:46px; height:46px; background:rgba(255,255,255,0.06); border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            ${g.icon}
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:13.5px; font-weight:900; color:#f8fafc;">${g.name}</div>
+            <div style="font-size:11px; color:#94a3b8; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${g.desc}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="arcade-stat-pill high">🏆 สูงสุด: ${highStr}</span>
+              <span class="arcade-stat-pill low">📉 ต่ำสุด: ${lowStr}</span>
+              <span class="arcade-stat-pill">เล่น ${st.plays || 0}</span>
+            </div>
+          </div>
+          <span style="background:#facc15; color:#0f172a; font-size:11px; font-weight:900; padding:6px 10px; border-radius:10px; flex-shrink:0;">▶ เล่น</span>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function selectRunnerChar(emoji, btnEl) {
+  runnerAnimalEmoji = emoji;
+  document.querySelectorAll('.runner-char-chip').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  playRetroSound('coin');
+}
+
+// =====================================================================
+// GAME ENGINE CORE
+// =====================================================================
+let gameState = {};
+
+function stopArcadeLoop() {
+  if (arcadeRafId) {
+    cancelAnimationFrame(arcadeRafId);
+    arcadeRafId = null;
+  }
+  arcadeInputState = { up: false, down: false, left: false, right: false, a: false, b: false };
+}
+
+function launchArcadeGame(gameId) {
+  const g = ARCADE_GAMES_CATALOG.find(x => x.id === gameId);
+  if (!g) return;
+
+  arcadeCurrentGame = gameId;
+  document.getElementById('arcadeSetupScreen').style.display = 'none';
+  document.getElementById('arcadeMenuScreen').style.display = 'none';
+  document.getElementById('arcadePlayScreen').style.display = 'block';
+
+  document.getElementById('arcadeActiveTitle').innerText = g.icon + ' ' + g.name;
+  document.getElementById('arcadeControlHint').innerText = g.hint;
+  document.getElementById('arcadeBtnALabel').innerText = g.aLabel;
+  document.getElementById('arcadeBtnBLabel').innerText = g.bLabel;
+
+  const runnerRow = document.getElementById('arcadeRunnerCharRow');
+  if (runnerRow) runnerRow.style.display = (gameId === 'runner') ? 'flex' : 'none';
+
+  initArcadeCanvasControls();
+  restartArcadeGame();
+}
+
+function updateArcadeHud(scoreVal, extraLabel, extraVal) {
+  const stats = getCurrentPlayerStats()[arcadeCurrentGame] || { high: null, low: null };
+  document.getElementById('arcadeHudScore').innerText = scoreVal;
+  document.getElementById('arcadeHudHigh').innerText = stats.high !== null ? stats.high : '-';
+  document.getElementById('arcadeHudLow').innerText = stats.low !== null ? stats.low : '-';
+  if (extraLabel) document.getElementById('arcadeHudExtraLabel').innerText = extraLabel;
+  if (extraVal !== undefined) document.getElementById('arcadeHudExtraVal').innerText = extraVal;
+}
+
+function toggleArcadePause() {
+  if (arcadeIsGameOver) return;
+  arcadeIsPaused = !arcadeIsPaused;
+  const ov = document.getElementById('arcadeOverlayContent');
+  const overlay = document.getElementById('arcadeCanvasOverlay');
+  if (arcadeIsPaused) {
+    ov.innerHTML = `
+      <div style="font-size:32px; margin-bottom:6px;">⏸️</div>
+      <div style="font-size:18px; font-weight:900; color:#fef08a; margin-bottom:12px;">พักเกมชั่วคราว</div>
+      <button onclick="toggleArcadePause()" style="background:#facc15; color:#0f172a; border:none; border-radius:12px; padding:10px 20px; font-size:13px; font-weight:900; cursor:pointer;">▶️ เล่นต่อ</button>
+    `;
+    overlay.classList.add('active');
+  } else {
+    overlay.classList.remove('active');
+    arcadeLastTime = performance.now();
+  }
+}
+
+function triggerArcadeGameOver() {
+  if (arcadeIsGameOver) return;
+  arcadeIsGameOver = true;
+  playRetroSound('gameover');
+
+  const res = recordArcadeScore(arcadeCurrentGame, arcadeScore);
+  const st = res.stat;
+
+  const ov = document.getElementById('arcadeOverlayContent');
+  const overlay = document.getElementById('arcadeCanvasOverlay');
+  ov.innerHTML = `
+    <div style="font-size:32px; margin-bottom:4px;">💥</div>
+    <div style="font-size:18px; font-weight:900; color:#f87171; margin-bottom:4px;">GAME OVER</div>
+    ${res.isNewHigh ? '<div style="background:#facc15; color:#0f172a; font-size:11px; font-weight:900; padding:2px 10px; border-radius:10px; margin-bottom:8px;">✨ ทำลายสถิติสูงสุดใหม่!</div>' : ''}
+    <div style="font-size:24px; font-weight:900; color:#ffffff; margin-bottom:8px;">คะแนน: ${arcadeScore}</div>
+    <div style="display:flex; gap:10px; justify-content:center; margin-bottom:14px;">
+      <span class="arcade-stat-pill high">🏆 สูงสุด: ${st.high}</span>
+      <span class="arcade-stat-pill low">📉 ต่ำสุด: ${st.low}</span>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:center;">
+      <button onclick="restartArcadeGame()" style="background:#facc15; color:#0f172a; border:none; border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:900; cursor:pointer;">🔄 เล่นใหม่</button>
+      <button onclick="backToArcadeMenu()" style="background:#334155; color:#ffffff; border:1px solid #475569; border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:800; cursor:pointer;">🕹️ เมนูเกมส์</button>
+    </div>
+  `;
+  overlay.classList.add('active');
+  updateArcadeHud(arcadeScore);
+}
+
+function restartArcadeGame() {
+  stopArcadeLoop();
+  arcadeIsPaused = false;
+  arcadeIsGameOver = false;
+  arcadeScore = 0;
+  document.getElementById('arcadeCanvasOverlay').classList.remove('active');
+
+  if (arcadeCurrentGame === 'snake') initSnake();
+  else if (arcadeCurrentGame === 'stars') initStars();
+  else if (arcadeCurrentGame === 'runner') initRunner();
+  else if (arcadeCurrentGame === 'racing') initRacing();
+  else if (arcadeCurrentGame === 'shooter') initShooter();
+  else if (arcadeCurrentGame === 'brick') initBrick();
+  else if (arcadeCurrentGame === 'tetris') initTetris();
+
+  arcadeLastTime = performance.now();
+  arcadeRafId = requestAnimationFrame(arcadeTick);
+}
+
+function arcadeTick(now) {
+  const dt = Math.min((now - arcadeLastTime) / 1000, 0.05);
+  arcadeLastTime = now;
+
+  if (!arcadeIsPaused && !arcadeIsGameOver) {
+    if (arcadeCurrentGame === 'snake') updateSnake(dt);
+    else if (arcadeCurrentGame === 'stars') updateStars(dt);
+    else if (arcadeCurrentGame === 'runner') updateRunner(dt);
+    else if (arcadeCurrentGame === 'racing') updateRacing(dt);
+    else if (arcadeCurrentGame === 'shooter') updateShooter(dt);
+    else if (arcadeCurrentGame === 'brick') updateBrick(dt);
+    else if (arcadeCurrentGame === 'tetris') updateTetris(dt);
+  }
+  drawArcadeFrame();
+  arcadeRafId = requestAnimationFrame(arcadeTick);
+}
+
+function drawArcadeFrame() {
+  const canvas = document.getElementById('arcadeCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (arcadeCurrentGame === 'snake') drawSnake(ctx);
+  else if (arcadeCurrentGame === 'stars') drawStars(ctx);
+  else if (arcadeCurrentGame === 'runner') drawRunner(ctx);
+  else if (arcadeCurrentGame === 'racing') drawRacing(ctx);
+  else if (arcadeCurrentGame === 'shooter') drawShooter(ctx);
+  else if (arcadeCurrentGame === 'brick') drawBrick(ctx);
+  else if (arcadeCurrentGame === 'tetris') drawTetris(ctx);
+}
+
+// =====================================================================
+// INPUT HANDLERS (D-PAD, A/B, SWIPE/DRAG, KEYBOARD)
+// =====================================================================
+function arcadeInputStart(btn, ev) {
+  if (ev) ev.preventDefault();
+  arcadeInputState[btn] = true;
+  if (arcadeIsPaused || arcadeIsGameOver) return;
+
+  if (arcadeCurrentGame === 'snake') {
+    const s = gameState;
+    if (btn === 'up' && s.dir.y !== 1) s.nextDir = { x: 0, y: -1 };
+    if (btn === 'down' && s.dir.y !== -1) s.nextDir = { x: 0, y: 1 };
+    if (btn === 'left' && s.dir.x !== 1) s.nextDir = { x: -1, y: 0 };
+    if (btn === 'right' && s.dir.x !== -1) s.nextDir = { x: 1, y: 0 };
+    if (btn === 'b') toggleArcadePause();
+  } else if (arcadeCurrentGame === 'runner') {
+    if (btn === 'a' || btn === 'b' || btn === 'up') runnerJump();
+  } else if (arcadeCurrentGame === 'racing') {
+    if (btn === 'left') racingMoveLane(-1);
+    if (btn === 'right') racingMoveLane(1);
+  } else if (arcadeCurrentGame === 'brick') {
+    if (btn === 'a' && !gameState.launched) gameState.launched = true;
+    if (btn === 'b') toggleArcadePause();
+  } else if (arcadeCurrentGame === 'stars') {
+    if (btn === 'b') toggleArcadePause();
+  } else if (arcadeCurrentGame === 'shooter') {
+    if (btn === 'a') shooterFire();
+  } else if (arcadeCurrentGame === 'tetris') {
+    if (btn === 'left') tetrisMove(-1);
+    if (btn === 'right') tetrisMove(1);
+    if (btn === 'down') tetrisSoftDrop();
+    if (btn === 'up' || btn === 'a') tetrisRotate();
+    if (btn === 'b') tetrisHardDrop();
+  }
+}
+
+function arcadeInputEnd(btn, ev) {
+  if (ev) ev.preventDefault();
+  arcadeInputState[btn] = false;
+}
+
+let canvasControlsInitialized = false;
+function initArcadeCanvasControls() {
+  if (canvasControlsInitialized) return;
+  canvasControlsInitialized = true;
+  const canvas = document.getElementById('arcadeCanvas');
+  if (!canvas) return;
+
+  let touchStartX = 0, touchStartY = 0, isDragging = false;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (arcadeIsPaused || arcadeIsGameOver) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (300 / rect.width);
+    const y = (e.clientY - rect.top) * (320 / rect.height);
+    touchStartX = x;
+    touchStartY = y;
+    isDragging = true;
+
+    if (arcadeCurrentGame === 'runner') {
+      runnerJump();
+    } else if (arcadeCurrentGame === 'racing') {
+      if (x < 150) racingMoveLane(-1);
+      else racingMoveLane(1);
+    } else if (arcadeCurrentGame === 'brick') {
+      if (!gameState.launched) gameState.launched = true;
+      gameState.paddleX = Math.max(gameState.paddleW / 2, Math.min(300 - gameState.paddleW / 2, x));
+    } else if (arcadeCurrentGame === 'stars') {
+      gameState.basketX = Math.max(24, Math.min(276, x));
+    } else if (arcadeCurrentGame === 'shooter') {
+      gameState.shipX = Math.max(20, Math.min(280, x));
+      gameState.shipY = Math.max(120, Math.min(295, y));
+    }
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!isDragging || arcadeIsPaused || arcadeIsGameOver) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (300 / rect.width);
+    const y = (e.clientY - rect.top) * (320 / rect.height);
+
+    if (arcadeCurrentGame === 'stars') {
+      gameState.basketX = Math.max(24, Math.min(276, x));
+    } else if (arcadeCurrentGame === 'brick') {
+      gameState.paddleX = Math.max(gameState.paddleW / 2, Math.min(300 - gameState.paddleW / 2, x));
+    } else if (arcadeCurrentGame === 'shooter') {
+      gameState.shipX = Math.max(20, Math.min(280, x));
+      gameState.shipY = Math.max(120, Math.min(295, y));
+    } else if (arcadeCurrentGame === 'snake') {
+      const dx = x - touchStartX;
+      const dy = y - touchStartY;
+      if (Math.hypot(dx, dy) > 22) {
+        if (Math.abs(dx) > Math.abs(dy)) {
+          arcadeInputStart(dx > 0 ? 'right' : 'left');
+        } else {
+          arcadeInputStart(dy > 0 ? 'down' : 'up');
+        }
+        touchStartX = x;
+        touchStartY = y;
+      }
+    } else if (arcadeCurrentGame === 'tetris') {
+      const dx = x - touchStartX;
+      const dy = y - touchStartY;
+      if (Math.abs(dx) > 24) {
+        tetrisMove(dx > 0 ? 1 : -1);
+        touchStartX = x;
+      } else if (dy > 28) {
+        tetrisSoftDrop();
+        touchStartY = y;
+      }
+    }
+  });
+
+  canvas.addEventListener('pointerup', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (arcadeCurrentGame === 'tetris' && !arcadeIsPaused && !arcadeIsGameOver) {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (300 / rect.width);
+      const y = (e.clientY - rect.top) * (320 / rect.height);
+      if (Math.hypot(x - touchStartX, y - touchStartY) < 10) {
+        tetrisRotate();
+      }
+    }
+  });
+
+  // Keyboard support for desktop testing
+  window.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('arcadeModal');
+    if (!modal || !modal.classList.contains('active')) return;
+    if (document.getElementById('arcadePlayScreen').style.display === 'none') return;
+    const map = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', ' ': 'a', z: 'b', x: 'a' };
+    if (map[e.key]) {
+      e.preventDefault();
+      arcadeInputStart(map[e.key]);
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    const map = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', ' ': 'a', z: 'b', x: 'a' };
+    if (map[e.key]) arcadeInputEnd(map[e.key]);
+  });
+}
+
+// =====================================================================
+// GAME 1: 🐍 RETRO SNAKE (15x16 grid @ 20px)
+// =====================================================================
+function initSnake() {
+  gameState = {
+    cols: 15, rows: 16, cell: 20,
+    snake: [{ x: 7, y: 8 }, { x: 6, y: 8 }, { x: 5, y: 8 }],
+    dir: { x: 1, y: 0 },
+    nextDir: { x: 1, y: 0 },
+    food: { x: 11, y: 8, gold: false },
+    timer: 0,
+    stepRate: 0.16
+  };
+  spawnSnakeFood();
+  updateArcadeHud(0, '🐍 ความยาว', 3);
+}
+
+function spawnSnakeFood() {
+  const s = gameState;
+  let fx, fy;
+  do {
+    fx = Math.floor(Math.random() * s.cols);
+    fy = Math.floor(Math.random() * s.rows);
+  } while (s.snake.some(seg => seg.x === fx && seg.y === fy));
+  s.food = { x: fx, y: fy, gold: Math.random() < 0.2 };
+}
+
+function updateSnake(dt) {
+  const s = gameState;
+  const speedBoost = arcadeInputState.a ? 0.08 : Math.max(0.085, s.stepRate - Math.floor(arcadeScore / 100) * 0.01);
+  s.timer += dt;
+  if (s.timer < speedBoost) return;
+  s.timer = 0;
+
+  s.dir = s.nextDir;
+  const head = { x: s.snake[0].x + s.dir.x, y: s.snake[0].y + s.dir.y };
+
+  if (head.x < 0 || head.x >= s.cols || head.y < 0 || head.y >= s.rows ||
+      s.snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+    triggerArcadeGameOver();
+    return;
+  }
+
+  s.snake.unshift(head);
+  if (head.x === s.food.x && head.y === s.food.y) {
+    arcadeScore += s.food.gold ? 30 : 10;
+    playRetroSound('eat');
+    spawnSnakeFood();
+  } else {
+    s.snake.pop();
+  }
+  updateArcadeHud(arcadeScore, '🐍 ความยาว', s.snake.length);
+}
+
+function drawSnake(ctx) {
+  ctx.fillStyle = '#064e3b';
+  ctx.fillRect(0, 0, 300, 320);
+
+  // Subtle retro grid
+  ctx.strokeStyle = 'rgba(16, 185, 129, 0.14)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= 300; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 320); ctx.stroke(); }
+  for (let y = 0; y <= 320; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(300, y); ctx.stroke(); }
+
+  const s = gameState;
+  // Food
+  ctx.font = '16px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(s.food.gold ? '🌟' : '🍎', s.food.x * 20 + 10, s.food.y * 20 + 11);
+
+  // Snake
+  s.snake.forEach((seg, idx) => {
+    ctx.fillStyle = idx === 0 ? '#facc15' : '#34d399';
+    ctx.fillRect(seg.x * 20 + 2, seg.y * 20 + 2, 16, 16);
+    if (idx === 0) {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(seg.x * 20 + 5, seg.y * 20 + 5, 3, 3);
+      ctx.fillRect(seg.x * 20 + 12, seg.y * 20 + 5, 3, 3);
+    }
+  });
+}
+
+// =====================================================================
+// GAME 2: 🌠 STAR CATCHER
+// =====================================================================
+function initStars() {
+  gameState = {
+    basketX: 150,
+    lives: 3,
+    items: [],
+    spawnTimer: 0
+  };
+  updateArcadeHud(0, '❤️ ชีวิต', 3);
+}
+
+function updateStars(dt) {
+  const s = gameState;
+  const moveSpd = arcadeInputState.a ? 290 : 210;
+  if (arcadeInputState.left) s.basketX = Math.max(24, s.basketX - moveSpd * dt);
+  if (arcadeInputState.right) s.basketX = Math.min(276, s.basketX + moveSpd * dt);
+
+  s.spawnTimer += dt;
+  const interval = Math.max(0.32, 0.72 - arcadeScore * 0.001);
+  if (s.spawnTimer >= interval) {
+    s.spawnTimer = 0;
+    const r = Math.random();
+    const kind = r < 0.24 ? 'bomb' : (r < 0.38 ? 'rainbow' : 'star');
+    s.items.push({
+      x: 20 + Math.random() * 260,
+      y: -15,
+      vy: 115 + Math.random() * 65 + Math.min(120, arcadeScore * 0.15),
+      kind: kind
+    });
+  }
+
+  for (let i = s.items.length - 1; i >= 0; i--) {
+    const it = s.items[i];
+    it.y += it.vy * dt;
+
+    if (it.y >= 272 && it.y <= 302 && Math.abs(it.x - s.basketX) <= 28) {
+      if (it.kind === 'bomb') {
+        s.lives--;
+        playRetroSound('hit');
+        if (s.lives <= 0) { triggerArcadeGameOver(); return; }
+      } else {
+        arcadeScore += (it.kind === 'rainbow' ? 30 : 10);
+        playRetroSound('coin');
+      }
+      s.items.splice(i, 1);
+      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+      continue;
+    }
+    if (it.y > 330) s.items.splice(i, 1);
+  }
+}
+
+function drawStars(ctx) {
+  const grad = ctx.createLinearGradient(0, 0, 0, 320);
+  grad.addColorStop(0, '#090d26');
+  grad.addColorStop(1, '#1e1b4b');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 300, 320);
+
+  // Background twinkles
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  for (let i = 0; i < 18; i++) {
+    ctx.fillRect((i * 53) % 296, (i * 89) % 280, 2, 2);
+  }
+
+  const s = gameState;
+  ctx.font = '22px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  s.items.forEach(it => {
+    const icon = it.kind === 'bomb' ? '💣' : (it.kind === 'rainbow' ? '🌟' : '⭐');
+    ctx.fillText(icon, it.x, it.y);
+  });
+
+  // Catcher basket
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(s.basketX - 24, 282, 48, 12);
+  ctx.fillStyle = '#ea580c';
+  ctx.fillRect(s.basketX - 20, 294, 40, 8);
+  ctx.font = '14px sans-serif';
+  ctx.fillText('🧺', s.basketX, 278);
+}
+
+// =====================================================================
+// GAME 3: 🐾 PIXEL ANIMAL RUNNER (DOUBLE JUMP)
+// =====================================================================
+function initRunner() {
+  gameState = {
+    y: 250,
+    vy: 0,
+    jumpsLeft: 2,
+    groundY: 250,
+    obstacles: [],
+    coins: [],
+    spawnTimer: 0.4,
+    distTimer: 0,
+    speed: 175
+  };
+  updateArcadeHud(0, '🐾 ตัวละคร', runnerAnimalEmoji);
+}
+
+function runnerJump() {
+  const s = gameState;
+  if (s.jumpsLeft > 0) {
+    s.vy = -345;
+    s.jumpsLeft--;
+    playRetroSound('jump');
+  }
+}
+
+function updateRunner(dt) {
+  const s = gameState;
+  s.speed = Math.min(340, 175 + arcadeScore * 0.22);
+
+  s.vy += 980 * dt;
+  s.y += s.vy * dt;
+  if (s.y >= s.groundY) {
+    s.y = s.groundY;
+    s.vy = 0;
+    s.jumpsLeft = 2;
+  }
+
+  s.distTimer += dt;
+  if (s.distTimer >= 0.2) {
+    s.distTimer = 0;
+    arcadeScore += 2;
+    updateArcadeHud(arcadeScore, '🐾 ตัวละคร', runnerAnimalEmoji);
+  }
+
+  s.spawnTimer -= dt;
+  if (s.spawnTimer <= 0) {
+    s.spawnTimer = 0.85 + Math.random() * 0.85;
+    const isFlying = Math.random() < 0.25 && arcadeScore > 40;
+    s.obstacles.push({
+      x: 320,
+      y: isFlying ? 200 : 252,
+      icon: isFlying ? '🦇' : (Math.random() < 0.5 ? '🌵' : '📦')
+    });
+    if (Math.random() < 0.7) {
+      s.coins.push({ x: 340, y: isFlying ? 245 : 190, collected: false });
+    }
+  }
+
+  for (let i = s.obstacles.length - 1; i >= 0; i--) {
+    const ob = s.obstacles[i];
+    ob.x -= s.speed * dt;
+    if (Math.abs(ob.x - 55) < 18 && Math.abs(ob.y - s.y) < 20) {
+      triggerArcadeGameOver();
+      return;
+    }
+    if (ob.x < -30) s.obstacles.splice(i, 1);
+  }
+
+  for (let i = s.coins.length - 1; i >= 0; i--) {
+    const c = s.coins[i];
+    c.x -= s.speed * dt;
+    if (!c.collected && Math.abs(c.x - 55) < 22 && Math.abs(c.y - s.y) < 22) {
+      c.collected = true;
+      arcadeScore += 15;
+      playRetroSound('coin');
+      updateArcadeHud(arcadeScore, '🐾 ตัวละคร', runnerAnimalEmoji);
+    }
+    if (c.x < -20 || c.collected) s.coins.splice(i, 1);
+  }
+}
+
+function drawRunner(ctx) {
+  ctx.fillStyle = '#0284c7';
+  ctx.fillRect(0, 0, 300, 270);
+  // Grass & Ground
+  ctx.fillStyle = '#16a34a';
+  ctx.fillRect(0, 266, 300, 10);
+  ctx.fillStyle = '#78350f';
+  ctx.fillRect(0, 276, 300, 44);
+
+  // Clouds
+  ctx.font = '20px sans-serif';
+  ctx.fillText('☁️', 70, 55);
+  ctx.fillText('☁️', 220, 80);
+
+  const s = gameState;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  // Coins
+  ctx.font = '18px sans-serif';
+  s.coins.forEach(c => ctx.fillText('🪙', c.x, c.y));
+
+  // Obstacles
+  ctx.font = '24px sans-serif';
+  s.obstacles.forEach(ob => ctx.fillText(ob.icon, ob.x, ob.y));
+
+  // Player Animal
+  ctx.font = '28px sans-serif';
+  ctx.fillText(runnerAnimalEmoji, 55, s.y);
+}
+
+// =====================================================================
+// GAME 4: 🏎️ ROAD FIGHTER RACING
+// =====================================================================
+function initRacing() {
+  gameState = {
+    lane: 1, // 0, 1, 2, 3
+    lanesX: [68, 122, 178, 232],
+    carX: 122,
+    scrollOffset: 0,
+    obstacles: [],
+    fuels: [],
+    spawnTimer: 0.4,
+    distTimer: 0,
+    lives: 3,
+    invuln: 0
+  };
+  updateArcadeHud(0, '❤️ ชีวิต', 3);
+}
+
+function racingMoveLane(dir) {
+  const s = gameState;
+  s.lane = Math.max(0, Math.min(3, s.lane + dir));
+  playRetroSound('jump');
+}
+
+function updateRacing(dt) {
+  const s = gameState;
+  const turbo = arcadeInputState.a ? 1.55 : 1;
+  const speed = (175 + Math.min(160, arcadeScore * 0.25)) * turbo;
+
+  if (s.invuln > 0) s.invuln -= dt;
+
+  const targetX = s.lanesX[s.lane];
+  s.carX += (targetX - s.carX) * Math.min(1, dt * 16);
+  s.scrollOffset = (s.scrollOffset + speed * dt) % 40;
+
+  s.distTimer += dt * turbo;
+  if (s.distTimer >= 0.22) {
+    s.distTimer = 0;
+    arcadeScore += 5;
+    updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+  }
+
+  s.spawnTimer -= dt * turbo;
+  if (s.spawnTimer <= 0) {
+    s.spawnTimer = 0.65 + Math.random() * 0.45;
+    const laneIdx = Math.floor(Math.random() * 4);
+    if (Math.random() < 0.25) {
+      s.fuels.push({ lane: laneIdx, x: s.lanesX[laneIdx], y: -20 });
+    } else {
+      const icons = ['🚙', '🚕', '🚧', '🚚'];
+      s.obstacles.push({
+        lane: laneIdx,
+        x: s.lanesX[laneIdx],
+        y: -25,
+        icon: icons[Math.floor(Math.random() * icons.length)]
+      });
+    }
+  }
+
+  for (let i = s.obstacles.length - 1; i >= 0; i--) {
+    const ob = s.obstacles[i];
+    ob.y += speed * 0.85 * dt;
+    if (s.invuln <= 0 && Math.abs(ob.x - s.carX) < 24 && Math.abs(ob.y - 270) < 28) {
+      s.lives--;
+      s.invuln = 1.2;
+      playRetroSound('hit');
+      s.obstacles.splice(i, 1);
+      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+      if (s.lives <= 0) { triggerArcadeGameOver(); return; }
+      continue;
+    }
+    if (ob.y > 340) s.obstacles.splice(i, 1);
+  }
+
+  for (let i = s.fuels.length - 1; i >= 0; i--) {
+    const f = s.fuels[i];
+    f.y += speed * 0.85 * dt;
+    if (Math.abs(f.x - s.carX) < 24 && Math.abs(f.y - 270) < 28) {
+      arcadeScore += 25;
+      playRetroSound('coin');
+      s.fuels.splice(i, 1);
+      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+      continue;
+    }
+    if (f.y > 340) s.fuels.splice(i, 1);
+  }
+}
+
+function drawRacing(ctx) {
+  // Side grass
+  ctx.fillStyle = '#15803d';
+  ctx.fillRect(0, 0, 300, 320);
+
+  // Road
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(40, 0, 220, 320);
+
+  // Curbs
+  ctx.fillStyle = '#ef4444';
+  ctx.fillRect(36, 0, 4, 320);
+  ctx.fillRect(260, 0, 4, 320);
+
+  const s = gameState;
+  // Moving lane lines
+  ctx.fillStyle = '#fef08a';
+  [95, 150, 205].forEach(lx => {
+    for (let y = s.scrollOffset - 40; y < 320; y += 40) {
+      ctx.fillRect(lx - 1.5, y, 3, 20);
+    }
+  });
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '24px sans-serif';
+  s.fuels.forEach(f => ctx.fillText('⛽', f.x, f.y));
+  s.obstacles.forEach(ob => ctx.fillText(ob.icon, ob.x, ob.y));
+
+  // Player Car at bottom (blink if invuln)
+  if (s.invuln <= 0 || Math.floor(s.invuln * 12) % 2 === 0) {
+    ctx.font = '28px sans-serif';
+    ctx.fillText('🏎️', s.carX, 270);
+  }
+}
+
+// =====================================================================
+// GAME 5: 🚀 SPACE SHOOTER
+// =====================================================================
+function initShooter() {
+  gameState = {
+    shipX: 150,
+    shipY: 275,
+    bullets: [],
+    enemies: [],
+    enemyBullets: [],
+    fireTimer: 0,
+    spawnTimer: 0.3,
+    lives: 3,
+    invuln: 0
+  };
+  updateArcadeHud(0, '❤️ ชีวิต', 3);
+}
+
+function shooterFire() {
+  const s = gameState;
+  s.bullets.push({ x: s.shipX, y: s.shipY - 14 });
+  playRetroSound('shoot');
+}
+
+function updateShooter(dt) {
+  const s = gameState;
+  const spd = 210;
+  if (arcadeInputState.left) s.shipX = Math.max(18, s.shipX - spd * dt);
+  if (arcadeInputState.right) s.shipX = Math.min(282, s.shipX + spd * dt);
+  if (arcadeInputState.up) s.shipY = Math.max(120, s.shipY - spd * dt);
+  if (arcadeInputState.down) s.shipY = Math.min(295, s.shipY + spd * dt);
+
+  if (s.invuln > 0) s.invuln -= dt;
+
+  // Auto-fire
+  s.fireTimer += dt;
+  const fireInterval = arcadeInputState.a ? 0.14 : 0.24;
+  if (s.fireTimer >= fireInterval) {
+    s.fireTimer = 0;
+    s.bullets.push({ x: s.shipX, y: s.shipY - 14 });
+  }
+
+  // Spawn enemies
+  s.spawnTimer -= dt;
+  if (s.spawnTimer <= 0) {
+    s.spawnTimer = Math.max(0.45, 1.05 - arcadeScore * 0.0012);
+    const isBoss = Math.random() < 0.2;
+    s.enemies.push({
+      x: 24 + Math.random() * 252,
+      y: -20,
+      vy: 65 + Math.random() * 45 + Math.min(80, arcadeScore * 0.1),
+      hp: isBoss ? 2 : 1,
+      icon: isBoss ? '🛸' : '👾',
+      shootTimer: 0.9 + Math.random() * 1.2
+    });
+  }
+
+  for (let i = s.bullets.length - 1; i >= 0; i--) {
+    s.bullets[i].y -= 360 * dt;
+    if (s.bullets[i].y < -10) s.bullets.splice(i, 1);
+  }
+
+  for (let i = s.enemies.length - 1; i >= 0; i--) {
+    const en = s.enemies[i];
+    en.y += en.vy * dt;
+    en.shootTimer -= dt;
+    if (en.shootTimer <= 0 && en.y > 10 && en.y < 200) {
+      en.shootTimer = 2.0;
+      s.enemyBullets.push({ x: en.x, y: en.y + 12 });
+    }
+
+    // Check bullet collision
+    let destroyed = false;
+    for (let j = s.bullets.length - 1; j >= 0; j--) {
+      const b = s.bullets[j];
+      if (Math.abs(b.x - en.x) < 16 && Math.abs(b.y - en.y) < 16) {
+        s.bullets.splice(j, 1);
+        en.hp--;
+        if (en.hp <= 0) {
+          arcadeScore += en.icon === '🛸' ? 25 : 10;
+          playRetroSound('eat');
+          updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+          s.enemies.splice(i, 1);
+          destroyed = true;
+          break;
+        }
+      }
+    }
+    if (destroyed) continue;
+
+    // Ship collision
+    if (s.invuln <= 0 && Math.abs(en.x - s.shipX) < 20 && Math.abs(en.y - s.shipY) < 20) {
+      s.lives--;
+      s.invuln = 1.2;
+      playRetroSound('hit');
+      s.enemies.splice(i, 1);
+      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+      if (s.lives <= 0) { triggerArcadeGameOver(); return; }
+      continue;
+    }
+
+    if (en.y > 335) s.enemies.splice(i, 1);
+  }
+
+  for (let i = s.enemyBullets.length - 1; i >= 0; i--) {
+    const eb = s.enemyBullets[i];
+    eb.y += 170 * dt;
+    if (s.invuln <= 0 && Math.abs(eb.x - s.shipX) < 15 && Math.abs(eb.y - s.shipY) < 15) {
+      s.lives--;
+      s.invuln = 1.2;
+      playRetroSound('hit');
+      s.enemyBullets.splice(i, 1);
+      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+      if (s.lives <= 0) { triggerArcadeGameOver(); return; }
+      continue;
+    }
+    if (eb.y > 330) s.enemyBullets.splice(i, 1);
+  }
+}
+
+function drawShooter(ctx) {
+  ctx.fillStyle = '#020617';
+  ctx.fillRect(0, 0, 300, 320);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  for (let i = 0; i < 20; i++) ctx.fillRect((i * 47) % 298, (i * 71) % 315, 2, 2);
+
+  const s = gameState;
+  // Player Lasers
+  ctx.fillStyle = '#38bdf8';
+  s.bullets.forEach(b => ctx.fillRect(b.x - 2, b.y - 6, 4, 10));
+
+  // Enemy Lasers
+  ctx.fillStyle = '#f87171';
+  s.enemyBullets.forEach(eb => {
+    ctx.beginPath(); ctx.arc(eb.x, eb.y, 4, 0, Math.PI * 2); ctx.fill();
+  });
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '22px sans-serif';
+  s.enemies.forEach(en => ctx.fillText(en.icon, en.x, en.y));
+
+  if (s.invuln <= 0 || Math.floor(s.invuln * 12) % 2 === 0) {
+    ctx.font = '26px sans-serif';
+    ctx.fillText('🚀', s.shipX, s.shipY);
+  }
+}
+
+// =====================================================================
+// GAME 6: 🧱 BRICK BREAKER
+// =====================================================================
+function initBrick() {
+  gameState = {
+    paddleX: 150,
+    paddleW: 66,
+    ballX: 150,
+    ballY: 268,
+    vx: 135,
+    vy: -165,
+    launched: false,
+    lives: 3,
+    bricks: []
+  };
+  spawnBricksWave();
+  updateArcadeHud(0, '❤️ ชีวิต', 3);
+}
+
+function spawnBricksWave() {
+  const colors = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8'];
+  gameState.bricks = [];
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 6; c++) {
+      gameState.bricks.push({
+        x: 12 + c * 46,
+        y: 28 + r * 20,
+        w: 42,
+        h: 14,
+        color: colors[r],
+        alive: true
+      });
+    }
+  }
+}
+
+function updateBrick(dt) {
+  const s = gameState;
+  if (arcadeInputState.left) s.paddleX = Math.max(s.paddleW / 2, s.paddleX - 240 * dt);
+  if (arcadeInputState.right) s.paddleX = Math.min(300 - s.paddleW / 2, s.paddleX + 240 * dt);
+
+  if (!s.launched) {
+    s.ballX = s.paddleX;
+    s.ballY = 272;
+    return;
+  }
+
+  s.ballX += s.vx * dt;
+  s.ballY += s.vy * dt;
+
+  if (s.ballX <= 6) { s.ballX = 6; s.vx = Math.abs(s.vx); playRetroSound('jump'); }
+  if (s.ballX >= 294) { s.ballX = 294; s.vx = -Math.abs(s.vx); playRetroSound('jump'); }
+  if (s.ballY <= 6) { s.ballY = 6; s.vy = Math.abs(s.vy); playRetroSound('jump'); }
+
+  // Paddle hit
+  if (s.vy > 0 && s.ballY >= 274 && s.ballY <= 288 && Math.abs(s.ballX - s.paddleX) <= s.paddleW / 2 + 5) {
+    const offset = (s.ballX - s.paddleX) / (s.paddleW / 2);
+    s.vx = offset * 190;
+    s.vy = -Math.abs(s.vy);
+    playRetroSound('jump');
+  }
+
+  // Brick hit
+  let aliveCount = 0;
+  for (let b of s.bricks) {
+    if (!b.alive) continue;
+    aliveCount++;
+    if (s.ballX >= b.x - 4 && s.ballX <= b.x + b.w + 4 && s.ballY >= b.y - 4 && s.ballY <= b.y + b.h + 4) {
+      b.alive = false;
+      aliveCount--;
+      s.vy = -s.vy;
+      arcadeScore += 10;
+      playRetroSound('brick');
+      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+      break;
+    }
+  }
+
+  if (aliveCount === 0) {
+    spawnBricksWave();
+    s.launched = false;
+    s.vy *= 1.08;
+    playRetroSound('line');
+  }
+
+  if (s.ballY > 325) {
+    s.lives--;
+    playRetroSound('hit');
+    updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+    if (s.lives <= 0) { triggerArcadeGameOver(); return; }
+    s.launched = false;
+  }
+}
+
+function drawBrick(ctx) {
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 300, 320);
+
+  const s = gameState;
+  s.bricks.forEach(b => {
+    if (!b.alive) return;
+    ctx.fillStyle = b.color;
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.fillRect(b.x, b.y, b.w, 3);
+  });
+
+  // Paddle
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(s.paddleX - s.paddleW / 2, 280, s.paddleW, 10);
+
+  // Ball
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(s.ballX, s.ballY, 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (!s.launched) {
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('แตะจอหรือกด A เพื่อปล่อยลูกบอล', 150, 225);
+  }
+}
+
+// =====================================================================
+// GAME 7: 🧩 RETRO TETRIS (10x18 GRID + NEXT PREVIEW)
+// =====================================================================
+const TETRIS_SHAPES = [
+  { color: '#06b6d4', mat: [[1, 1, 1, 1]] }, // I
+  { color: '#facc15', mat: [[1, 1], [1, 1]] }, // O
+  { color: '#a855f7', mat: [[0, 1, 0], [1, 1, 1]] }, // T
+  { color: '#22c55e', mat: [[0, 1, 1], [1, 1, 0]] }, // S
+  { color: '#ef4444', mat: [[1, 1, 0], [0, 1, 1]] }, // Z
+  { color: '#3b82f6', mat: [[1, 0, 0], [1, 1, 1]] }, // J
+  { color: '#f97316', mat: [[0, 0, 1], [1, 1, 1]] }  // L
+];
+
+function initTetris() {
+  const board = Array.from({ length: 18 }, () => Array(10).fill(null));
+  gameState = {
+    board: board,
+    piece: randomTetrisPiece(),
+    next: randomTetrisPiece(),
+    lines: 0,
+    dropTimer: 0,
+    dropInterval: 0.65
+  };
+  updateArcadeHud(0, '🧩 แถว', 0);
+}
+
+function randomTetrisPiece() {
+  const tpl = TETRIS_SHAPES[Math.floor(Math.random() * TETRIS_SHAPES.length)];
+  return {
+    mat: tpl.mat.map(r => r.slice()),
+    color: tpl.color,
+    x: Math.floor((10 - tpl.mat[0].length) / 2),
+    y: 0
+  };
+}
+
+function tetrisValid(mat, px, py) {
+  const b = gameState.board;
+  for (let r = 0; r < mat.length; r++) {
+    for (let c = 0; c < mat[r].length; c++) {
+      if (!mat[r][c]) continue;
+      const nx = px + c;
+      const ny = py + r;
+      if (nx < 0 || nx >= 10 || ny >= 18) return false;
+      if (ny >= 0 && b[ny][nx]) return false;
+    }
+  }
+  return true;
+}
+
+function tetrisMove(dx) {
+  const p = gameState.piece;
+  if (tetrisValid(p.mat, p.x + dx, p.y)) {
+    p.x += dx;
+    playRetroSound('jump');
+  }
+}
+
+function tetrisRotate() {
+  const p = gameState.piece;
+  const rows = p.mat.length, cols = p.mat[0].length;
+  const rot = Array.from({ length: cols }, (_, c) =>
+    Array.from({ length: rows }, (_, r) => p.mat[rows - 1 - r][c])
+  );
+  // Wall kick try offsets
+  for (let ox of [0, -1, 1, -2, 2]) {
+    if (tetrisValid(rot, p.x + ox, p.y)) {
+      p.mat = rot;
+      p.x += ox;
+      playRetroSound('jump');
+      return;
+    }
+  }
+}
+
+function tetrisSoftDrop() {
+  const p = gameState.piece;
+  if (tetrisValid(p.mat, p.x, p.y + 1)) {
+    p.y++;
+    gameState.dropTimer = 0;
+  } else {
+    tetrisLockPiece();
+  }
+}
+
+function tetrisHardDrop() {
+  const p = gameState.piece;
+  while (tetrisValid(p.mat, p.x, p.y + 1)) {
+    p.y++;
+    arcadeScore += 1;
+  }
+  tetrisLockPiece();
+}
+
+function tetrisLockPiece() {
+  const s = gameState;
+  const p = s.piece;
+  for (let r = 0; r < p.mat.length; r++) {
+    for (let c = 0; c < p.mat[r].length; c++) {
+      if (!p.mat[r][c]) continue;
+      if (p.y + r < 0) { triggerArcadeGameOver(); return; }
+      s.board[p.y + r][p.x + c] = p.color;
+    }
+  }
+
+  // Clear full lines
+  let cleared = 0;
+  for (let r = 17; r >= 0; r--) {
+    if (s.board[r].every(cell => cell !== null)) {
+      s.board.splice(r, 1);
+      s.board.unshift(Array(10).fill(null));
+      cleared++;
+      r++;
+    }
+  }
+  if (cleared > 0) {
+    const pts = [0, 100, 300, 500, 800][cleared] || 800;
+    arcadeScore += pts;
+    s.lines += cleared;
+    s.dropInterval = Math.max(0.18, 0.65 - Math.floor(s.lines / 5) * 0.06);
+    playRetroSound('line');
+  } else {
+    playRetroSound('hit');
+  }
+
+  s.piece = s.next;
+  s.next = randomTetrisPiece();
+  updateArcadeHud(arcadeScore, '🧩 แถว', s.lines);
+
+  if (!tetrisValid(s.piece.mat, s.piece.x, s.piece.y)) {
+    triggerArcadeGameOver();
+  }
+}
+
+function updateTetris(dt) {
+  const s = gameState;
+  s.dropTimer += dt;
+  const speed = arcadeInputState.down ? 0.07 : s.dropInterval;
+  if (s.dropTimer >= speed) {
+    s.dropTimer = 0;
+    tetrisSoftDrop();
+  }
+}
+
+function drawTetris(ctx) {
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 300, 320);
+
+  // Board area: 170x306 centered/left @ x=25, y=7, cell=17
+  const ox = 24, oy = 7, cell = 17;
+  ctx.fillStyle = '#020617';
+  ctx.fillRect(ox, oy, 10 * cell, 18 * cell);
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(ox - 1, oy - 1, 10 * cell + 2, 18 * cell + 2);
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 1;
+  for (let c = 1; c < 10; c++) { ctx.beginPath(); ctx.moveTo(ox + c * cell, oy); ctx.lineTo(ox + c * cell, oy + 18 * cell); ctx.stroke(); }
+  for (let r = 1; r < 18; r++) { ctx.beginPath(); ctx.moveTo(ox, oy + r * cell); ctx.lineTo(ox + 10 * cell, oy + r * cell); ctx.stroke(); }
+
+  const s = gameState;
+  // Locked blocks
+  for (let r = 0; r < 18; r++) {
+    for (let c = 0; c < 10; c++) {
+      if (s.board[r][c]) {
+        ctx.fillStyle = s.board[r][c];
+        ctx.fillRect(ox + c * cell + 1, oy + r * cell + 1, cell - 2, cell - 2);
+      }
+    }
+  }
+
+  // Ghost shadow
+  let ghostY = s.piece.y;
+  while (tetrisValid(s.piece.mat, s.piece.x, ghostY + 1)) ghostY++;
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  for (let r = 0; r < s.piece.mat.length; r++) {
+    for (let c = 0; c < s.piece.mat[r].length; c++) {
+      if (s.piece.mat[r][c]) {
+        ctx.fillRect(ox + (s.piece.x + c) * cell + 1, oy + (ghostY + r) * cell + 1, cell - 2, cell - 2);
+      }
+    }
+  }
+
+  // Active piece
+  ctx.fillStyle = s.piece.color;
+  for (let r = 0; r < s.piece.mat.length; r++) {
+    for (let c = 0; c < s.piece.mat[r].length; c++) {
+      if (s.piece.mat[r][c]) {
+        ctx.fillRect(ox + (s.piece.x + c) * cell + 1, oy + (s.piece.y + r) * cell + 1, cell - 2, cell - 2);
+      }
+    }
+  }
+
+  // Side Info & Next Piece Preview
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(206, 12, 82, 92);
+  ctx.strokeStyle = '#475569';
+  ctx.strokeRect(206, 12, 82, 92);
+
+  ctx.fillStyle = '#fef08a';
+  ctx.font = 'bold 11px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('NEXT', 247, 28);
+
+  const np = s.next;
+  const nCell = 13;
+  const nx = 247 - (np.mat[0].length * nCell) / 2;
+  const ny = 64 - (np.mat.length * nCell) / 2;
+  ctx.fillStyle = np.color;
+  for (let r = 0; r < np.mat.length; r++) {
+    for (let c = 0; c < np.mat[r].length; c++) {
+      if (np.mat[r][c]) ctx.fillRect(nx + c * nCell + 1, ny + r * nCell + 1, nCell - 2, nCell - 2);
+    }
+  }
+
+  // Side Lines box
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(206, 118, 82, 60);
+  ctx.strokeStyle = '#475569';
+  ctx.strokeRect(206, 118, 82, 60);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = 'bold 10px sans-serif';
+  ctx.fillText('LINES', 247, 136);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.fillText(s.lines, 247, 160);
+}
+
+
 // Initial render calls
 try {
   renderTempleStamps();
   loadAndRenderExpenses();
+  updateHomeArcadeBanner();
 } catch(e) {}
 </script>
 </body>
