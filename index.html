@@ -9478,6 +9478,64 @@ const ARCADE_GAMES_CATALOG = [
   }
 ];
 
+
+// =====================================================================
+// 🎨 KENNEY CC0 SPRITE ASSET LOADER & PARTICLE FX
+// =====================================================================
+const ARCADE_IMG = {};
+const ARCADE_SPRITE_FILES = [
+  'car_red', 'car_blue', 'car_green', 'car_yellow', 'car_pink',
+  'traffic_yellow', 'traffic_blue', 'traffic_truck', 'fuel_car',
+  'road_curb', 'road_plain', 'road_finish', 'land_grass', 'land_dirt',
+  'cone', 'barrier', 'oil', 'tree_race', 'tires',
+  'tank_red', 'tank_blue', 'tank_green', 'tank_yellow', 'tank_black',
+  'turret_red', 'turret_blue', 'turret_green', 'turret_yellow', 'turret_black',
+  'bullet_yellow', 'bullet_red',
+  'tile_grass', 'tile_dirt', 'tile_sand', 'tile_bush', 'tile_brick', 'tile_steel', 'crate_red',
+  'boom_0', 'boom_1', 'boom_2', 'boom_3', 'boom_4'
+];
+
+function preloadArcadeAssets() {
+  ARCADE_SPRITE_FILES.forEach(name => {
+    const img = new Image();
+    img.src = 'assets/games/' + name + '.png';
+    ARCADE_IMG[name] = img;
+  });
+}
+preloadArcadeAssets();
+
+function drawSprite(ctx, name, x, y, w, h, rot = 0) {
+  const img = ARCADE_IMG[name];
+  if (!img || !img.complete || img.naturalWidth === 0) return false;
+  ctx.save();
+  ctx.translate(x, y);
+  if (rot) ctx.rotate(rot);
+  ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  ctx.restore();
+  return true;
+}
+
+let arcadeExplosions = [];
+function spawnExplosionFX(x, y, scale = 1) {
+  arcadeExplosions.push({ x, y, scale, timer: 0, dur: 0.42 });
+}
+function updateExplosionFX(dt) {
+  for (let i = arcadeExplosions.length - 1; i >= 0; i--) {
+    arcadeExplosions[i].timer += dt;
+    if (arcadeExplosions[i].timer >= arcadeExplosions[i].dur) arcadeExplosions.splice(i, 1);
+  }
+}
+function drawExplosionFX(ctx, ox = 0, oy = 0) {
+  arcadeExplosions.forEach(fx => {
+    const frame = Math.min(4, Math.floor((fx.timer / fx.dur) * 5));
+    const sz = 28 * fx.scale * (0.8 + (frame * 0.15));
+    if (!drawSprite(ctx, 'boom_' + frame, ox + fx.x, oy + fx.y, sz, sz)) {
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.7)';
+      ctx.beginPath(); ctx.arc(ox + fx.x, oy + fx.y, sz / 2, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+}
+
 function mulberry32(a) {
   return function () {
     let t = (a += 0x6D2B79F5);
@@ -10626,31 +10684,41 @@ function initArcadeCanvasControls() {
 }
 
 // =====================================================================
-// GAME 1: 🏎️ ROAD FIGHTER (4 STAGES, FUEL, TRUCKS, OIL SLICKS, 5P RACE)
+// GAME 1: 🏎️ ROAD FIGHTER (REBALANCED & KENNEY RACING ASSETS)
 // =====================================================================
 const RF_STAGES = [
-  { name: 'Stage 1: ทางด่วน', bg: '#15803d', road: '#334155', len: 1500 },
-  { name: 'Stage 2: สะพานข้ามน้ำ', bg: '#0284c7', road: '#475569', len: 1700 },
-  { name: 'Stage 3: ถนนเลียบทะเล', bg: '#0369a1', road: '#334155', len: 1900 },
-  { name: 'Stage 4: ช่องเขา', bg: '#78350f', road: '#1e293b', len: 2100 }
+  { name: 'Stage 1: ทางด่วน', terrain: 'land_grass', bgFallback: '#15803d', len: 1500, spacing: 155 },
+  { name: 'Stage 2: สะพานข้ามน้ำ', terrain: 'water', bgFallback: '#0284c7', len: 1700, spacing: 140 },
+  { name: 'Stage 3: ถนนเลียบทะเล', terrain: 'land_dirt', bgFallback: '#0369a1', len: 1900, spacing: 125 },
+  { name: 'Stage 4: ช่องเขา', terrain: 'land_dirt', bgFallback: '#78350f', len: 2100, spacing: 115 }
 ];
 
+const RF_PLAYER_CARS = ['car_red', 'car_blue', 'car_green', 'car_yellow', 'car_pink'];
+
 function initRoadFighter(seed) {
+  arcadeExplosions = [];
   const rng = mulberry32(seed || 777);
-  // Pre-generate deterministic traffic & hazards per stage
+  const lanes = [56, 98, 140, 182];
+
+  // Fair & fun traffic schedule: wide spacing & guaranteed >= 2 open lanes!
   const stageSpawns = RF_STAGES.map((st, sIdx) => {
     const list = [];
-    for (let d = 140; d < st.len - 100; d += (65 - sIdx * 6)) {
-      const lanes = [55, 97, 139, 181];
+    for (let d = 170; d < st.len - 120; d += st.spacing) {
       const laneIdx = Math.floor(rng() * 4);
       const r = rng();
       let kind = 'yellow';
-      if (r < 0.16) kind = 'rainbow';
-      else if (r < 0.34) kind = 'truck';
-      else if (r < 0.50 && sIdx >= 1) kind = 'blue';
-      else if (r < 0.62 && sIdx >= 1) kind = 'oil';
-      else if (r < 0.72 && sIdx >= 2) kind = 'hole';
+      if (r < 0.22) kind = 'fuel';
+      else if (r < 0.42) kind = 'truck';
+      else if (r < 0.56 && sIdx >= 1) kind = 'blue';
+      else if (r < 0.66 && sIdx >= 1) kind = 'oil';
+      else if (r < 0.74 && sIdx >= 2) kind = 'cone';
       list.push({ dist: d, x: lanes[laneIdx], baseX: lanes[laneIdx], kind: kind, spawned: false, swervePhase: rng() * 6 });
+
+      // In Stage 3-4, occasionally add 1 second car in a non-adjacent or safe lane (still leaving 2 lanes free!)
+      if (sIdx >= 2 && rng() < 0.35 && kind !== 'fuel') {
+        const lane2 = (laneIdx + 2) % 4;
+        list.push({ dist: d + 12, x: lanes[lane2], baseX: lanes[lane2], kind: 'yellow', spawned: false, swervePhase: 0 });
+      }
     }
     return list;
   });
@@ -10663,7 +10731,8 @@ function initRoadFighter(seed) {
     dist: 0,
     totalDist: 0,
     fuel: 100,
-    carX: 97 + (mySlot % 2) * 42,
+    carX: 98 + (mySlot % 2) * 42,
+    carSprite: RF_PLAYER_CARS[mySlot] || 'car_red',
     carColor: PLAYER_COLORS[mySlot],
     spinTimer: 0,
     invuln: 0,
@@ -10682,34 +10751,35 @@ function initRoadFighter(seed) {
 function updateRoadFighter(dt) {
   const s = gameState;
   const st = RF_STAGES[s.stageIdx];
+  updateExplosionFX(dt);
   if (s.stageBannerTimer > 0) s.stageBannerTimer -= dt;
   if (s.invuln > 0) s.invuln -= dt;
 
   const isTurbo = arcadeInputState.a && s.spinTimer <= 0;
   const isBrake = arcadeInputState.b;
-  let speed = isTurbo ? 260 : (isBrake ? 105 : 175);
+  let speed = isTurbo ? 255 : (isBrake ? 105 : 175);
   if (s.spinTimer > 0) {
     s.spinTimer -= dt;
-    speed = 110;
-    s.carX += Math.sin(s.spinTimer * 18) * 120 * dt;
+    speed = 115;
+    s.carX += Math.sin(s.spinTimer * 16) * 95 * dt;
   } else {
-    if (arcadeInputState.left) s.carX -= 165 * dt;
-    if (arcadeInputState.right) s.carX += 165 * dt;
+    if (arcadeInputState.left) s.carX -= 168 * dt;
+    if (arcadeInputState.right) s.carX += 168 * dt;
   }
 
-  // Guardrail bounds
-  if (s.carX < 38 || s.carX > 220) {
-    s.carX = Math.max(40, Math.min(218, s.carX));
+  // Soft guardrail bump (no harsh penalty on minor graze)
+  if (s.carX < 40 || s.carX > 198) {
+    s.carX = Math.max(41, Math.min(197, s.carX));
     if (s.invuln <= 0) {
-      s.fuel -= 8;
-      s.invuln = 0.6;
+      s.fuel -= 5;
+      s.invuln = 0.7;
       playRetroSound('hit');
     }
   }
 
   s.dist += speed * dt;
   s.totalDist += speed * dt;
-  s.fuel -= (isTurbo ? 4.2 : 2.6) * dt;
+  s.fuel -= (isTurbo ? 3.5 : 2.1) * dt;
   arcadeScore = Math.floor(s.totalDist / 5);
 
   if (s.fuel <= 0) {
@@ -10719,44 +10789,43 @@ function updateRoadFighter(dt) {
     return;
   }
 
-  // Spawn upcoming hazards from stage schedule
   const schedule = s.stageSpawns[s.stageIdx];
   for (let item of schedule) {
     if (!item.spawned && item.dist <= s.dist + 340) {
       item.spawned = true;
-      s.activeHazards.push({ ...item, y: -30 });
+      s.activeHazards.push({ ...item, y: -32 });
     }
   }
 
-  // Move hazards & collisions
   for (let i = s.activeHazards.length - 1; i >= 0; i--) {
     const h = s.activeHazards[i];
-    const relSpd = (h.kind === 'oil' || h.kind === 'hole') ? speed : (speed - 55);
+    const relSpd = (h.kind === 'oil' || h.kind === 'cone') ? speed : (speed - 52);
     h.y += relSpd * dt;
     if (h.kind === 'blue') {
-      h.swervePhase += dt * 3;
-      h.x = h.baseX + Math.sin(h.swervePhase) * 28;
+      h.swervePhase += dt * 2.5;
+      h.x = Math.max(46, Math.min(194, h.baseX + Math.sin(h.swervePhase) * 24));
     }
 
-    const hitW = h.kind === 'truck' ? 24 : 20;
-    const hitH = h.kind === 'truck' ? 32 : 24;
+    const hitW = h.kind === 'truck' ? 20 : 18;
+    const hitH = h.kind === 'truck' ? 28 : 23;
     if (Math.abs(h.x - s.carX) < hitW && Math.abs(h.y - 260) < hitH) {
-      if (h.kind === 'rainbow') {
-        s.fuel = Math.min(100, s.fuel + 28);
+      if (h.kind === 'fuel') {
+        s.fuel = Math.min(100, s.fuel + 30);
         arcadeScore += 150;
         playRetroSound('coin');
         s.activeHazards.splice(i, 1);
         continue;
       } else if (h.kind === 'oil') {
         if (s.spinTimer <= 0) {
-          s.spinTimer = 0.75;
+          s.spinTimer = 0.65;
           playRetroSound('jump');
         }
         s.activeHazards.splice(i, 1);
         continue;
       } else if (s.invuln <= 0) {
-        s.fuel -= 18;
-        s.invuln = 1.0;
+        s.fuel -= 14;
+        s.invuln = 1.1;
+        spawnExplosionFX(s.carX, 250, 1.3);
         playRetroSound('boom');
         s.activeHazards.splice(i, 1);
         continue;
@@ -10765,7 +10834,6 @@ function updateRoadFighter(dt) {
     if (h.y > 350) s.activeHazards.splice(i, 1);
   }
 
-  // Stage Finish Check
   if (s.dist >= st.len) {
     const fuelBonus = Math.floor(s.fuel * 8);
     arcadeScore += fuelBonus;
@@ -10788,129 +10856,140 @@ function updateRoadFighter(dt) {
 function drawRoadFighter(ctx) {
   const s = gameState;
   const st = RF_STAGES[s.stageIdx];
+  const scrollY = (s.dist * 1.4) % 64;
 
-  // Background terrain
-  ctx.fillStyle = st.bg;
+  // 1. Tiled Realistic Side Terrain (Grass / Water / Dirt)
+  ctx.fillStyle = st.bgFallback;
   ctx.fillRect(0, 0, 240, 320);
 
-  // Road
-  ctx.fillStyle = st.road;
-  ctx.fillRect(26, 0, 206, 320);
-
-  // Red/White Curbs
-  const offset = (s.dist * 1.4) % 32;
-  for (let y = -32 + offset; y < 320; y += 32) {
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(22, y, 5, 16); ctx.fillRect(231, y, 5, 16);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(22, y + 16, 5, 16); ctx.fillRect(231, y + 16, 5, 16);
+  if (st.terrain !== 'water') {
+    for (let ty = -64 + scrollY; ty < 320; ty += 64) {
+      drawSprite(ctx, st.terrain, 16, ty + 32, 32, 64);
+      drawSprite(ctx, st.terrain, 224, ty + 32, 32, 64);
+      // Roadside trees
+      drawSprite(ctx, 'tree_race', 14, ty + 20, 22, 22);
+      drawSprite(ctx, 'tree_race', 226, ty + 48, 22, 22);
+    }
+  } else {
+    // River wave sparkles under bridge
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    for (let wy = -32 + (scrollY % 32); wy < 320; wy += 32) {
+      ctx.fillRect(4, wy, 14, 3);
+      ctx.fillRect(222, wy + 16, 14, 3);
+    }
   }
 
-  // Lane dashes
-  ctx.fillStyle = 'rgba(254, 240, 138, 0.7)';
-  [76, 129, 182].forEach(lx => {
+  // 2. Tiled Realistic Asphalt Road & Curbs
+  const roadTileW = 188, roadCenterX = 119;
+  for (let ry = -64 + scrollY; ry < 320; ry += 64) {
+    if (!drawSprite(ctx, 'road_curb', roadCenterX, ry + 32, roadTileW, 64)) {
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(25, ry, 188, 64);
+    }
+  }
+
+  // Subtle dashed highway lines on top of asphalt
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.72)';
+  [77, 119, 161].forEach(lx => {
     for (let y = -40 + (s.dist * 1.4) % 40; y < 320; y += 40) {
-      ctx.fillRect(lx - 1.5, y, 3, 20);
+      ctx.fillRect(lx - 1.5, y, 3, 18);
     }
   });
 
-  // Draw Finish Banner if close to stage end
+  // 3. Finish Line Banner (`road_finish`)
   const remainDist = st.len - s.dist;
   if (remainDist < 300) {
     const finY = 260 - remainDist;
-    for (let cx = 26; cx < 230; cx += 16) {
-      ctx.fillStyle = ((cx / 16) % 2 === 0) ? '#ffffff' : '#0f172a';
-      ctx.fillRect(cx, finY, 16, 10);
-      ctx.fillStyle = ((cx / 16) % 2 === 0) ? '#0f172a' : '#ffffff';
-      ctx.fillRect(cx, finY + 10, 16, 10);
+    if (!drawSprite(ctx, 'road_finish', roadCenterX, finY, roadTileW, 44)) {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(25, finY, 188, 16);
     }
   }
 
-  // Hazards
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  // 4. Realistic Hazards & Bonus Fuel Car
   s.activeHazards.forEach(h => {
-    if (h.kind === 'truck') { ctx.font = '26px sans-serif'; ctx.fillText('🚚', h.x, h.y); }
-    else if (h.kind === 'blue') { ctx.font = '22px sans-serif'; ctx.fillText('🚙', h.x, h.y); }
-    else if (h.kind === 'yellow') { ctx.font = '22px sans-serif'; ctx.fillText('🚕', h.x, h.y); }
-    else if (h.kind === 'rainbow') { ctx.font = '22px sans-serif'; ctx.fillText('🌈', h.x, h.y); }
-    else if (h.kind === 'oil') { ctx.font = '20px sans-serif'; ctx.fillText('🛢️', h.x, h.y); }
-    else { ctx.font = '18px sans-serif'; ctx.fillText('🕳️', h.x, h.y); }
+    // Drop shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath(); ctx.ellipse(h.x + 2, h.y + 3, 11, 16, 0, 0, Math.PI * 2); ctx.fill();
+
+    if (h.kind === 'truck') {
+      drawSprite(ctx, 'traffic_truck', h.x, h.y, 26, 42);
+    } else if (h.kind === 'blue') {
+      drawSprite(ctx, 'traffic_blue', h.x, h.y, 22, 36);
+    } else if (h.kind === 'yellow') {
+      drawSprite(ctx, 'traffic_yellow', h.x, h.y, 22, 36);
+    } else if (h.kind === 'fuel') {
+      // Glowing halo around fuel bonus car
+      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(h.x, h.y, 20, 0, Math.PI * 2); ctx.stroke();
+      drawSprite(ctx, 'fuel_car', h.x, h.y, 22, 36);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('FUEL+', h.x, h.y - 23);
+    } else if (h.kind === 'oil') {
+      drawSprite(ctx, 'oil', h.x, h.y, 26, 22);
+    } else {
+      drawSprite(ctx, 'cone', h.x, h.y, 18, 18);
+    }
   });
 
-  // Render Nearby Other Players on the Highway!
+  // 5. Render Nearby Multiplayer Cars
   if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
     Object.values(currentRoomData.players).forEach(p => {
       if (p.id === arcadeClientId || p.alive === false) return;
       const dDiff = (p.dist || 0) - s.totalDist;
       if (Math.abs(dDiff) < 250) {
-        const py = 260 - dDiff;
-        const px = p.x || 129;
-        ctx.save();
-        ctx.globalAlpha = 0.85;
-        ctx.fillStyle = PLAYER_COLORS[p.slot];
-        ctx.fillRect(px - 10, py - 15, 20, 30);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 9px sans-serif';
-        ctx.fillText(p.name.slice(0, 5), px, py - 21);
+        const py = 260 - dDiff, px = p.x || 119;
+        ctx.save(); ctx.globalAlpha = 0.88;
+        drawSprite(ctx, RF_PLAYER_CARS[p.slot] || 'car_blue', px, py, 22, 36);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(p.name.slice(0, 6), px, py - 23);
         ctx.restore();
       }
     });
   }
 
-  // Player Car
+  // 6. Player Car Sprite + Shadow
   if (s.invuln <= 0 || Math.floor(s.invuln * 14) % 2 === 0) {
-    ctx.save();
-    ctx.translate(s.carX, 260);
-    if (s.spinTimer > 0) ctx.rotate(s.spinTimer * 16);
-    ctx.fillStyle = s.carColor;
-    ctx.fillRect(-10, -15, 20, 30);
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(-12, -11, 3, 8); ctx.fillRect(9, -11, 3, 8);
-    ctx.fillRect(-12, 5, 3, 8); ctx.fillRect(9, 5, 3, 8);
-    ctx.fillStyle = '#fef08a';
-    ctx.fillRect(-6, -12, 12, 6);
-    ctx.restore();
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath(); ctx.ellipse(s.carX + 2, 263, 11, 17, 0, 0, Math.PI * 2); ctx.fill();
+    const rot = s.spinTimer > 0 ? s.spinTimer * 16 : 0;
+    if (!drawSprite(ctx, s.carSprite, s.carX, 260, 23, 38, rot)) {
+      ctx.fillStyle = s.carColor; ctx.fillRect(s.carX - 10, 245, 20, 30);
+    }
   }
+
+  drawExplosionFX(ctx, 0, 0);
 
   // Stage Title Banner
   if (s.stageBannerTimer > 0) {
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-    ctx.fillRect(36, 130, 186, 40);
-    ctx.fillStyle = '#fef08a';
-    ctx.font = 'bold 13px sans-serif';
-    ctx.fillText(st.name, 129, 150);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+    ctx.fillRect(28, 130, 184, 38);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(28, 130, 184, 38);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(st.name, 120, 149);
   }
 
-  // Right Side Panel: Fuel Gauge + Live Course Minimap
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(240, 0, 60, 320);
-  ctx.strokeStyle = '#475569';
+  // Right Side Panel: Fuel & Course Minimap
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(240, 0, 60, 320);
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(240, 0); ctx.lineTo(240, 320); ctx.stroke();
 
-  ctx.fillStyle = '#fef08a';
-  ctx.font = 'bold 10px sans-serif';
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('FUEL', 270, 14);
-  ctx.fillStyle = '#334155';
-  ctx.fillRect(252, 24, 36, 12);
+  ctx.fillStyle = '#334155'; ctx.fillRect(252, 24, 36, 12);
   ctx.fillStyle = s.fuel > 30 ? '#22c55e' : '#ef4444';
   ctx.fillRect(252, 24, Math.max(0, (s.fuel / 100) * 36), 12);
 
-  // Course Minimap (Stage Progress + All 5 Racers)
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = 'bold 9px sans-serif';
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 9px sans-serif';
   ctx.fillText('GOAL 🏁', 270, 56);
-  ctx.fillStyle = '#334155';
-  ctx.fillRect(267, 68, 6, 230);
+  ctx.fillStyle = '#334155'; ctx.fillRect(267, 68, 6, 230);
 
   const totalCourseLen = RF_STAGES.reduce((acc, item) => acc + item.len, 0);
   if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
     Object.values(currentRoomData.players).forEach(p => {
       const pDist = p.id === arcadeClientId ? s.totalDist : (p.dist || 0);
       const frac = Math.min(1, pDist / totalCourseLen);
-      const dotY = 298 - frac * 230;
       ctx.fillStyle = PLAYER_COLORS[p.slot];
-      ctx.beginPath(); ctx.arc(270, dotY, p.id === arcadeClientId ? 6 : 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(270, 298 - frac * 230, p.id === arcadeClientId ? 6 : 4, 0, Math.PI * 2); ctx.fill();
     });
   } else {
     const frac = Math.min(1, s.totalDist / totalCourseLen);
@@ -10920,7 +10999,7 @@ function drawRoadFighter(ctx) {
 }
 
 // =====================================================================
-// GAME 2: 🧩 TETRIS BATTLE 5P (GARBAGE ATTACKS + CO-OP TARGET)
+// GAME 2: 🧩 TETRIS BATTLE 5P (3D GLOSSY CRYSTAL BLOCKS)
 // =====================================================================
 const TETRIS_SHAPES = [
   { color: '#06b6d4', mat: [[1, 1, 1, 1]] },
@@ -10932,18 +11011,29 @@ const TETRIS_SHAPES = [
   { color: '#f97316', mat: [[0, 0, 1], [1, 1, 1]] }
 ];
 
+function drawGlossyBlock(ctx, x, y, size, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
+  // Top-left bevel highlight
+  ctx.fillStyle = 'rgba(255,255,255,0.38)';
+  ctx.fillRect(x + 1, y + 1, size - 2, 3);
+  ctx.fillRect(x + 1, y + 1, 3, size - 2);
+  // Bottom-right bevel shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.32)';
+  ctx.fillRect(x + 1, y + size - 4, size - 2, 3);
+  ctx.fillRect(x + size - 4, y + 1, 3, size - 2);
+  // Inner shine
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.fillRect(x + 4, y + 4, size - 8, size - 8);
+}
+
 function initTetris(seed) {
   const rng = mulberry32(seed || 999);
   const board = Array.from({ length: 18 }, () => Array(10).fill(null));
   gameState = {
-    rng: rng,
-    board: board,
-    piece: randomTetrisPiece(rng),
-    next: randomTetrisPiece(rng),
-    lines: 0,
-    attacksSent: 0,
-    dropTimer: 0,
-    dropInterval: 0.65,
+    rng: rng, board: board,
+    piece: randomTetrisPiece(rng), next: randomTetrisPiece(rng),
+    lines: 0, attacksSent: 0, dropTimer: 0, dropInterval: 0.65,
     receiveGarbage: (rowsCount) => {
       for (let i = 0; i < rowsCount; i++) {
         const hole = Math.floor(Math.random() * 10);
@@ -10963,12 +11053,7 @@ function initTetris(seed) {
 function randomTetrisPiece(rng) {
   const r = rng ? rng() : Math.random();
   const tpl = TETRIS_SHAPES[Math.floor(r * TETRIS_SHAPES.length)];
-  return {
-    mat: tpl.mat.map(row => row.slice()),
-    color: tpl.color,
-    x: Math.floor((10 - tpl.mat[0].length) / 2),
-    y: 0
-  };
+  return { mat: tpl.mat.map(row => row.slice()), color: tpl.color, x: Math.floor((10 - tpl.mat[0].length) / 2), y: 0 };
 }
 
 function tetrisValid(mat, px, py) {
@@ -10994,9 +11079,7 @@ function tetrisRotate() {
   const rows = p.mat.length, cols = p.mat[0].length;
   const rot = Array.from({ length: cols }, (_, c) => Array.from({ length: rows }, (_, r) => p.mat[rows - 1 - r][c]));
   for (let ox of [0, -1, 1, -2, 2]) {
-    if (tetrisValid(rot, p.x + ox, p.y)) {
-      p.mat = rot; p.x += ox; playRetroSound('jump'); return;
-    }
+    if (tetrisValid(rot, p.x + ox, p.y)) { p.mat = rot; p.x += ox; playRetroSound('jump'); return; }
   }
 }
 
@@ -11021,12 +11104,10 @@ function tetrisLockPiece() {
       s.board[p.y + r][p.x + c] = p.color;
     }
   }
-
   let cleared = 0;
   for (let r = 17; r >= 0; r--) {
     if (s.board[r].every(cell => cell !== null)) {
-      s.board.splice(r, 1);
-      s.board.unshift(Array(10).fill(null));
+      s.board.splice(r, 1); s.board.unshift(Array(10).fill(null));
       cleared++; r++;
     }
   }
@@ -11036,23 +11117,14 @@ function tetrisLockPiece() {
     if (cleared >= 2) s.attacksSent += (cleared === 4 ? 4 : cleared - 1);
     s.dropInterval = Math.max(0.18, 0.65 - Math.floor(s.lines / 5) * 0.06);
     playRetroSound('line');
-  } else {
-    playRetroSound('hit');
-  }
+  } else playRetroSound('hit');
 
-  // Co-op shared target win check (30 lines combined)
   if (isMultiplayerActive() && currentRoomData && currentRoomData.teamMode === 'coop') {
-    const othersLines = Object.values(currentRoomData.players || {})
-      .filter(pl => pl.id !== arcadeClientId)
-      .reduce((acc, pl) => acc + (pl.lines || 0), 0);
-    if (s.lines + othersLines >= 30) {
-      triggerArcadeResult(true, '🤝 ทีมร่วมใจเคลียร์ครบ 30 แถวสำเร็จ!');
-      return;
-    }
+    const othersLines = Object.values(currentRoomData.players || {}).filter(pl => pl.id !== arcadeClientId).reduce((acc, pl) => acc + (pl.lines || 0), 0);
+    if (s.lines + othersLines >= 30) { triggerArcadeResult(true, '🤝 ทีมร่วมใจเคลียร์ครบ 30 แถวสำเร็จ!'); return; }
   }
 
-  s.piece = s.next;
-  s.next = randomTetrisPiece();
+  s.piece = s.next; s.next = randomTetrisPiece();
   updateArcadeHud(arcadeScore, '🧩 แถว', s.lines);
   if (!tetrisValid(s.piece.mat, s.piece.x, s.piece.y)) triggerArcadeGameOver();
 }
@@ -11068,46 +11140,43 @@ function drawTetris(ctx) {
   ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 300, 320);
   const ox = 20, oy = 7, cell = 17;
   ctx.fillStyle = '#020617'; ctx.fillRect(ox, oy, 10 * cell, 18 * cell);
-  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.strokeRect(ox - 1, oy - 1, 10 * cell + 2, 18 * cell + 2);
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.strokeRect(ox - 1, oy - 1, 10 * cell + 2, 18 * cell + 2);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
+  for (let c = 1; c < 10; c++) { ctx.beginPath(); ctx.moveTo(ox + c * cell, oy); ctx.lineTo(ox + c * cell, oy + 18 * cell); ctx.stroke(); }
+  for (let r = 1; r < 18; r++) { ctx.beginPath(); ctx.moveTo(ox, oy + r * cell); ctx.lineTo(ox + 10 * cell, oy + r * cell); ctx.stroke(); }
 
   const s = gameState;
   for (let r = 0; r < 18; r++) {
     for (let c = 0; c < 10; c++) {
-      if (s.board[r][c]) {
-        ctx.fillStyle = s.board[r][c];
-        ctx.fillRect(ox + c * cell + 1, oy + r * cell + 1, cell - 2, cell - 2);
-      }
+      if (s.board[r][c]) drawGlossyBlock(ctx, ox + c * cell, oy + r * cell, cell, s.board[r][c]);
     }
   }
 
   let ghostY = s.piece.y;
   while (tetrisValid(s.piece.mat, s.piece.x, ghostY + 1)) ghostY++;
-  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1;
   for (let r = 0; r < s.piece.mat.length; r++) {
     for (let c = 0; c < s.piece.mat[r].length; c++) {
-      if (s.piece.mat[r][c]) ctx.fillRect(ox + (s.piece.x + c) * cell + 1, oy + (ghostY + r) * cell + 1, cell - 2, cell - 2);
+      if (s.piece.mat[r][c]) ctx.strokeRect(ox + (s.piece.x + c) * cell + 2, oy + (ghostY + r) * cell + 2, cell - 4, cell - 4);
     }
   }
 
-  ctx.fillStyle = s.piece.color;
   for (let r = 0; r < s.piece.mat.length; r++) {
     for (let c = 0; c < s.piece.mat[r].length; c++) {
-      if (s.piece.mat[r][c]) ctx.fillRect(ox + (s.piece.x + c) * cell + 1, oy + (s.piece.y + r) * cell + 1, cell - 2, cell - 2);
+      if (s.piece.mat[r][c]) drawGlossyBlock(ctx, ox + (s.piece.x + c) * cell, oy + (s.piece.y + r) * cell, cell, s.piece.color);
     }
   }
 
-  // Side HUD
-  ctx.fillStyle = '#1e293b'; ctx.fillRect(204, 12, 86, 88);
-  ctx.strokeStyle = '#475569'; ctx.strokeRect(204, 12, 86, 88);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(204, 12, 86, 88); ctx.strokeStyle = '#475569'; ctx.strokeRect(204, 12, 86, 88);
   ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('NEXT', 247, 28);
 
   const np = s.next, nCell = 13;
   const nx = 247 - (np.mat[0].length * nCell) / 2, ny = 60 - (np.mat.length * nCell) / 2;
-  ctx.fillStyle = np.color;
   for (let r = 0; r < np.mat.length; r++) {
     for (let c = 0; c < np.mat[r].length; c++) {
-      if (np.mat[r][c]) ctx.fillRect(nx + c * nCell + 1, ny + r * nCell + 1, nCell - 2, nCell - 2);
+      if (np.mat[r][c]) drawGlossyBlock(ctx, nx + c * nCell, ny + r * nCell, nCell, np.color);
     }
   }
 
@@ -11121,25 +11190,21 @@ function drawTetris(ctx) {
 }
 
 // =====================================================================
-// GAME 3: 💣 BOMBERMAN ARENA 5P (13x11 GRID)
+// GAME 3: 💣 BOMBERMAN ARENA 5P (KENNEY GRASS, STEEL, CRATES, EXPLOSION)
 // =====================================================================
-const BOMBER_SPAWNS = [
-  { r: 1, c: 1 }, { r: 9, c: 11 }, { r: 1, c: 11 }, { r: 9, c: 1 }, { r: 5, c: 6 }
-];
+const BOMBER_SPAWNS = [{ r: 1, c: 1 }, { r: 9, c: 11 }, { r: 1, c: 11 }, { r: 9, c: 1 }, { r: 5, c: 6 }];
 
 function initBomber(seed) {
+  arcadeExplosions = [];
   const rng = mulberry32(seed || 333);
   const rows = 11, cols = 13;
-  // 0 = empty, 1 = steel wall, 2 = brick wall
   const grid = Array.from({ length: rows }, () => Array(cols).fill(0));
   const powerups = {};
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      if (r === 0 || r === rows - 1 || c === 0 || c === cols - 1 || (r % 2 === 0 && c % 2 === 0)) {
-        grid[r][c] = 1;
-      } else {
-        // Keep spawn safe zones clear
+      if (r === 0 || r === rows - 1 || c === 0 || c === cols - 1 || (r % 2 === 0 && c % 2 === 0)) grid[r][c] = 1;
+      else {
         const nearSpawn = BOMBER_SPAWNS.some(sp => Math.abs(sp.r - r) + Math.abs(sp.c - c) <= 1);
         if (!nearSpawn && rng() < 0.55) {
           grid[r][c] = 2;
@@ -11152,11 +11217,8 @@ function initBomber(seed) {
     }
   }
 
-  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
-    ? currentRoomData.players[arcadeClientId].slot : 0;
+  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId]) ? currentRoomData.players[arcadeClientId].slot : 0;
   const sp = BOMBER_SPAWNS[mySlot];
-
-  // Monsters (in Solo or Co-op mode)
   const teamMode = (currentRoomData && currentRoomData.teamMode) || 'solo';
   const enemies = (teamMode === 'solo' || teamMode === 'coop') ? [
     { id: 1, x: 11 * 22 + 11, y: 1 * 22 + 11, dir: 'down', alive: true },
@@ -11167,25 +11229,16 @@ function initBomber(seed) {
 
   gameState = {
     rows: rows, cols: cols, cell: 22, ox: 7, oy: 40,
-    grid: grid,
-    powerups: powerups,
-    px: sp.c * 22 + 11,
-    py: sp.r * 22 + 11,
-    speed: 78,
-    maxBombs: 1,
-    range: 2,
-    bombs: [],
-    flames: [],
-    enemies: enemies,
+    grid: grid, powerups: powerups,
+    px: sp.c * 22 + 11, py: sp.r * 22 + 11,
+    speed: 78, maxBombs: 1, range: 2, bombs: [], flames: [], enemies: enemies, animT: 0,
     getSyncPayload: () => ({ x: Math.round(gameState.px), y: Math.round(gameState.py) }),
     onRemoteTileDestroyed: (key) => {
       const [rr, cc] = key.split('_').map(Number);
       if (gameState.grid[rr]) gameState.grid[rr][cc] = 0;
     },
     onRemoteAction: (act) => {
-      if (act.type === 'bomb') {
-        gameState.bombs.push({ r: act.r, c: act.c, timer: 2.1, range: act.range || 2, ownerId: act.ownerId, team: act.team });
-      }
+      if (act.type === 'bomb') gameState.bombs.push({ r: act.r, c: act.c, timer: 2.1, range: act.range || 2, ownerId: act.ownerId, team: act.team });
     },
     syncEnemies: (arr) => { if (Array.isArray(arr)) gameState.enemies = arr; }
   };
@@ -11194,15 +11247,10 @@ function initBomber(seed) {
 
 function bomberDropBomb() {
   const s = gameState;
-  const myBombs = s.bombs.filter(b => b.ownerId === arcadeClientId).length;
-  if (myBombs >= s.maxBombs) return;
-
-  const r = Math.floor(s.py / s.cell);
-  const c = Math.floor(s.px / s.cell);
+  if (s.bombs.filter(b => b.ownerId === arcadeClientId).length >= s.maxBombs) return;
+  const r = Math.floor(s.py / s.cell), c = Math.floor(s.px / s.cell);
   if (s.bombs.some(b => b.r === r && b.c === c)) return;
-
-  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
-    ? currentRoomData.players[arcadeClientId].team : 'red';
+  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId]) ? currentRoomData.players[arcadeClientId].team : 'red';
   s.bombs.push({ r: r, c: c, timer: 2.2, range: s.range, ownerId: arcadeClientId, team: myTeam });
   playRetroSound('jump');
   pushRoomAction({ type: 'bomb', r: r, c: c, range: s.range, team: myTeam });
@@ -11210,17 +11258,18 @@ function bomberDropBomb() {
 
 function canBomberStand(x, y, s) {
   const pad = 7;
-  const corners = [[x - pad, y - pad], [x + pad, y - pad], [x - pad, y + pad], [x + pad, y + pad]];
-  for (let [cx, cy] of corners) {
+  for (let [cx, cy] of [[x - pad, y - pad], [x + pad, y - pad], [x - pad, y + pad], [x + pad, y + pad]]) {
     const r = Math.floor(cy / s.cell), c = Math.floor(cx / s.cell);
-    if (r < 0 || r >= s.rows || c < 0 || c >= s.cols) return false;
-    if (s.grid[r][c] !== 0) return false;
+    if (r < 0 || r >= s.rows || c < 0 || c >= s.cols || s.grid[r][c] !== 0) return false;
   }
   return true;
 }
 
 function updateBomber(dt) {
   const s = gameState;
+  s.animT += dt * 8;
+  updateExplosionFX(dt);
+
   let dx = 0, dy = 0;
   if (arcadeInputState.left) dx = -1;
   else if (arcadeInputState.right) dx = 1;
@@ -11231,74 +11280,51 @@ function updateBomber(dt) {
     const nx = s.px + dx * s.speed * dt;
     if (canBomberStand(nx, s.py, s)) s.px = nx;
     else {
-      // Corner nudge assist
-      const centerRowY = (Math.floor(s.py / s.cell)) * s.cell + 11;
-      if (Math.abs(s.py - centerRowY) <= 9) s.py += Math.sign(centerRowY - s.py) * s.speed * dt;
+      const cy = Math.floor(s.py / s.cell) * s.cell + 11;
+      if (Math.abs(s.py - cy) <= 9) s.py += Math.sign(cy - s.py) * s.speed * dt;
     }
   }
   if (dy !== 0) {
     const ny = s.py + dy * s.speed * dt;
     if (canBomberStand(s.px, ny, s)) s.py = ny;
     else {
-      const centerColX = (Math.floor(s.px / s.cell)) * s.cell + 11;
-      if (Math.abs(s.px - centerColX) <= 9) s.px += Math.sign(centerColX - s.px) * s.speed * dt;
+      const cx = Math.floor(s.px / s.cell) * s.cell + 11;
+      if (Math.abs(s.px - cx) <= 9) s.px += Math.sign(cx - s.px) * s.speed * dt;
     }
   }
 
-  // Pick up powerups
-  const pr = Math.floor(s.py / s.cell), pc = Math.floor(s.px / s.cell);
-  const pKey = `${pr}_${pc}`;
+  const pr = Math.floor(s.py / s.cell), pc = Math.floor(s.px / s.cell), pKey = `${pr}_${pc}`;
   if (s.powerups[pKey] && s.grid[pr][pc] === 0) {
-    const pType = s.powerups[pKey];
-    delete s.powerups[pKey];
+    const pType = s.powerups[pKey]; delete s.powerups[pKey];
     if (pType === 'bomb') s.maxBombs = Math.min(4, s.maxBombs + 1);
     else if (pType === 'fire') s.range = Math.min(5, s.range + 1);
-    else if (pType === 'speed') s.speed = Math.min(115, s.speed + 14);
-    arcadeScore += 50;
-    playRetroSound('coin');
+    else s.speed = Math.min(115, s.speed + 14);
+    arcadeScore += 50; playRetroSound('coin');
     updateArcadeHud(arcadeScore, '💣 ระเบิด', `${s.maxBombs} / 🔥${s.range}`);
   }
 
-  // Bombs countdown & explode
   for (let i = s.bombs.length - 1; i >= 0; i--) {
-    const b = s.bombs[i];
-    b.timer -= dt;
-    if (b.timer <= 0) {
-      s.bombs.splice(i, 1);
-      detonateBomb(b, s);
-    }
+    const b = s.bombs[i]; b.timer -= dt;
+    if (b.timer <= 0) { s.bombs.splice(i, 1); detonateBomb(b, s); }
   }
 
-  // Flames check
-  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
-    ? currentRoomData.players[arcadeClientId].team : 'red';
+  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId]) ? currentRoomData.players[arcadeClientId].team : 'red';
   const teamMode = (currentRoomData && currentRoomData.teamMode) || 'solo';
 
   for (let i = s.flames.length - 1; i >= 0; i--) {
-    const fl = s.flames[i];
-    fl.timer -= dt;
+    const fl = s.flames[i]; fl.timer -= dt;
     if (fl.r === pr && fl.c === pc) {
-      const friendlySafe = (teamMode === 'coop' && fl.ownerId !== arcadeClientId) ||
-        (teamMode === '2team' && fl.team === myTeam && fl.ownerId !== arcadeClientId);
-      if (!friendlySafe) {
-        triggerArcadeGameOver('💥 โดนแรงระเบิด!');
-        return;
-      }
+      const safe = (teamMode === 'coop' && fl.ownerId !== arcadeClientId) || (teamMode === '2team' && fl.team === myTeam && fl.ownerId !== arcadeClientId);
+      if (!safe) { triggerArcadeGameOver('💥 โดนแรงระเบิด!'); return; }
     }
-    // Check monster kill
     for (let en of s.enemies) {
-      if (!en.alive) continue;
-      if (Math.floor(en.y / s.cell) === fl.r && Math.floor(en.x / s.cell) === fl.c) {
-        en.alive = false;
-        arcadeScore += 100;
-        playRetroSound('coin');
-        updateArcadeHud(arcadeScore);
+      if (en.alive && Math.floor(en.y / s.cell) === fl.r && Math.floor(en.x / s.cell) === fl.c) {
+        en.alive = false; arcadeScore += 100; playRetroSound('coin'); updateArcadeHud(arcadeScore);
       }
     }
     if (fl.timer <= 0) s.flames.splice(i, 1);
   }
 
-  // Move Enemies (Host simulates in Coop/Solo)
   if (isRoomHost() && s.enemies.length > 0) {
     let aliveEn = 0;
     for (let en of s.enemies) {
@@ -11308,52 +11334,35 @@ function updateBomber(dt) {
       const [ex, ey] = dirs[en.dir];
       const nx = en.x + ex * 46 * dt, ny = en.y + ey * 46 * dt;
       if (canBomberStand(nx, ny, s)) { en.x = nx; en.y = ny; }
-      else {
-        const opts = ['up', 'down', 'left', 'right'];
-        en.dir = opts[Math.floor(Math.random() * 4)];
-      }
+      else en.dir = ['up', 'down', 'left', 'right'][Math.floor(Math.random() * 4)];
     }
-    if (aliveEn === 0) {
-      arcadeScore += 300;
-      triggerArcadeResult(true, '🎉 กำจัดมอนสเตอร์ครบหมดแล้ว!');
-      return;
-    }
-    if (isMultiplayerActive() && Math.random() < 0.25) {
-      arcadeDb.ref(`arcade/rooms/${currentRoomCode}/enemies`).set(s.enemies).catch(() => {});
-    }
+    if (aliveEn === 0) { arcadeScore += 300; triggerArcadeResult(true, '🎉 กำจัดมอนสเตอร์ครบหมดแล้ว!'); return; }
+    if (isMultiplayerActive() && Math.random() < 0.25) arcadeDb.ref(`arcade/rooms/${currentRoomCode}/enemies`).set(s.enemies).catch(() => {});
   }
 
-  // Touch monster = die
   for (let en of s.enemies) {
-    if (en.alive && Math.hypot(en.x - s.px, en.y - s.py) < 15) {
-      triggerArcadeGameOver('👻 โดนมอนสเตอร์จับได้!');
-      return;
-    }
+    if (en.alive && Math.hypot(en.x - s.px, en.y - s.py) < 14) { triggerArcadeGameOver('👻 โดนมอนสเตอร์จับได้!'); return; }
   }
 }
 
 function detonateBomb(b, s) {
   playRetroSound('boom');
-  const addFlame = (rr, cc) => s.flames.push({ r: rr, c: cc, timer: 0.45, ownerId: b.ownerId, team: b.team });
+  const addFlame = (rr, cc) => {
+    s.flames.push({ r: rr, c: cc, timer: 0.45, ownerId: b.ownerId, team: b.team });
+    spawnExplosionFX(cc * s.cell + 11, rr * s.cell + 11, 0.85);
+  };
   addFlame(b.r, b.c);
 
-  const dirs = [[0, 1], [0, -1], [1, 0], [-1, 0]];
-  for (let [dr, dc] of dirs) {
+  for (let [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
     for (let step = 1; step <= b.range; step++) {
       const rr = b.r + dr * step, cc = b.c + dc * step;
-      if (rr < 0 || rr >= s.rows || cc < 0 || cc >= s.cols) break;
-      if (s.grid[rr][cc] === 1) break;
+      if (rr < 0 || rr >= s.rows || cc < 0 || cc >= s.cols || s.grid[rr][cc] === 1) break;
       addFlame(rr, cc);
       if (s.grid[rr][cc] === 2) {
         s.grid[rr][cc] = 0;
-        if (b.ownerId === arcadeClientId) {
-          arcadeScore += 20;
-          updateArcadeHud(arcadeScore);
-          pushDestroyedTile(rr, cc, s.powerups[`${rr}_${cc}`]);
-        }
+        if (b.ownerId === arcadeClientId) { arcadeScore += 20; updateArcadeHud(arcadeScore); pushDestroyedTile(rr, cc, s.powerups[`${rr}_${cc}`]); }
         break;
       }
-      // Chain detonate
       const hitIdx = s.bombs.findIndex(ob => ob.r === rr && ob.c === cc);
       if (hitIdx !== -1) s.bombs[hitIdx].timer = 0.01;
     }
@@ -11361,109 +11370,123 @@ function detonateBomb(b, s) {
 }
 
 function drawBomber(ctx) {
-  ctx.fillStyle = '#064e3b'; ctx.fillRect(0, 0, 300, 320);
-  const s = gameState;
-  const { ox, oy, cell } = s;
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, 300, 320);
+  const s = gameState, { ox, oy, cell } = s;
 
   ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('BOMBERMAN ARENA', 150, 22);
 
   for (let r = 0; r < s.rows; r++) {
     for (let c = 0; c < s.cols; c++) {
-      const x = ox + c * cell, y = oy + r * cell;
+      const cx = ox + c * cell + cell / 2, cy = oy + r * cell + cell / 2;
+      if (!drawSprite(ctx, 'tile_grass', cx, cy, cell, cell)) {
+        ctx.fillStyle = '#15803d'; ctx.fillRect(ox + c * cell, oy + r * cell, cell, cell);
+      }
       if (s.grid[r][c] === 1) {
-        ctx.fillStyle = '#64748b'; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        drawSprite(ctx, 'tile_steel', cx, cy, cell - 2, cell - 2);
       } else if (s.grid[r][c] === 2) {
-        ctx.fillStyle = '#b45309'; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
-        ctx.fillStyle = '#78350f'; ctx.fillRect(x + 2, y + 10, cell - 4, 2);
+        drawSprite(ctx, 'tile_brick', cx, cy, cell - 2, cell - 2);
       } else if (s.powerups[`${r}_${c}`]) {
-        const icon = s.powerups[`${r}_${c}`] === 'bomb' ? '💣' : (s.powerups[`${r}_${c}`] === 'fire' ? '🔥' : '⚡');
-        ctx.font = '14px sans-serif'; ctx.textBaseline = 'middle';
-        ctx.fillText(icon, x + cell / 2, y + cell / 2 + 1);
+        const pt = s.powerups[`${r}_${c}`];
+        ctx.fillStyle = pt === 'bomb' ? '#3b82f6' : (pt === 'fire' ? '#ef4444' : '#facc15');
+        ctx.beginPath(); ctx.roundRect(cx - 8, cy - 8, 16, 16, 4); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.font = '11px sans-serif'; ctx.textBaseline = 'middle';
+        ctx.fillText(pt === 'bomb' ? '💣' : (pt === 'fire' ? '🔥' : '⚡'), cx, cy + 1);
       }
     }
   }
 
-  ctx.textBaseline = 'middle';
+  // Bombs with pulsing fuse
   s.bombs.forEach(b => {
-    ctx.font = '16px sans-serif';
-    ctx.fillText('💣', ox + b.c * cell + cell / 2, oy + b.r * cell + cell / 2 + 1);
-  });
-  s.flames.forEach(fl => {
-    ctx.fillStyle = 'rgba(249, 115, 22, 0.85)';
-    ctx.fillRect(ox + fl.c * cell + 2, oy + fl.r * cell + 2, cell - 4, cell - 4);
-  });
-  s.enemies.forEach(en => {
-    if (!en.alive) return;
-    ctx.font = '16px sans-serif';
-    ctx.fillText('👻', ox + en.x, oy + en.y + 1);
+    const bx = ox + b.c * cell + cell / 2, by = oy + b.r * cell + cell / 2;
+    const pulse = 1 + Math.sin(s.animT * 2) * 0.12;
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(bx, by + 1, 7.5 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#475569';
+    ctx.beginPath(); ctx.arc(bx - 2.5, by - 1.5, 2.5, 0, Math.PI * 2); ctx.fill();
+    // Spark
+    ctx.fillStyle = Math.floor(s.animT * 3) % 2 === 0 ? '#facc15' : '#ef4444';
+    ctx.beginPath(); ctx.arc(bx + 4, by - 7, 3, 0, Math.PI * 2); ctx.fill();
   });
 
-  // Remote Players
+  drawExplosionFX(ctx, ox, oy);
+
+  // Shaded Monsters
+  s.enemies.forEach(en => {
+    if (!en.alive) return;
+    const ex = ox + en.x, ey = oy + en.y;
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath(); ctx.arc(ex, ey, 8, Math.PI, 0); ctx.lineTo(ex + 8, ey + 7); ctx.lineTo(ex - 8, ey + 7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(ex - 3, ey - 1, 2.2, 0, Math.PI * 2); ctx.arc(ex + 3, ey - 1, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(ex - 3, ey - 1, 1, 0, Math.PI * 2); ctx.arc(ex + 3, ey - 1, 1, 0, Math.PI * 2); ctx.fill();
+  });
+
+  const drawBomberChar = (x, y, color, isMe) => {
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath(); ctx.ellipse(x, y + 6, 7, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y - 1, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = isMe ? '#ffffff' : '#0f172a'; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = '#fef3c7';
+    ctx.fillRect(x - 4.5, y - 4, 9, 5);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(x - 3, y - 2.5, 2, 2); ctx.fillRect(x + 1, y - 2.5, 2, 2);
+  };
+
   if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
     Object.values(currentRoomData.players).forEach(p => {
       if (p.id === arcadeClientId || p.alive === false) return;
-      ctx.fillStyle = PLAYER_COLORS[p.slot];
-      ctx.beginPath(); ctx.arc(ox + (p.x || 33), oy + (p.y || 33), 8, 0, Math.PI * 2); ctx.fill();
+      drawBomberChar(ox + (p.x || 33), oy + (p.y || 33), PLAYER_COLORS[p.slot], false);
     });
   }
 
-  // My Bomber
-  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
-    ? currentRoomData.players[arcadeClientId].slot : 0;
-  ctx.fillStyle = PLAYER_COLORS[mySlot];
-  ctx.beginPath(); ctx.arc(ox + s.px, oy + s.py, 8.5, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId]) ? currentRoomData.players[arcadeClientId].slot : 0;
+  drawBomberChar(ox + s.px, oy + s.py, PLAYER_COLORS[mySlot], true);
 }
 
 // =====================================================================
-// GAME 4: 🛡️ TANK 1990 / BATTLE CITY 5P (13x13 GRID)
+// GAME 4: 🛡️ TANK 1990 (REAL KENNEY TANKS + SANDBAGS + TREES + EXPLOSIONS)
 // =====================================================================
 const TANK_SPAWNS = [
   { r: 12, c: 4, dir: 'up' }, { r: 12, c: 8, dir: 'up' },
   { r: 0, c: 4, dir: 'down' }, { r: 0, c: 8, dir: 'down' },
   { r: 6, c: 0, dir: 'right' }
 ];
+const TANK_COLOR_NAMES = ['red', 'blue', 'green', 'yellow', 'black'];
 
 function initTank(seed) {
+  arcadeExplosions = [];
   const rng = mulberry32(seed || 555);
   const rows = 13, cols = 13;
-  // 0 empty, 1 brick, 2 steel, 3 water, 4 bush, 5 eagle-bottom, 6 eagle-top
   const grid = Array.from({ length: rows }, () => Array(cols).fill(0));
   for (let r = 1; r < rows - 1; r++) {
     for (let c = 1; c < cols - 1; c++) {
       if (r === 6 && c === 6) { grid[r][c] = 2; continue; }
       const v = rng();
-      if (v < 0.36) grid[r][c] = 1;
-      else if (v < 0.44) grid[r][c] = 2;
-      else if (v < 0.49 && r > 3 && r < 9) grid[r][c] = 4;
+      if (v < 0.34) grid[r][c] = 1;
+      else if (v < 0.42) grid[r][c] = 2;
+      else if (v < 0.48 && r > 3 && r < 9) grid[r][c] = 4;
     }
   }
 
   const teamMode = (currentRoomData && currentRoomData.teamMode) || 'solo';
-  // Bottom Eagle
   grid[12][6] = 5;
-  grid[11][5] = 1; grid[11][6] = 1; grid[11][7] = 1;
-  grid[12][5] = 1; grid[12][7] = 1;
-
-  // Top Eagle (only in 2-team mode)
+  grid[11][5] = 1; grid[11][6] = 1; grid[11][7] = 1; grid[12][5] = 1; grid[12][7] = 1;
   if (teamMode === '2team') {
     grid[0][6] = 6;
-    grid[1][5] = 1; grid[1][6] = 1; grid[1][7] = 1;
-    grid[0][5] = 1; grid[0][7] = 1;
+    grid[1][5] = 1; grid[1][6] = 1; grid[1][7] = 1; grid[0][5] = 1; grid[0][7] = 1;
   }
 
   const myPlayer = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
     ? currentRoomData.players[arcadeClientId] : { slot: 0, team: 'red' };
   let sp = TANK_SPAWNS[myPlayer.slot];
-  if (teamMode === '2team') {
-    sp = myPlayer.team === 'blue' ? TANK_SPAWNS[0] : TANK_SPAWNS[2]; // Red top, Blue bottom
-  } else {
-    sp = { r: 12, c: Math.min(11, 2 + myPlayer.slot * 2), dir: 'up' };
-  }
+  if (teamMode === '2team') sp = myPlayer.team === 'blue' ? TANK_SPAWNS[0] : TANK_SPAWNS[2];
+  else sp = { r: 12, c: Math.min(11, 2 + myPlayer.slot * 2), dir: 'up' };
   grid[sp.r][sp.c] = 0;
 
-  // Enemy AI tanks for Solo / Co-op
   const aiTanks = (teamMode === 'solo' || teamMode === 'coop') ? [
     { id: 1, x: 11, y: 11, dir: 'down', fireT: 1.5, alive: true },
     { id: 2, x: 6 * 22 + 11, y: 11, dir: 'down', fireT: 1.2, alive: true },
@@ -11473,15 +11496,8 @@ function initTank(seed) {
 
   gameState = {
     rows: rows, cols: cols, cell: 22, ox: 7, oy: 18,
-    grid: grid,
-    px: sp.c * 22 + 11,
-    py: sp.r * 22 + 11,
-    dir: sp.dir,
-    lives: 3,
-    powerLevel: 1,
-    bullets: [],
-    aiTanks: aiTanks,
-    fireCooldown: 0,
+    grid: grid, px: sp.c * 22 + 11, py: sp.r * 22 + 11, dir: sp.dir,
+    lives: 3, powerLevel: 1, bullets: [], aiTanks: aiTanks, fireCooldown: 0,
     starItem: { r: 6, c: 2, active: true },
     getSyncPayload: () => ({ x: Math.round(gameState.px), y: Math.round(gameState.py), dir: gameState.dir }),
     onRemoteTileDestroyed: (key) => {
@@ -11489,11 +11505,8 @@ function initTank(seed) {
       if (gameState.grid[rr]) gameState.grid[rr][cc] = 0;
     },
     onRemoteAction: (act) => {
-      if (act.type === 'bullet') {
-        gameState.bullets.push({ x: act.x, y: act.y, dir: act.dir, ownerId: act.ownerId, team: act.team, isEnemy: false });
-      } else if (act.type === 'starTaken') {
-        gameState.starItem.active = false;
-      }
+      if (act.type === 'bullet') gameState.bullets.push({ x: act.x, y: act.y, dir: act.dir, ownerId: act.ownerId, team: act.team, isEnemy: false });
+      else if (act.type === 'starTaken') gameState.starItem.active = false;
     },
     syncEnemies: (arr) => { if (Array.isArray(arr)) gameState.aiTanks = arr; }
   };
@@ -11504,8 +11517,7 @@ function tankFireBullet() {
   const s = gameState;
   if (s.fireCooldown > 0) return;
   s.fireCooldown = s.powerLevel > 1 ? 0.22 : 0.42;
-  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
-    ? currentRoomData.players[arcadeClientId].team : 'red';
+  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId]) ? currentRoomData.players[arcadeClientId].team : 'red';
   s.bullets.push({ x: s.px, y: s.py, dir: s.dir, ownerId: arcadeClientId, team: myTeam, isEnemy: false });
   playRetroSound('shoot');
   pushRoomAction({ type: 'bullet', x: s.px, y: s.py, dir: s.dir, team: myTeam });
@@ -11513,8 +11525,7 @@ function tankFireBullet() {
 
 function canTankStand(x, y, s) {
   const pad = 8;
-  const corners = [[x - pad, y - pad], [x + pad, y - pad], [x - pad, y + pad], [x + pad, y + pad]];
-  for (let [cx, cy] of corners) {
+  for (let [cx, cy] of [[x - pad, y - pad], [x + pad, y - pad], [x - pad, y + pad], [x + pad, y + pad]]) {
     const r = Math.floor(cy / s.cell), c = Math.floor(cx / s.cell);
     if (r < 0 || r >= s.rows || c < 0 || c >= s.cols) return false;
     const t = s.grid[r][c];
@@ -11525,79 +11536,59 @@ function canTankStand(x, y, s) {
 
 function updateTank(dt) {
   const s = gameState;
+  updateExplosionFX(dt);
   if (s.fireCooldown > 0) s.fireCooldown -= dt;
 
   const spd = 76;
-  let moved = false;
-  if (arcadeInputState.left) { s.dir = 'left'; const nx = s.px - spd * dt; if (canTankStand(nx, s.py, s)) s.px = nx; moved = true; }
-  else if (arcadeInputState.right) { s.dir = 'right'; const nx = s.px + spd * dt; if (canTankStand(nx, s.py, s)) s.px = nx; moved = true; }
-  else if (arcadeInputState.up) { s.dir = 'up'; const ny = s.py - spd * dt; if (canTankStand(s.px, ny, s)) s.py = ny; moved = true; }
-  else if (arcadeInputState.down) { s.dir = 'down'; const ny = s.py + spd * dt; if (canTankStand(s.px, ny, s)) s.py = ny; moved = true; }
+  if (arcadeInputState.left) { s.dir = 'left'; const nx = s.px - spd * dt; if (canTankStand(nx, s.py, s)) s.px = nx; }
+  else if (arcadeInputState.right) { s.dir = 'right'; const nx = s.px + spd * dt; if (canTankStand(nx, s.py, s)) s.px = nx; }
+  else if (arcadeInputState.up) { s.dir = 'up'; const ny = s.py - spd * dt; if (canTankStand(s.px, ny, s)) s.py = ny; }
+  else if (arcadeInputState.down) { s.dir = 'down'; const ny = s.py + spd * dt; if (canTankStand(s.px, ny, s)) s.py = ny; }
 
-  // Star Power-up
-  if (s.starItem.active) {
-    const sr = Math.floor(s.py / s.cell), sc = Math.floor(s.px / s.cell);
-    if (sr === s.starItem.r && sc === s.starItem.c) {
-      s.starItem.active = false;
-      s.powerLevel = 2;
-      arcadeScore += 100;
-      playRetroSound('coin');
-      pushRoomAction({ type: 'starTaken' });
-      updateArcadeHud(arcadeScore);
-    }
+  if (s.starItem.active && Math.floor(s.py / s.cell) === s.starItem.r && Math.floor(s.px / s.cell) === s.starItem.c) {
+    s.starItem.active = false; s.powerLevel = 2; arcadeScore += 100; playRetroSound('coin');
+    pushRoomAction({ type: 'starTaken' }); updateArcadeHud(arcadeScore);
   }
 
   const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
-    ? currentRoomData.players[arcadeClientId].team : 'red';
+  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId]) ? currentRoomData.players[arcadeClientId].team : 'red';
   const teamMode = (currentRoomData && currentRoomData.teamMode) || 'solo';
 
-  // Move Bullets
   for (let i = s.bullets.length - 1; i >= 0; i--) {
     const b = s.bullets[i];
     const [bx, by] = dirs[b.dir];
-    b.x += bx * 210 * dt;
-    b.y += by * 210 * dt;
+    b.x += bx * 210 * dt; b.y += by * 210 * dt;
 
     const br = Math.floor(b.y / s.cell), bc = Math.floor(b.x / s.cell);
     if (br < 0 || br >= s.rows || bc < 0 || bc >= s.cols) { s.bullets.splice(i, 1); continue; }
 
     const tile = s.grid[br][bc];
     if (tile === 1) {
-      s.grid[br][bc] = 0;
-      s.bullets.splice(i, 1);
+      s.grid[br][bc] = 0; s.bullets.splice(i, 1);
+      spawnExplosionFX(bc * s.cell + 11, br * s.cell + 11, 0.75);
       playRetroSound('brick');
       if (b.ownerId === arcadeClientId) { arcadeScore += 10; updateArcadeHud(arcadeScore); pushDestroyedTile(br, bc); }
       continue;
     } else if (tile === 2) {
       s.bullets.splice(i, 1);
-      playRetroSound('hit');
-      continue;
+      spawnExplosionFX(b.x, b.y, 0.5);
+      playRetroSound('hit'); continue;
     } else if (tile === 5 || tile === 6) {
-      s.grid[br][bc] = 0;
-      s.bullets.splice(i, 1);
+      s.grid[br][bc] = 0; s.bullets.splice(i, 1);
+      spawnExplosionFX(bc * s.cell + 11, br * s.cell + 11, 1.5);
       playRetroSound('boom');
-      if (tile === 5 && (teamMode === 'solo' || teamMode === 'coop' || myTeam === 'blue')) {
-        triggerArcadeGameOver('🦅 ฐานนกอินทรีถูกทำลาย!');
-        return;
-      } else if (tile === 6 && myTeam === 'red') {
-        triggerArcadeGameOver('🦅 ฐานทีมแดงถูกทำลาย!');
-        return;
-      } else if ((tile === 5 && myTeam === 'red') || (tile === 6 && myTeam === 'blue')) {
-        arcadeScore += 500;
-        triggerArcadeResult(true, '🦅 ถล่มฐานศัตรูสำเร็จ!');
-        return;
-      }
+      if (tile === 5 && (teamMode === 'solo' || teamMode === 'coop' || myTeam === 'blue')) { triggerArcadeGameOver('🦅 ฐานนกอินทรีถูกทำลาย!'); return; }
+      else if (tile === 6 && myTeam === 'red') { triggerArcadeGameOver('🦅 ฐานทีมแดงถูกทำลาย!'); return; }
+      else if ((tile === 5 && myTeam === 'red') || (tile === 6 && myTeam === 'blue')) { arcadeScore += 500; triggerArcadeResult(true, '🦅 ถล่มฐานศัตรูสำเร็จ!'); return; }
       continue;
     }
 
-    // Bullet hit AI Tank
     let hitTank = false;
     if (!b.isEnemy) {
       for (let ai of s.aiTanks) {
         if (ai.alive && Math.hypot(ai.x - b.x, ai.y - b.y) < 13) {
-          ai.alive = false;
-          hitTank = true;
+          ai.alive = false; hitTank = true;
+          spawnExplosionFX(ai.x, ai.y, 1.2);
           playRetroSound('boom');
           if (b.ownerId === arcadeClientId) { arcadeScore += 100; updateArcadeHud(arcadeScore); }
           break;
@@ -11606,20 +11597,18 @@ function updateTank(dt) {
     }
     if (hitTank) { s.bullets.splice(i, 1); continue; }
 
-    // Bullet hit Player
     if (b.ownerId !== arcadeClientId && Math.hypot(s.px - b.x, s.py - b.y) < 12) {
       const friendly = (teamMode === 'coop' && !b.isEnemy) || (teamMode === '2team' && b.team === myTeam);
       s.bullets.splice(i, 1);
       if (!friendly) {
         s.lives--;
-        playRetroSound('hit');
-        updateArcadeHud(arcadeScore, '❤️ เกราะ', s.lives);
+        spawnExplosionFX(s.px, s.py, 1.0);
+        playRetroSound('hit'); updateArcadeHud(arcadeScore, '❤️ เกราะ', s.lives);
         if (s.lives <= 0) { triggerArcadeGameOver('🛡️ รถถังถูกทำลาย!'); return; }
       }
     }
   }
 
-  // AI Tanks (Host drives)
   if (isRoomHost() && s.aiTanks.length > 0) {
     let aliveAI = 0;
     for (let ai of s.aiTanks) {
@@ -11628,100 +11617,104 @@ function updateTank(dt) {
       const [ax, ay] = dirs[ai.dir];
       const nx = ai.x + ax * 48 * dt, ny = ai.y + ay * 48 * dt;
       if (canTankStand(nx, ny, s)) { ai.x = nx; ai.y = ny; }
-      else {
-        const opts = ['up', 'down', 'left', 'right'];
-        ai.dir = opts[Math.floor(Math.random() * 4)];
-      }
+      else ai.dir = ['up', 'down', 'left', 'right'][Math.floor(Math.random() * 4)];
       ai.fireT -= dt;
-      if (ai.fireT <= 0) {
-        ai.fireT = 1.6 + Math.random();
-        s.bullets.push({ x: ai.x, y: ai.y, dir: ai.dir, ownerId: 'ai', isEnemy: true });
-      }
+      if (ai.fireT <= 0) { ai.fireT = 1.6 + Math.random(); s.bullets.push({ x: ai.x, y: ai.y, dir: ai.dir, ownerId: 'ai', isEnemy: true }); }
     }
-    if (aliveAI === 0) {
-      arcadeScore += 300;
-      triggerArcadeResult(true, '🛡️ ทำลายรถถังศัตรูครบทุกคัน!');
-      return;
-    }
-    if (isMultiplayerActive() && Math.random() < 0.25) {
-      arcadeDb.ref(`arcade/rooms/${currentRoomCode}/enemies`).set(s.aiTanks).catch(() => {});
-    }
+    if (aliveAI === 0) { arcadeScore += 300; triggerArcadeResult(true, '🛡️ ทำลายรถถังศัตรูครบทุกคัน!'); return; }
+    if (isMultiplayerActive() && Math.random() < 0.25) arcadeDb.ref(`arcade/rooms/${currentRoomCode}/enemies`).set(s.aiTanks).catch(() => {});
   }
 }
 
-function drawTankSprite(ctx, x, y, dir, color) {
+function drawTankSprite(ctx, x, y, dir, colorName) {
   ctx.save();
   ctx.translate(x, y);
+  // Shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.fillRect(-9, -8, 19, 19);
+
   const rot = dir === 'right' ? Math.PI / 2 : (dir === 'down' ? Math.PI : (dir === 'left' ? -Math.PI / 2 : 0));
   ctx.rotate(rot);
-  ctx.fillStyle = color;
-  ctx.fillRect(-8, -8, 16, 16);
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(-10, -8, 3, 16); ctx.fillRect(7, -8, 3, 16);
-  ctx.fillStyle = '#fef08a';
-  ctx.fillRect(-2, -12, 4, 10);
+
+  if (!drawSprite(ctx, 'tank_' + colorName, 0, 0, 19, 19, Math.PI)) {
+    ctx.fillStyle = colorName; ctx.fillRect(-8, -8, 16, 16);
+  }
+  drawSprite(ctx, 'turret_' + colorName, 0, -6, 6, 14, Math.PI);
   ctx.restore();
 }
 
+function drawEagleBadge(ctx, cx, cy, isRed) {
+  ctx.fillStyle = isRed ? '#7f1d1d' : '#1e3a8a';
+  ctx.fillRect(cx - 10, cy - 10, 20, 20);
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(cx - 10, cy - 10, 20, 20);
+  ctx.fillStyle = '#facc15';
+  ctx.beginPath(); ctx.moveTo(cx, cy - 7); ctx.lineTo(cx + 7, cy + 5); ctx.lineTo(cx, cy + 2); ctx.lineTo(cx - 7, cy + 5); ctx.closePath(); ctx.fill();
+}
+
 function drawTank(ctx) {
-  ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 300, 320);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, 300, 320);
   const s = gameState, { ox, oy, cell } = s;
 
-  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
-  ctx.strokeRect(ox - 1, oy - 1, s.cols * cell + 2, s.rows * cell + 2);
-
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  // Tiled Dirt Battlefield Ground
   for (let r = 0; r < s.rows; r++) {
     for (let c = 0; c < s.cols; c++) {
-      const t = s.grid[r][c], x = ox + c * cell, y = oy + r * cell;
-      if (t === 1) {
-        ctx.fillStyle = '#b45309'; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
-        ctx.fillStyle = '#78350f'; ctx.fillRect(x + 1, y + 10, cell - 2, 2);
-      } else if (t === 2) {
-        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(x + 2, y + 2, cell - 4, cell - 4);
-      } else if (t === 5 || t === 6) {
-        ctx.font = '18px sans-serif'; ctx.fillText('🦅', x + 11, y + 12);
+      const cx = ox + c * cell + 11, cy = oy + r * cell + 11;
+      if (!drawSprite(ctx, 'tile_dirt', cx, cy, cell, cell)) {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(ox + c * cell, oy + r * cell, cell, cell);
       }
+    }
+  }
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.strokeRect(ox - 1, oy - 1, s.cols * cell + 2, s.rows * cell + 2);
+
+  for (let r = 0; r < s.rows; r++) {
+    for (let c = 0; c < s.cols; c++) {
+      const t = s.grid[r][c], cx = ox + c * cell + 11, cy = oy + r * cell + 11;
+      if (t === 1) drawSprite(ctx, 'tile_brick', cx, cy, cell - 1, cell - 1);
+      else if (t === 2) drawSprite(ctx, 'tile_steel', cx, cy, cell - 2, cell - 2);
+      else if (t === 5) drawEagleBadge(ctx, cx, cy, false);
+      else if (t === 6) drawEagleBadge(ctx, cx, cy, true);
     }
   }
 
   if (s.starItem.active) {
-    ctx.font = '16px sans-serif';
-    ctx.fillText('⭐', ox + s.starItem.c * cell + 11, oy + s.starItem.r * cell + 11);
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath(); ctx.arc(ox + s.starItem.c * cell + 11, oy + s.starItem.r * cell + 11, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('⭐', ox + s.starItem.c * cell + 11, oy + s.starItem.r * cell + 12);
   }
 
-  s.aiTanks.forEach(ai => { if (ai.alive) drawTankSprite(ctx, ox + ai.x, oy + ai.y, ai.dir, '#94a3b8'); });
+  s.aiTanks.forEach(ai => { if (ai.alive) drawTankSprite(ctx, ox + ai.x, oy + ai.y, ai.dir, 'black'); });
 
   if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
     Object.values(currentRoomData.players).forEach(p => {
       if (p.id === arcadeClientId || p.alive === false) return;
-      drawTankSprite(ctx, ox + (p.x || 55), oy + (p.y || 250), p.dir || 'up', PLAYER_COLORS[p.slot]);
+      drawTankSprite(ctx, ox + (p.x || 55), oy + (p.y || 250), p.dir || 'up', TANK_COLOR_NAMES[p.slot]);
     });
   }
 
-  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
-    ? currentRoomData.players[arcadeClientId].slot : 0;
-  drawTankSprite(ctx, ox + s.px, oy + s.py, s.dir, PLAYER_COLORS[mySlot]);
+  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId]) ? currentRoomData.players[arcadeClientId].slot : 0;
+  drawTankSprite(ctx, ox + s.px, oy + s.py, s.dir, TANK_COLOR_NAMES[mySlot]);
 
-  // Bush canopy drawn on top
+  // Real Tree Canopy Bush on top
   for (let r = 0; r < s.rows; r++) {
     for (let c = 0; c < s.cols; c++) {
-      if (s.grid[r][c] === 4) {
-        ctx.fillStyle = 'rgba(22, 163, 74, 0.85)';
-        ctx.fillRect(ox + c * cell + 1, oy + r * cell + 1, cell - 2, cell - 2);
-      }
+      if (s.grid[r][c] === 4) drawSprite(ctx, 'tile_bush', ox + c * cell + 11, oy + r * cell + 11, cell + 2, cell + 2);
     }
   }
 
-  // Bullets
-  ctx.fillStyle = '#fef08a';
+  // Real Bullet Sprites
   s.bullets.forEach(b => {
-    ctx.beginPath(); ctx.arc(ox + b.x, oy + b.y, 3, 0, Math.PI * 2); ctx.fill();
+    const rot = b.dir === 'right' ? Math.PI / 2 : (b.dir === 'down' ? Math.PI : (b.dir === 'left' ? -Math.PI / 2 : 0));
+    if (!drawSprite(ctx, b.isEnemy ? 'bullet_red' : 'bullet_yellow', ox + b.x, oy + b.y, 7, 11, rot)) {
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(ox + b.x, oy + b.y, 3, 0, Math.PI * 2); ctx.fill();
+    }
   });
+
+  drawExplosionFX(ctx, ox, oy);
 }
 
 // =====================================================================
-// GAME 5: 🟡 PAC-ARENA 5P (15x15 NEON MAZE + POWER PELLETS)
+// GAME 5: 🟡 PAC-ARENA 5P (3D NEON MAZE + ANIMATED SHADED SPRITES)
 // =====================================================================
 const PAC_MAZE_TEMPLATE = [
   "###############",
@@ -11745,15 +11738,10 @@ function initPacman(seed) {
   const rows = 15, cols = 15;
   const grid = PAC_MAZE_TEMPLATE.map(r => r.split(''));
   let totalDots = 0;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      if (grid[r][c] === '.' || grid[r][c] === 'P' || grid[r][c] === 'F') totalDots++;
-    }
-  }
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (grid[r][c] === '.' || grid[r][c] === 'P' || grid[r][c] === 'F') totalDots++;
 
   const spawns = [{ r: 7, c: 7 }, { r: 3, c: 1 }, { r: 3, c: 13 }, { r: 11, c: 1 }, { r: 11, c: 13 }];
-  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
-    ? currentRoomData.players[arcadeClientId].slot : 0;
+  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId]) ? currentRoomData.players[arcadeClientId].slot : 0;
   const sp = spawns[mySlot];
 
   const ghosts = [
@@ -11764,25 +11752,15 @@ function initPacman(seed) {
 
   gameState = {
     rows: rows, cols: cols, cell: 19, ox: 7, oy: 22,
-    grid: grid,
-    dotsRemaining: totalDots,
-    px: sp.c * 19 + 9.5,
-    py: sp.r * 19 + 9.5,
-    dir: 'right',
-    queuedDir: 'right',
-    powerTimer: 0,
-    lives: 3,
-    invuln: 0,
-    mouthAnim: 0,
-    ghosts: ghosts,
+    grid: grid, dotsRemaining: totalDots,
+    px: sp.c * 19 + 9.5, py: sp.r * 19 + 9.5,
+    dir: 'right', queuedDir: 'right',
+    powerTimer: 0, lives: 3, invuln: 0, mouthAnim: 0, ghosts: ghosts,
     getSyncPayload: () => ({ x: Math.round(gameState.px), y: Math.round(gameState.py), dir: gameState.dir, power: gameState.powerTimer > 0 }),
     onRemoteTileDestroyed: (key) => {
       const [rr, cc] = key.split('_').map(Number);
-      if (gameState.grid[rr] && gameState.grid[rr][cc] !== '#') {
-        if (gameState.grid[rr][cc] !== ' ') {
-          gameState.grid[rr][cc] = ' ';
-          gameState.dotsRemaining = Math.max(0, gameState.dotsRemaining - 1);
-        }
+      if (gameState.grid[rr] && gameState.grid[rr][cc] !== '#' && gameState.grid[rr][cc] !== ' ') {
+        gameState.grid[rr][cc] = ' '; gameState.dotsRemaining = Math.max(0, gameState.dotsRemaining - 1);
       }
     },
     syncEnemies: (arr) => { if (Array.isArray(arr)) gameState.ghosts = arr; }
@@ -11791,8 +11769,7 @@ function initPacman(seed) {
 }
 
 function pacCanMove(r, c, s) {
-  if (r < 0 || r >= s.rows || c < 0 || c >= s.cols) return false;
-  return s.grid[r][c] !== '#';
+  return r >= 0 && r < s.rows && c >= 0 && c < s.cols && s.grid[r][c] !== '#';
 }
 
 function updatePacman(dt) {
@@ -11803,82 +11780,47 @@ function updatePacman(dt) {
 
   const spd = arcadeInputState.a ? 105 : 85;
   const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-
   const curR = Math.floor(s.py / s.cell), curC = Math.floor(s.px / s.cell);
   const centerX = curC * s.cell + s.cell / 2, centerY = curR * s.cell + s.cell / 2;
 
-  // Try turning at tile center
   if (s.queuedDir !== s.dir && Math.abs(s.px - centerX) < 3.5 && Math.abs(s.py - centerY) < 3.5) {
     const [qdx, qdy] = dirs[s.queuedDir];
-    if (pacCanMove(curR + qdy, curC + qdx, s)) {
-      s.dir = s.queuedDir;
-      s.px = centerX; s.py = centerY;
-    }
+    if (pacCanMove(curR + qdy, curC + qdx, s)) { s.dir = s.queuedDir; s.px = centerX; s.py = centerY; }
   }
 
   const [dx, dy] = dirs[s.dir];
   const nx = s.px + dx * spd * dt, ny = s.py + dy * spd * dt;
-  const nextR = Math.floor((ny + dy * 7) / s.cell), nextC = Math.floor((nx + dx * 7) / s.cell);
-  if (pacCanMove(nextR, nextC, s)) {
-    s.px = nx; s.py = ny;
-  } else {
-    s.px = centerX; s.py = centerY;
-  }
+  if (pacCanMove(Math.floor((ny + dy * 7) / s.cell), Math.floor((nx + dx * 7) / s.cell), s)) { s.px = nx; s.py = ny; }
+  else { s.px = centerX; s.py = centerY; }
 
-  // Eat Dot / Power / Fruit
   const cellVal = s.grid[curR][curC];
   if (cellVal === '.' || cellVal === 'P' || cellVal === 'F') {
-    s.grid[curR][curC] = ' ';
-    s.dotsRemaining--;
-    if (cellVal === 'P') {
-      s.powerTimer = 7.0;
-      arcadeScore += 50;
-      playRetroSound('line');
-    } else if (cellVal === 'F') {
-      arcadeScore += 100;
-      playRetroSound('coin');
-    } else {
-      arcadeScore += 10;
-      playRetroSound('coin');
-    }
+    s.grid[curR][curC] = ' '; s.dotsRemaining--;
+    if (cellVal === 'P') { s.powerTimer = 7.0; arcadeScore += 50; playRetroSound('line'); }
+    else if (cellVal === 'F') { arcadeScore += 100; playRetroSound('coin'); }
+    else { arcadeScore += 10; playRetroSound('coin'); }
     pushDestroyedTile(curR, curC);
     updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-    if (s.dotsRemaining <= 0) {
-      arcadeScore += 300;
-      triggerArcadeResult(true, '🟡 กินเม็ดทองครบหมดเขาวงกต!');
-      return;
-    }
+    if (s.dotsRemaining <= 0) { arcadeScore += 300; triggerArcadeResult(true, '🟡 กินเม็ดทองครบหมดเขาวงกต!'); return; }
   }
 
-  // Ghosts movement & eat/hit
   if (isRoomHost()) {
     for (let gh of s.ghosts) {
       const [gx, gy] = dirs[gh.dir];
       const gnx = gh.x + gx * 56 * dt, gny = gh.y + gy * 56 * dt;
-      const gr = Math.floor((gny + gy * 7) / s.cell), gc = Math.floor((gnx + gx * 7) / s.cell);
-      if (pacCanMove(gr, gc, s)) { gh.x = gnx; gh.y = gny; }
-      else {
-        const opts = ['up', 'down', 'left', 'right'];
-        gh.dir = opts[Math.floor(Math.random() * 4)];
-      }
+      if (pacCanMove(Math.floor((gny + gy * 7) / s.cell), Math.floor((gnx + gx * 7) / s.cell), s)) { gh.x = gnx; gh.y = gny; }
+      else gh.dir = ['up', 'down', 'left', 'right'][Math.floor(Math.random() * 4)];
     }
-    if (isMultiplayerActive() && Math.random() < 0.25) {
-      arcadeDb.ref(`arcade/rooms/${currentRoomCode}/enemies`).set(s.ghosts).catch(() => {});
-    }
+    if (isMultiplayerActive() && Math.random() < 0.25) arcadeDb.ref(`arcade/rooms/${currentRoomCode}/enemies`).set(s.ghosts).catch(() => {});
   }
 
   for (let gh of s.ghosts) {
     if (Math.hypot(gh.x - s.px, gh.y - s.py) < 12) {
       if (s.powerTimer > 0) {
-        arcadeScore += 100;
-        gh.x = 7 * 19 + 9.5; gh.y = 5 * 19 + 9.5;
-        playRetroSound('eat');
-        updateArcadeHud(arcadeScore);
+        arcadeScore += 100; gh.x = 7 * 19 + 9.5; gh.y = 5 * 19 + 9.5;
+        playRetroSound('eat'); updateArcadeHud(arcadeScore);
       } else if (s.invuln <= 0) {
-        s.lives--;
-        s.invuln = 1.6;
-        playRetroSound('hit');
-        updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+        s.lives--; s.invuln = 1.6; playRetroSound('hit'); updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
         if (s.lives <= 0) { triggerArcadeGameOver('👻 โดนผีเขาวงกตจับได้!'); return; }
       }
     }
@@ -11889,31 +11831,39 @@ function drawPacman(ctx) {
   ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 300, 320);
   const s = gameState, { ox, oy, cell } = s;
 
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (let r = 0; r < s.rows; r++) {
     for (let c = 0; c < s.cols; c++) {
       const ch = s.grid[r][c], x = ox + c * cell, y = oy + r * cell;
       if (ch === '#') {
-        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        ctx.fillStyle = '#1e40af';
+        ctx.beginPath(); ctx.roundRect(x + 1, y + 1, cell - 2, cell - 2, 4); ctx.fill();
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 1; ctx.stroke();
       } else if (ch === '.') {
-        ctx.fillStyle = '#fef08a';
-        ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, 2.3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, 2.5, 0, Math.PI * 2); ctx.fill();
       } else if (ch === 'P') {
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, 5.5, 0, Math.PI * 2); ctx.fill();
+        const pulse = 4.5 + Math.sin(s.mouthAnim) * 1.3;
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.35)'; ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, pulse + 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, pulse, 0, Math.PI * 2); ctx.fill();
       } else if (ch === 'F') {
-        ctx.font = '13px sans-serif'; ctx.fillText('🍒', x + cell / 2, y + cell / 2 + 1);
+        ctx.font = '13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('🍒', x + cell / 2, y + cell / 2 + 1);
       }
     }
   }
 
-  // Ghosts
+  // Expressive Shaded Ghosts
   s.ghosts.forEach(gh => {
-    ctx.font = '15px sans-serif';
-    ctx.fillText(s.powerTimer > 0 ? '😱' : '👻', ox + gh.x, oy + gh.y + 1);
+    const gx = ox + gh.x, gy = oy + gh.y;
+    ctx.fillStyle = s.powerTimer > 0 ? '#2563eb' : gh.color;
+    ctx.beginPath(); ctx.arc(gx, gy - 1, 7.5, Math.PI, 0);
+    ctx.lineTo(gx + 7.5, gy + 7); ctx.lineTo(gx + 3, gy + 4.5); ctx.lineTo(gx, gy + 7); ctx.lineTo(gx - 3, gy + 4.5); ctx.lineTo(gx - 7.5, gy + 7);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(gx - 2.6, gy - 2, 2.2, 0, Math.PI * 2); ctx.arc(gx + 2.6, gy - 2, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = s.powerTimer > 0 ? '#fef08a' : '#0f172a';
+    ctx.beginPath(); ctx.arc(gx - 2.4, gy - 2, 1.1, 0, Math.PI * 2); ctx.arc(gx + 2.8, gy - 2, 1.1, 0, Math.PI * 2); ctx.fill();
   });
 
-  // Remote Pac-Men
   if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
     Object.values(currentRoomData.players).forEach(p => {
       if (p.id === arcadeClientId || p.alive === false) return;
@@ -11922,10 +11872,8 @@ function drawPacman(ctx) {
     });
   }
 
-  // Player Pac-Man
   if (s.invuln <= 0 || Math.floor(s.invuln * 12) % 2 === 0) {
-    const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
-      ? currentRoomData.players[arcadeClientId].slot : 0;
+    const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId]) ? currentRoomData.players[arcadeClientId].slot : 0;
     const mouth = 0.25 + Math.abs(Math.sin(s.mouthAnim)) * 0.35;
     const rot = s.dir === 'right' ? 0 : (s.dir === 'down' ? Math.PI / 2 : (s.dir === 'left' ? Math.PI : -Math.PI / 2));
     ctx.fillStyle = s.powerTimer > 0 ? '#38bdf8' : (mySlot === 0 ? '#facc15' : PLAYER_COLORS[mySlot]);
