@@ -1671,7 +1671,7 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.bomber-char-chip, .olympic-sport-chip {
+.bomber-char-chip, .olympic-sport-chip, .olympic-gender-chip {
   background: #1e293b;
   border: 1.5px solid #334155;
   color: #cbd5e1;
@@ -1682,7 +1682,7 @@
   cursor: pointer;
   white-space: nowrap;
 }
-.bomber-char-chip.active, .olympic-sport-chip.active {
+.bomber-char-chip.active, .olympic-sport-chip.active, .olympic-gender-chip.active {
   background: #facc15;
   border-color: #eab308;
   color: #0f172a;
@@ -4961,11 +4961,17 @@
           <button class="bomber-char-chip" onclick="selectBomberAvatar('frog', this)">🐸 กบ</button>
         </div>
 
-        <!-- Olympic 3 Sports Selector -->
-        <div id="olympicSportSelectorRow" style="display:none; justify-content:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
-          <button class="olympic-sport-chip active" data-sport="sprint" onclick="selectOlympicSport('sprint', this)">🏃 วิ่งแข่ง 400m</button>
-          <button class="olympic-sport-chip" data-sport="swim" onclick="selectOlympicSport('swim', this)">🏊 ว่ายน้ำ 100m</button>
-          <button class="olympic-sport-chip" data-sport="javelin" onclick="selectOlympicSport('javelin', this)">🎯 พุ่งแหลน</button>
+        <!-- Olympic 3 Sports + Gender Selector -->
+        <div id="olympicSportSelectorRow" style="display:none; flex-direction:column; align-items:center; gap:5px; margin-bottom:6px;">
+          <div style="display:flex; justify-content:center; gap:5px; flex-wrap:wrap;">
+            <button class="olympic-sport-chip active" data-sport="sprint" onclick="selectOlympicSport('sprint', this)">🏃 วิ่งแข่ง 400m</button>
+            <button class="olympic-sport-chip" data-sport="swim" onclick="selectOlympicSport('swim', this)">🏊 ว่ายน้ำ 100m</button>
+            <button class="olympic-sport-chip" data-sport="javelin" onclick="selectOlympicSport('javelin', this)">🎯 พุ่งแหลน</button>
+          </div>
+          <div style="display:flex; justify-content:center; gap:6px;">
+            <button class="olympic-gender-chip active" data-gender="m" onclick="selectOlympicGender('m', this)">🧑 นักกีฬาชาย</button>
+            <button class="olympic-gender-chip" data-gender="f" onclick="selectOlympicGender('f', this)">👩 นักกีฬาหญิง</button>
+          </div>
         </div>
 
         <!-- Retro CRT Canvas Bezel -->
@@ -9544,7 +9550,14 @@ const ARCADE_SPRITE_FILES = [
   'tile_grass', 'tile_dirt', 'tile_sand', 'tile_bush', 'tile_brick', 'tile_steel', 'crate_red',
   'brick_red', 'mountain_rock', 'water_0', 'water_1', 'wood_crate', 'steel_pillar',
   'avatar_panda', 'avatar_rabbit', 'avatar_fox', 'avatar_cat', 'avatar_shiba', 'avatar_frog',
-  'boom_0', 'boom_1', 'boom_2', 'boom_3', 'boom_4'
+  'boom_0', 'boom_1', 'boom_2', 'boom_3', 'boom_4',
+  'ath_m_run_0', 'ath_m_run_1', 'ath_m_run_2', 'ath_m_run_3',
+  'ath_f_run_0', 'ath_f_run_1', 'ath_f_run_2', 'ath_f_run_3',
+  'ath_m_swim_0', 'ath_m_swim_1', 'ath_m_swim_2', 'ath_m_swim_3', 'ath_m_breath',
+  'ath_f_swim_0', 'ath_f_swim_1', 'ath_f_swim_2', 'ath_f_swim_3', 'ath_f_breath',
+  'ath_m_jav_0', 'ath_m_jav_1', 'ath_m_jav_windup', 'ath_m_jav_throw',
+  'ath_f_jav_0', 'ath_f_jav_1', 'ath_f_jav_windup', 'ath_f_jav_throw',
+  'olympic_crowd', 'javelin_spear'
 ];
 
 function preloadArcadeAssets() {
@@ -10298,6 +10311,7 @@ function hostStartRoomGame() {
   updates['actions'] = null;
   updates['destroyedTiles'] = null;
   updates['enemies'] = null;
+  updates['olympicStartAt'] = null;
 
   const players = currentRoomData.players || {};
   Object.keys(players).forEach(pid => {
@@ -10455,10 +10469,15 @@ function syncRoomToGame(room) {
     });
   }
 
-  if (arcadeCurrentGame === 'olympic' && room.olympicSport && room.olympicSport !== currentOlympicSport) {
-    currentOlympicSport = room.olympicSport;
-    restartArcadeGame();
-    return;
+  if (arcadeCurrentGame === 'olympic') {
+    if (room.olympicSport && room.olympicSport !== currentOlympicSport) {
+      currentOlympicSport = room.olympicSport;
+      restartArcadeGame();
+      return;
+    }
+    if (room.olympicStartAt && gameState && gameState.phase === 'ready') {
+      beginOlympicCountdownLocally();
+    }
   }
 
   // Non-host syncs enemies array for Tank/Bomber/Pacman if present
@@ -11596,19 +11615,48 @@ function drawPacman(ctx) {
   }
 }
 
+// scratch/olympic_v4_engine.js
 // =====================================================================
-// GAME 6: 🏅 OLYMPIC GAMES 5P (SPRINT 400m • SWIMMING 100m • JAVELIN)
+// GAME 6: 🏅 OLYMPIC GAMES 5P (REALISTIC HUMAN SPRITES • LEFT->RIGHT 3/4)
 // =====================================================================
 let currentOlympicSport = 'sprint'; // 'sprint' | 'swim' | 'javelin'
+let selectedOlympicGender = localStorage.getItem('hk_olympic_gender') || 'm'; // 'm' | 'f'
 
 function selectOlympicSport(sport, btnEl) {
   currentOlympicSport = sport;
-  document.querySelectorAll('.olympic-sport-chip').forEach(b => b.classList.remove('active'));
-  if (btnEl) btnEl.classList.add('active');
+  document.querySelectorAll('.olympic-sport-chip').forEach(b => b.classList.toggle('active', b.getAttribute('data-sport') === sport));
   if (isMultiplayerActive() && isRoomHost()) {
     arcadeDb.ref(`arcade/rooms/${currentRoomCode}/olympicSport`).set(sport).catch(() => {});
   }
   if (arcadeCurrentGame === 'olympic') restartArcadeGame();
+}
+
+function selectOlympicGender(gender, btnEl) {
+  selectedOlympicGender = gender;
+  localStorage.setItem('hk_olympic_gender', gender);
+  document.querySelectorAll('.olympic-gender-chip').forEach(b => b.classList.toggle('active', b.getAttribute('data-gender') === gender));
+  if (gameState && arcadeCurrentGame === 'olympic') gameState.gender = gender;
+  if (isMultiplayerActive()) pushLocalStateToFirebase({ gender: gender });
+  playRetroSound('coin');
+}
+
+function triggerOlympicCountdown() {
+  if (!gameState || arcadeCurrentGame !== 'olympic') return;
+  if (gameState.phase !== 'ready') return;
+
+  if (isMultiplayerActive()) {
+    arcadeDb.ref(`arcade/rooms/${currentRoomCode}/olympicStartAt`).set(Date.now() + 200).catch(() => {});
+  } else {
+    beginOlympicCountdownLocally();
+  }
+}
+
+function beginOlympicCountdownLocally() {
+  if (!gameState || gameState.phase !== 'ready') return;
+  gameState.phase = 'countdown';
+  gameState.countdownTimer = 2.7;
+  gameState.lastBeepStep = 4;
+  document.getElementById('arcadeCanvasOverlay').classList.remove('active');
 }
 
 function initOlympic(seed) {
@@ -11617,106 +11665,138 @@ function initOlympic(seed) {
   const sport = (currentRoomData && currentRoomData.olympicSport) ? currentRoomData.olympicSport : currentOlympicSport;
   currentOlympicSport = sport;
 
-  // Update active sport pill
-  document.querySelectorAll('.olympic-sport-chip').forEach(b => {
-    b.classList.toggle('active', b.getAttribute('data-sport') === sport);
-  });
+  document.querySelectorAll('.olympic-sport-chip').forEach(b => b.classList.toggle('active', b.getAttribute('data-sport') === sport));
+  document.querySelectorAll('.olympic-gender-chip').forEach(b => b.classList.toggle('active', b.getAttribute('data-gender') === selectedOlympicGender));
 
-  // Update button hints dynamically
   const hintEl = document.getElementById('arcadeControlHint');
   const aLbl = document.getElementById('arcadeBtnALabel');
   const bLbl = document.getElementById('arcadeBtnBLabel');
 
   if (sport === 'sprint') {
-    if (hintEl) hintEl.innerText = '🏃 กด A รัวๆ เพื่อสับขาวิ่ง! เก็บน้ำ 🥤 และกด B สปรินต์เทอร์โบ';
+    if (hintEl) hintEl.innerText = '🏃 กดเริ่มนับ 1-2-3 แล้วรัวปุ่ม A วิ่งซ้าย➔ขวา! เก็บ 🥤 & กด B สปรินต์';
     if (aLbl) aLbl.innerText = 'วิ่ง (รัว!)';
     if (bLbl) bLbl.innerText = 'สปรินต์';
   } else if (sport === 'swim') {
-    if (hintEl) hintEl.innerText = '🏊 กด A รัวๆ เพื่อว่ายน้ำ! อย่าลืมกด B โผล่หายใจเมื่อ 💨 ใกล้หมด';
+    if (hintEl) hintEl.innerText = '🏊 กดเริ่มนับ 1-2-3 แล้วรัว A ว่ายซ้าย➔ขวา! กด B โผล่หายใจเมื่อ 💨 ใกล้หมด';
     if (aLbl) aLbl.innerText = 'จ้วง (รัว!)';
     if (bLbl) bLbl.innerText = 'หายใจ';
   } else {
-    if (hintEl) hintEl.innerText = '🎯 1. กด A รัวๆ วิ่งตั้งหลัก ➔ 2. กด B ค้างเล็งมุม 45° แล้วปล่อย!';
+    if (hintEl) hintEl.innerText = '🎯 นับ 1-2-3 ➔ รัว A วิ่งตั้งหลักยาว ➔ กด B ค้างเล็งมุม 45° แล้วปล่อย!';
     if (aLbl) aLbl.innerText = 'วิ่ง (รัว!)';
     if (bLbl) bLbl.innerText = 'เล็ง/พุ่ง';
   }
 
-  // Build AI opponents for empty lanes (Solo or <5 players)
   const occupiedSlots = new Set();
-  if (currentRoomData && currentRoomData.players) {
-    Object.values(currentRoomData.players).forEach(p => occupiedSlots.add(p.slot));
-  } else occupiedSlots.add(0);
+  if (currentRoomData && currentRoomData.players) Object.values(currentRoomData.players).forEach(p => occupiedSlots.add(p.slot));
+  else occupiedSlots.add(0);
 
   const aiRunners = [];
   const rng = mulberry32((seed || 111) + 7);
   for (let i = 0; i < 5; i++) {
     if (!occupiedSlots.has(i)) {
-      aiRunners.push({ slot: i, name: 'BOT ' + (i + 1), dist: 0, speedBase: 14 + rng() * 5, phase: rng() * 6, javMeters: 48 + rng() * 32 });
+      aiRunners.push({
+        slot: i,
+        name: 'BOT ' + (i + 1),
+        gender: i % 2 === 0 ? 'm' : 'f',
+        dist: 0,
+        speedBase: 14.5 + rng() * 5.0,
+        phase: rng() * 6,
+        javMeters: Math.round((52 + rng() * 32) * 10) / 10
+      });
     }
   }
 
   gameState = {
     sport: sport,
+    gender: selectedOlympicGender,
     mySlot: mySlot,
+    phase: 'ready', // 'ready' | 'countdown' | 'active'
+    countdownTimer: 0,
+    lastBeepStep: 4,
+    goBannerTimer: 0,
     dist: 0,
     speed: 0,
     stamina: 100,
     oxygen: 100,
+    breathAnimTimer: 0,
     breathPenalty: 0,
     waterPicked: false,
     elapsed: 0,
     animT: 0,
-    // Javelin states: 'runup' | 'aiming' | 'flying' | 'landed'
-    javPhase: 'runup',
+    // Javelin states
+    javSubPhase: 'runup', // 'runup' | 'aiming' | 'flying' | 'landed'
+    javRunLen: 120,
     javAngle: 15,
     javAngleDir: 1,
-    javX: 0, javY: 0, javVx: 0, javVy: 0, javMeters: 0,
+    javX: 0, javY: 0, javVx: 0, javVy: 0, javMeters: 0, javThrown: false,
     aiRunners: aiRunners,
     getSyncPayload: () => ({
       dist: Math.round(gameState.dist * 10) / 10,
+      gender: gameState.gender,
       javMeters: gameState.javMeters,
+      javDone: gameState.javSubPhase === 'landed',
       score: arcadeScore
     })
   };
 
   if (sport === 'sprint') updateArcadeHud(0, '🏃 ระยะ', '0 / 400m');
   else if (sport === 'swim') updateArcadeHud(0, '💨 อากาศ', '100%');
-  else updateArcadeHud(0, '🎯 มุม', 'รัว A ก่อน');
+  else updateArcadeHud(0, '🎯 วิ่งตั้งหลัก', '0 / 120m');
+
+  // Show sleek "1-2-3 Start!" button overlay over ready athletes
+  const ov = document.getElementById('arcadeOverlayContent');
+  const overlay = document.getElementById('arcadeCanvasOverlay');
+  const gLabel = sport === 'sprint' ? '🏃 วิ่งแข่ง 400 เมตร' : (sport === 'swim' ? '🏊 ว่ายน้ำ 100 เมตร' : '🎯 พุ่งแหลนโอลิมปิก');
+  ov.innerHTML = `
+    <div style="font-size:28px; margin-bottom:4px;">🏅</div>
+    <div style="font-size:16px; font-weight:900; color:#fef08a; margin-bottom:4px;">${gLabel}</div>
+    <div style="font-size:11.5px; color:#cbd5e1; margin-bottom:14px; line-height:1.4;">
+      นักกีฬาเข้าประจำลู่เรียบร้อยแล้ว! วอร์มนิ้วรอที่ปุ่ม <b>A</b><br>
+      ${isMultiplayerActive() ? '(ผู้เล่นคนไหนในห้องกดปุ่มเริ่มได้เลย ทุกคนจะนับ 1-2-3 พร้อมกัน!)' : '(กดปุ่มด้านล่างเพื่อนับถอยหลัง 1, 2, 3 แล้วออกตัว!)'}
+    </div>
+    <button onclick="triggerOlympicCountdown()" style="background:linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color:#ffffff; border:2px solid #86efac; border-radius:14px; padding:12px 20px; font-size:14.5px; font-weight:900; cursor:pointer; box-shadow:0 6px 16px rgba(34,197,94,0.4);">
+      🔫 กดเริ่มนับ 1, 2, 3!
+    </button>
+  `;
+  overlay.classList.add('active');
 }
 
 function olympicTapA() {
   const s = gameState;
+  if (!s || s.phase !== 'active') return;
   if (s.sport === 'sprint') {
-    s.speed = Math.min(36, s.speed + 4.4);
+    s.speed = Math.min(38, s.speed + 4.5);
     playRetroSound('jump');
   } else if (s.sport === 'swim') {
     if (s.breathPenalty <= 0) {
-      s.speed = Math.min(18, s.speed + 2.8);
-      s.oxygen = Math.max(0, s.oxygen - 4.2);
-      if (s.oxygen <= 0) { s.breathPenalty = 1.1; playRetroSound('hit'); }
+      s.speed = Math.min(18, s.speed + 2.9);
+      s.oxygen = Math.max(0, s.oxygen - 4.0);
+      if (s.oxygen <= 0) { s.breathPenalty = 1.0; playRetroSound('hit'); }
       else playRetroSound('jump');
     }
-  } else if (s.sport === 'javelin' && s.javPhase === 'runup') {
-    s.speed = Math.min(100, s.speed + 7.5);
+  } else if (s.sport === 'javelin' && s.javSubPhase === 'runup') {
+    s.speed = Math.min(100, s.speed + 6.5);
     playRetroSound('jump');
   }
 }
 
 function olympicStartB() {
   const s = gameState;
+  if (!s || s.phase !== 'active') return;
   if (s.sport === 'sprint') {
     if (s.stamina > 20) {
-      s.speed = Math.min(44, s.speed + 11);
+      s.speed = Math.min(46, s.speed + 11.5);
       s.stamina = Math.max(0, s.stamina - 22);
       playRetroSound('coin');
     }
   } else if (s.sport === 'swim') {
-    s.oxygen = Math.min(100, s.oxygen + 38);
+    s.oxygen = Math.min(100, s.oxygen + 42);
     s.breathPenalty = 0;
+    s.breathAnimTimer = 0.45;
     s.speed *= 0.85;
     playRetroSound('coin');
-  } else if (s.sport === 'javelin' && s.javPhase === 'runup') {
-    s.javPhase = 'aiming';
+  } else if (s.sport === 'javelin' && s.javSubPhase === 'runup') {
+    s.javSubPhase = 'aiming';
     s.javAngle = 15;
     s.javAngleDir = 1;
   }
@@ -11724,84 +11804,125 @@ function olympicStartB() {
 
 function olympicReleaseB() {
   const s = gameState;
-  if (s.sport === 'javelin' && s.javPhase === 'aiming') {
-    // Launch javelin! Optimal angle = 45 deg, speed = 0..100
-    const angleDiff = Math.abs(45 - s.javAngle);
-    const angleEfficiency = Math.max(0.4, 1 - (angleDiff / 45) * 0.55);
-    const power = Math.max(30, s.speed);
-    const meters = Math.round((power * 0.96 * angleEfficiency) * 10) / 10;
-    s.javMeters = meters;
-    s.javPhase = 'flying';
-    s.javX = 65; s.javY = 175;
-    const rad = (s.javAngle * Math.PI) / 180;
-    s.javVx = Math.cos(rad) * 190;
-    s.javVy = -Math.sin(rad) * 190;
-    playRetroSound('shoot');
+  if (!s || s.phase !== 'active') return;
+  if (s.sport === 'javelin' && s.javSubPhase === 'aiming') {
+    launchOlympicJavelin();
   }
+}
+
+function launchOlympicJavelin() {
+  const s = gameState;
+  if (s.javThrown) return;
+  s.javThrown = true;
+  const angleDiff = Math.abs(45 - s.javAngle);
+  const angleEff = Math.max(0.45, 1 - (angleDiff / 45) * 0.52);
+  const runBonus = Math.min(1.0, (s.speed * 0.7 + (s.dist / s.javRunLen) * 30) / 100);
+  const meters = Math.round((Math.max(25, runBonus * 100) * 0.98 * angleEff) * 10) / 10;
+
+  s.javMeters = meters;
+  s.javSubPhase = 'flying';
+  s.javX = 0; // meters past foul line
+  s.javY = 38; // height in pixels above turf
+  const rad = (s.javAngle * Math.PI) / 180;
+  s.javVx = Math.max(18, meters * 0.55); // horizontal speed in m/s
+  s.javVy = Math.sin(rad) * 145; // upward velocity
+  playRetroSound('shoot');
 }
 
 function updateOlympic(dt) {
   const s = gameState;
+
+  if (s.phase === 'countdown') {
+    s.countdownTimer -= dt;
+    const step = Math.ceil(s.countdownTimer / 0.9); // 3, 2, 1
+    if (step < s.lastBeepStep && step >= 1) {
+      s.lastBeepStep = step;
+      playRetroSound('chime', 520 + (4 - step) * 110, 0.12);
+    }
+    if (s.countdownTimer <= 0) {
+      s.phase = 'active';
+      s.goBannerTimer = 1.1;
+      playRetroSound('boom');
+      playRetroSound('line');
+    }
+    return;
+  }
+  if (s.phase !== 'active') return;
+
+  if (s.goBannerTimer > 0) s.goBannerTimer -= dt;
+  if (s.breathAnimTimer > 0) s.breathAnimTimer -= dt;
   s.elapsed += dt;
-  s.animT += dt * (4 + s.speed * 0.4);
+  s.animT += dt * (4 + s.speed * 0.45);
 
   if (s.sport === 'sprint') {
     s.dist += s.speed * dt;
-    s.speed = Math.max(0, s.speed - 9.5 * dt);
+    s.speed = Math.max(0, s.speed - 9.2 * dt);
     s.stamina = Math.min(100, s.stamina + 8 * dt);
-    if (!s.waterPicked && s.dist >= 200) {
-      s.waterPicked = true; s.stamina = 100; playRetroSound('coin');
-    }
+    if (!s.waterPicked && s.dist >= 200) { s.waterPicked = true; s.stamina = 100; playRetroSound('coin'); }
     arcadeScore = Math.min(400, Math.floor(s.dist));
-    for (let ai of s.aiRunners) {
-      ai.dist = Math.min(400, ai.dist + (ai.speedBase + Math.sin(s.elapsed * 2 + ai.phase) * 2.5) * dt);
-    }
+    for (let ai of s.aiRunners) ai.dist = Math.min(400, ai.dist + (ai.speedBase + Math.sin(s.elapsed * 2 + ai.phase) * 2.5) * dt);
     updateArcadeHud(arcadeScore, '🏃 ระยะ', `${Math.min(400, Math.floor(s.dist))}m`);
     if (s.dist >= 400) {
-      const timeBonus = Math.max(200, Math.round(2500 - s.elapsed * 42));
-      arcadeScore = timeBonus;
-      const botsAhead = s.aiRunners.filter(a => a.dist >= 400).length;
-      const msg = botsAhead === 0 ? `🥇 เหรียญทอง 400m! (${s.elapsed.toFixed(1)} วิ)` : `🏁 เข้าเส้นชัยที่ ${botsAhead + 1}! (${s.elapsed.toFixed(1)} วิ)`;
-      triggerArcadeResult(botsAhead === 0, msg);
+      arcadeScore = Math.max(200, Math.round(2500 - s.elapsed * 42));
+      const ahead = s.aiRunners.filter(a => a.dist >= 400).length;
+      triggerArcadeResult(ahead === 0, ahead === 0 ? `🥇 เหรียญทอง 400m! (${s.elapsed.toFixed(1)} วิ)` : `🏁 เข้าเส้นชัยที่ ${ahead + 1}! (${s.elapsed.toFixed(1)} วิ)`);
     }
   } else if (s.sport === 'swim') {
     if (s.breathPenalty > 0) { s.breathPenalty -= dt; s.speed = Math.max(0, s.speed - 14 * dt); }
-    else { s.speed = Math.max(0, s.speed - 6.5 * dt); }
+    else s.speed = Math.max(0, s.speed - 6.5 * dt);
     s.dist += s.speed * dt;
     arcadeScore = Math.min(100, Math.floor(s.dist)) * 5;
-    for (let ai of s.aiRunners) {
-      ai.dist = Math.min(100, ai.dist + (ai.speedBase * 0.48 + Math.sin(s.elapsed * 3 + ai.phase) * 1.2) * dt);
-    }
+    for (let ai of s.aiRunners) ai.dist = Math.min(100, ai.dist + (ai.speedBase * 0.48 + Math.sin(s.elapsed * 3 + ai.phase) * 1.2) * dt);
     updateArcadeHud(arcadeScore, '💨 อากาศ', Math.round(s.oxygen) + '%');
     if (s.dist >= 100) {
-      const timeBonus = Math.max(200, Math.round(2400 - s.elapsed * 50));
-      arcadeScore = timeBonus;
-      const botsAhead = s.aiRunners.filter(a => a.dist >= 100).length;
-      triggerArcadeResult(botsAhead === 0, botsAhead === 0 ? `🥇 เหรียญทองว่ายน้ำ! (${s.elapsed.toFixed(1)} วิ)` : `🏊 แตะขอบสระที่ ${botsAhead + 1}! (${s.elapsed.toFixed(1)} วิ)`);
+      arcadeScore = Math.max(200, Math.round(2400 - s.elapsed * 50));
+      const ahead = s.aiRunners.filter(a => a.dist >= 100).length;
+      triggerArcadeResult(ahead === 0, ahead === 0 ? `🥇 เหรียญทองว่ายน้ำ! (${s.elapsed.toFixed(1)} วิ)` : `🏊 แตะขอบสระที่ ${ahead + 1}! (${s.elapsed.toFixed(1)} วิ)`);
     }
   } else if (s.sport === 'javelin') {
-    if (s.javPhase === 'runup') {
-      s.dist += s.speed * 0.45 * dt;
-      s.speed = Math.max(0, s.speed - 25 * dt);
-      if (s.dist >= 100) { s.javPhase = 'aiming'; s.javAngle = 45; } // auto trigger near line
-      updateArcadeHud(Math.round(s.speed), '🎯 พลังวิ่ง', Math.round(s.speed) + '%');
-    } else if (s.javPhase === 'aiming') {
-      s.javAngle += s.javAngleDir * 85 * dt;
+    if (s.javSubPhase === 'runup') {
+      // Longer realistic runway (120m run-up!)
+      s.dist += (10 + s.speed * 0.34) * dt;
+      s.speed = Math.max(0, s.speed - 20 * dt);
+      if (s.dist >= s.javRunLen) {
+        // Reached Foul Line! Auto windup brief moment -> throw
+        s.javSubPhase = 'aiming';
+        s.javAngle = 45;
+      }
+      updateArcadeHud(Math.round(s.speed), '🎯 วิ่งตั้งหลัก', `${Math.min(120, Math.floor(s.dist))}/120m`);
+    } else if (s.javSubPhase === 'aiming') {
+      s.dist = Math.min(s.javRunLen, s.dist + 8 * dt);
+      s.javAngle += s.javAngleDir * 90 * dt;
       if (s.javAngle >= 80) { s.javAngle = 80; s.javAngleDir = -1; }
       if (s.javAngle <= 10) { s.javAngle = 10; s.javAngleDir = 1; }
-      updateArcadeHud(Math.round(s.speed), '🎯 มุม', Math.round(s.javAngle) + '°');
-    } else if (s.javPhase === 'flying') {
-      s.javX += s.javVx * dt * 0.85;
-      s.javY += s.javVy * dt * 0.85;
-      s.javVy += 195 * dt;
-      if (s.javY >= 195) {
-        s.javY = 195; s.javPhase = 'landed';
+      updateArcadeHud(Math.round(s.speed), '🎯 มุมปล่อย', Math.round(s.javAngle) + '°');
+    } else if (s.javSubPhase === 'flying') {
+      s.javX += s.javVx * dt;
+      s.javY += s.javVy * dt;
+      s.javVy -= 155 * dt; // gravity pulling y height down to 0
+      if (s.javX >= s.javMeters || s.javY <= 0) {
+        s.javX = s.javMeters;
+        s.javY = 0;
+        s.javSubPhase = 'landed';
         arcadeScore = Math.round(s.javMeters * 10);
         playRetroSound('hit');
+        pushLocalStateToFirebase({ javMeters: s.javMeters, javDone: true, score: arcadeScore });
+
         setTimeout(() => {
           if (arcadeCurrentGame === 'olympic' && !arcadeIsGameOver) {
-            const botsAhead = s.aiRunners.filter(a => a.javMeters > s.javMeters).length;
-            triggerArcadeResult(botsAhead === 0, `🎯 พุ่งได้ ${s.javMeters.toFixed(1)} เมตร! (อันดับ ${botsAhead + 1})`);
+            if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
+              const allPlayers = Object.values(currentRoomData.players);
+              const finished = allPlayers.map(p => ({
+                id: p.id, name: p.name,
+                m: p.id === arcadeClientId ? s.javMeters : (p.javMeters || 0),
+                done: p.id === arcadeClientId ? true : !!p.javDone
+              })).sort((a, b) => b.m - a.m);
+              const myRank = finished.findIndex(x => x.id === arcadeClientId) + 1;
+              triggerArcadeResult(myRank === 1, `🎯 พุ่งได้ ${s.javMeters.toFixed(1)} เมตร! (อันดับ ${myRank}/${finished.length})`);
+            } else {
+              const botsAhead = s.aiRunners.filter(a => a.javMeters > s.javMeters).length;
+              triggerArcadeResult(botsAhead === 0, `🎯 พุ่งได้ ${s.javMeters.toFixed(1)} เมตร! (อันดับ ${botsAhead + 1})`);
+            }
           }
         }, 700);
       }
@@ -11811,159 +11932,244 @@ function updateOlympic(dt) {
 
 function drawOlympic(ctx) {
   const s = gameState;
+
   if (s.sport === 'sprint') {
-    // 5-Lane Top-Down Track (Camera scrolls with player!)
-    const camDist = Math.max(0, Math.min(360, s.dist - 60));
-    const pxPerMeter = 4.2;
+    const pxPerM = 5.5;
+    const camDist = Math.max(0, Math.min(352, s.dist - 22));
+    const crowdScroll = (camDist * pxPerM) % 300;
 
-    ctx.fillStyle = '#166534'; ctx.fillRect(0, 0, 300, 320); // Stadium infield/outfield grass
-    ctx.fillStyle = '#b91c1c'; ctx.fillRect(25, 0, 250, 320); // Red clay track
+    // 1. Stadium Background & Scrolling Crowd (Top)
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 300, 320);
+    drawSprite(ctx, 'olympic_crowd', 150 - crowdScroll, 56, 300, 64);
+    drawSprite(ctx, 'olympic_crowd', 450 - crowdScroll, 56, 300, 64);
 
-    // 5 Lanes dividers
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.5;
+    // Track 3/4 oblique perspective surface (y: 90..320)
+    ctx.fillStyle = '#166534'; ctx.fillRect(0, 88, 300, 18); // Grass border
+    ctx.fillStyle = '#b91c1c'; ctx.fillRect(0, 104, 300, 216); // Synthetic Red Track
+
+    // 5 Horizontal Lanes (Left -> Right, angled perspective)
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1.5;
     for (let i = 0; i <= 5; i++) {
-      ctx.beginPath(); ctx.moveTo(25 + i * 50, 0); ctx.lineTo(25 + i * 50, 320); ctx.stroke();
+      const ly = 104 + i * 43;
+      ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(300, ly); ctx.stroke();
     }
 
-    // Scrolling Distance Markers (100m, 200m, 300m, 400m FINISH)
-    for (let m = 50; m <= 400; m += 50) {
-      const screenY = 265 - (m - s.dist) * pxPerMeter;
-      if (screenY > -20 && screenY < 340) {
+    // Scrolling Distance Markers (50m..400m Finish)
+    for (let m = 0; m <= 400; m += 50) {
+      const sx = 45 + (m - camDist) * pxPerM;
+      if (sx > -30 && sx < 330) {
         if (m === 400) {
-          for (let cx = 25; cx < 275; cx += 12) {
-            ctx.fillStyle = ((cx / 12) % 2 === 0) ? '#ffffff' : '#0f172a';
-            ctx.fillRect(cx, screenY, 12, 8);
+          for (let cy = 104; cy < 320; cy += 12) {
+            ctx.fillStyle = ((cy / 12) % 2 === 0) ? '#ffffff' : '#0f172a';
+            ctx.fillRect(sx, cy, 8, 12);
           }
         } else {
-          ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(25, screenY, 250, 2);
-          ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left';
-          ctx.fillText(m + 'm', 29, screenY - 4);
+          ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(sx, 104, 2, 216);
+          ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(m + 'm', sx, 99);
         }
         if (m === 200 && !s.waterPicked) {
-          ctx.font = '16px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('🥤', 50 + s.mySlot * 50, screenY);
+          ctx.font = '15px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('🥤', sx, 125 + s.mySlot * 43);
         }
       }
     }
 
-    const drawSprinter = (slot, dVal, name, isMe) => {
-      const lx = 50 + slot * 50, ly = 265 - (dVal - s.dist) * pxPerMeter;
-      if (ly < -30 || ly > 350) return;
-      const legSwing = Math.sin(s.animT + slot) * 4;
-      ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(lx, ly + 4, 8, 5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = PLAYER_COLORS[slot];
-      ctx.beginPath(); ctx.arc(lx, ly, 8, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = isMe ? '#ffffff' : '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(lx, ly - 3, 4.5, 0, Math.PI * 2); ctx.fill();
-      // Arms motion
-      ctx.fillStyle = '#fde68a'; ctx.fillRect(lx - 10, ly - 2 + legSwing, 3, 6); ctx.fillRect(lx + 7, ly - 2 - legSwing, 3, 6);
-      drawPlayerNameTag(ctx, lx, ly - 15, name, PLAYER_COLORS[slot]);
+    // Draw Runners in Lanes 0..4 (Left -> Right with Male/Female Animated Sprites!)
+    const drawObliqueRunner = (slot, dVal, gender, name, spd) => {
+      const sx = 45 + (dVal - camDist) * pxPerM;
+      const sy = 123 + slot * 43;
+      if (sx < -40 || sx > 340) return;
+      const frame = (s.phase === 'active' && spd > 0.5) ? Math.floor(s.animT + slot) % 4 : 0;
+      const gPfx = gender === 'f' ? 'f' : 'm';
+
+      // Colored lane marker ring at feet
+      ctx.strokeStyle = PLAYER_COLORS[slot]; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(sx, sy + 16, 13, 5, 0, 0, Math.PI * 2); ctx.stroke();
+
+      if (!drawSprite(ctx, `ath_${gPfx}_run_${frame}`, sx, sy, 42, 42)) {
+        ctx.fillStyle = PLAYER_COLORS[slot]; ctx.beginPath(); ctx.arc(sx, sy, 10, 0, Math.PI * 2); ctx.fill();
+      }
+      drawPlayerNameTag(ctx, sx, sy - 20, name, PLAYER_COLORS[slot]);
     };
 
-    s.aiRunners.forEach(a => drawSprinter(a.slot, a.dist, a.name, false));
+    s.aiRunners.forEach(a => drawObliqueRunner(a.slot, a.dist, a.gender, a.name, a.speedBase));
     if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
       Object.values(currentRoomData.players).forEach(p => {
         if (p.id === arcadeClientId) return;
-        const sm = getSmoothedRemotePos(p, 0, 0);
-        drawSprinter(p.slot, sm.dist, p.name, false);
+        drawObliqueRunner(p.slot, getSmoothedRemotePos(p, 0, 0).dist, p.gender || 'm', p.name, 16);
       });
     }
-    drawSprinter(s.mySlot, s.dist, getCurrentPlayerName(), true);
+    drawObliqueRunner(s.mySlot, s.dist, s.gender, getCurrentPlayerName(), s.speed);
 
     // Top Progress Minimap Bar
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)'; ctx.fillRect(10, 8, 280, 22);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('0m', 15, 22);
-    ctx.textAlign = 'right'; ctx.fillText('400m 🏁', 285, 22);
-    ctx.fillStyle = '#475569'; ctx.fillRect(42, 17, 200, 4);
-    s.aiRunners.forEach(a => { ctx.fillStyle = PLAYER_COLORS[a.slot]; ctx.beginPath(); ctx.arc(42 + (a.dist / 400) * 200, 19, 3.5, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.fillRect(0, 0, 300, 24);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('0m', 8, 15);
+    ctx.textAlign = 'right'; ctx.fillText('400m 🏁', 292, 15);
+    ctx.fillStyle = '#334155'; ctx.fillRect(36, 10, 206, 4);
+    s.aiRunners.forEach(a => { ctx.fillStyle = PLAYER_COLORS[a.slot]; ctx.beginPath(); ctx.arc(36 + (a.dist / 400) * 206, 12, 3.5, 0, Math.PI * 2); ctx.fill(); });
     if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
       Object.values(currentRoomData.players).forEach(p => {
         const d = p.id === arcadeClientId ? s.dist : (p.dist || 0);
-        ctx.fillStyle = PLAYER_COLORS[p.slot]; ctx.beginPath(); ctx.arc(42 + (d / 400) * 200, 19, p.id === arcadeClientId ? 5 : 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = PLAYER_COLORS[p.slot]; ctx.beginPath(); ctx.arc(36 + (d / 400) * 206, 12, p.id === arcadeClientId ? 5 : 4, 0, Math.PI * 2); ctx.fill();
       });
     } else {
-      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(42 + (s.dist / 400) * 200, 19, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(36 + (s.dist / 400) * 206, 12, 5, 0, Math.PI * 2); ctx.fill();
     }
   } else if (s.sport === 'swim') {
-    const pxPerMeter = 5.0;
-    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(0, 0, 300, 320); // Pool deck
-    ctx.fillStyle = '#0284c7'; ctx.fillRect(25, 0, 250, 320); // Blue pool water
+    const pxPerM = 7.5;
+    const camDist = Math.max(0, Math.min(72, s.dist - 12));
+    const crowdScroll = (camDist * pxPerM) % 300;
 
-    // Lane buoy dividers
-    for (let i = 1; i < 5; i++) {
-      for (let by = (s.dist * pxPerMeter) % 16; by < 320; by += 16) {
-        ctx.fillStyle = (Math.floor((by - s.dist * pxPerMeter) / 16) % 2 === 0) ? '#ef4444' : '#facc15';
-        ctx.fillRect(24 + i * 50, by, 3, 10);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 300, 320);
+    drawSprite(ctx, 'olympic_crowd', 150 - crowdScroll, 56, 300, 64);
+    drawSprite(ctx, 'olympic_crowd', 450 - crowdScroll, 56, 300, 64);
+
+    // Pool deck edge
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(0, 88, 300, 16);
+    // Water surface tiles
+    const wShift = (camDist * pxPerM) % 44;
+    const wf = Math.floor(s.elapsed * 3) % 2;
+    for (let wx = -44 - wShift; wx < 320; wx += 44) {
+      for (let wy = 104; wy < 320; wy += 44) {
+        if (!drawSprite(ctx, 'water_' + wf, wx + 22, wy + 22, 44, 44)) {
+          ctx.fillStyle = '#0284c7'; ctx.fillRect(wx, wy, 44, 44);
+        }
       }
     }
 
-    // 100m Finish Wall
-    const wallY = 265 - (100 - s.dist) * pxPerMeter;
-    if (wallY > -20) { ctx.fillStyle = '#0f172a'; ctx.fillRect(25, wallY - 12, 250, 12); ctx.fillStyle = '#facc15'; ctx.fillRect(25, wallY - 4, 250, 4); }
+    // 5 Horizontal Buoy Lane Ropes (Left -> Right)
+    for (let i = 1; i < 5; i++) {
+      const ly = 104 + i * 43;
+      for (let bx = -16 - (camDist * pxPerM) % 16; bx < 316; bx += 16) {
+        ctx.fillStyle = (Math.floor((bx + camDist * pxPerM) / 16) % 2 === 0) ? '#ef4444' : '#facc15';
+        ctx.fillRect(bx, ly - 1.5, 10, 3.5);
+      }
+    }
 
-    const drawSwimmer = (slot, dVal, name, isMe) => {
-      const lx = 50 + slot * 50, ly = 265 - (dVal - s.dist) * pxPerMeter;
-      if (ly < -30 || ly > 350) return;
-      // Water splash ripple
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(lx, ly + 8, 7 + Math.sin(s.animT) * 2, 0, Math.PI); ctx.stroke();
-      ctx.fillStyle = PLAYER_COLORS[slot]; ctx.beginPath(); ctx.ellipse(lx, ly, 6, 10, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(lx, ly - 7, 4.5, 0, Math.PI * 2); ctx.fill();
-      drawPlayerNameTag(ctx, lx, ly - 17, name, PLAYER_COLORS[slot]);
+    // 100m Finish Wall on Right
+    const wallX = 45 + (100 - camDist) * pxPerM;
+    if (wallX < 320) { ctx.fillStyle = '#1e293b'; ctx.fillRect(wallX, 104, 14, 216); ctx.fillStyle = '#facc15'; ctx.fillRect(wallX, 104, 4, 216); }
+
+    const drawObliqueSwimmer = (slot, dVal, gender, name, isBreath) => {
+      const sx = 45 + (dVal - camDist) * pxPerM, sy = 126 + slot * 43;
+      if (sx < -40 || sx > 340) return;
+      const gPfx = gender === 'f' ? 'f' : 'm';
+      const frame = Math.floor(s.animT + slot) % 4;
+      const spr = isBreath ? `ath_${gPfx}_breath` : `ath_${gPfx}_swim_${frame}`;
+
+      ctx.strokeStyle = PLAYER_COLORS[slot]; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(sx, sy + 4, 18, 8, 0, 0, Math.PI * 2); ctx.stroke();
+      drawSprite(ctx, spr, sx, sy, 42, 42);
+      drawPlayerNameTag(ctx, sx, sy - 18, name, PLAYER_COLORS[slot]);
     };
 
-    s.aiRunners.forEach(a => drawSwimmer(a.slot, a.dist, a.name, false));
+    s.aiRunners.forEach(a => drawObliqueSwimmer(a.slot, a.dist, a.gender, a.name, false));
     if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
-      Object.values(currentRoomData.players).forEach(p => { if (p.id !== arcadeClientId) drawSwimmer(p.slot, getSmoothedRemotePos(p, 0, 0).dist, p.name, false); });
+      Object.values(currentRoomData.players).forEach(p => { if (p.id !== arcadeClientId) drawObliqueSwimmer(p.slot, getSmoothedRemotePos(p, 0, 0).dist, p.gender || 'm', p.name, false); });
     }
-    drawSwimmer(s.mySlot, s.dist, getCurrentPlayerName(), true);
+    drawObliqueSwimmer(s.mySlot, s.dist, s.gender, getCurrentPlayerName(), s.breathAnimTimer > 0);
 
-    // Oxygen Bar
-    ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(10, 8, 280, 22);
-    ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('💨 อากาศ (กด B หายใจ):', 16, 22);
-    ctx.fillStyle = '#334155'; ctx.fillRect(150, 13, 130, 12);
-    ctx.fillStyle = s.oxygen > 25 ? '#38bdf8' : '#ef4444'; ctx.fillRect(150, 13, Math.max(0, (s.oxygen / 100) * 130), 12);
+    // Top Oxygen Bar
+    ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.fillRect(0, 0, 300, 24);
+    ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('💨 อากาศ (กด B หายใจ):', 10, 15);
+    ctx.fillStyle = '#334155'; ctx.fillRect(148, 6, 140, 12);
+    ctx.fillStyle = s.oxygen > 25 ? '#38bdf8' : '#ef4444'; ctx.fillRect(148, 6, Math.max(0, (s.oxygen / 100) * 140), 12);
   } else {
-    // Javelin Throw Stadium
-    ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 0, 300, 160); // Sky
-    ctx.fillStyle = '#15803d'; ctx.fillRect(0, 160, 300, 160); // Stadium turf
-    ctx.fillStyle = '#b91c1c'; ctx.fillRect(0, 188, 70, 26); // Runway
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(68, 186, 4, 30); // Foul Line
+    // 🎯 JAVELIN THROW: Long Runway Left -> Right + Elevated 3/4 Stadium + Parallel Leaderboard!
+    const gPfx = s.gender === 'f' ? 'f' : 'm';
+    let camWorldM = 0;
+    if (s.javSubPhase === 'runup' || s.javSubPhase === 'aiming') {
+      camWorldM = Math.max(0, s.dist - 22);
+    } else {
+      // Camera follows flying javelin past foul line (120m + javX)
+      camWorldM = (s.javRunLen - 22) + s.javX;
+    }
+    const pxPerM = 4.5;
+    const crowdScroll = (camWorldM * pxPerM) % 300;
 
-    // Meter markers on field
-    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
-    for (let m = 20; m <= 100; m += 20) {
-      const mx = 70 + m * 2.1;
-      ctx.fillRect(mx, 190, 1, 20); ctx.fillText(m + 'm', mx, 222);
+    // Sky & Grandstand
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 0, 300, 110);
+    drawSprite(ctx, 'olympic_crowd', 150 - crowdScroll, 82, 300, 64);
+    drawSprite(ctx, 'olympic_crowd', 450 - crowdScroll, 82, 300, 64);
+
+    // Stadium Turf
+    ctx.fillStyle = '#15803d'; ctx.fillRect(0, 114, 300, 206);
+
+    // Red Runway Track up to Foul Line (worldM = 0..120m)
+    const foulScreenX = 45 + (s.javRunLen - camWorldM) * pxPerM;
+    if (foulScreenX > 0) {
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(0, 182, Math.min(300, foulScreenX), 48);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(foulScreenX - 3, 180, 6, 52); // White Foul Line
     }
 
-    // Athlete at runway
-    const runX = s.javPhase === 'runup' ? Math.min(62, 16 + s.dist * 0.45) : 62;
-    ctx.fillStyle = PLAYER_COLORS[s.mySlot]; ctx.beginPath(); ctx.arc(runX, 188, 7, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(runX, 178, 5, 0, Math.PI * 2); ctx.fill();
-
-    // Aiming angle arc
-    if (s.javPhase === 'aiming') {
-      const rad = (-s.javAngle * Math.PI) / 180;
-      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(64, 182); ctx.lineTo(64 + Math.cos(rad) * 45, 182 + Math.sin(rad) * 45); ctx.stroke();
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 14px sans-serif'; ctx.fillText(`มุม: ${Math.round(s.javAngle)}° (ปล่อย B!)`, 150, 95);
-    } else if (s.javPhase === 'runup') {
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('1. รัวปุ่ม A วิ่งตั้งหลัก แล้วกด B ค้างเพื่อเล็ง!', 150, 80);
-      ctx.fillStyle = '#334155'; ctx.fillRect(60, 100, 180, 14);
-      ctx.fillStyle = '#facc15'; ctx.fillRect(60, 100, (s.speed / 100) * 180, 14);
-    }
-
-    // Flying or Landed Javelin
-    if (s.javPhase === 'flying' || s.javPhase === 'landed') {
-      const jx = s.javPhase === 'landed' ? Math.min(285, 70 + s.javMeters * 2.1) : s.javX;
-      const jy = s.javPhase === 'landed' ? 195 : s.javY;
-      ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(jx - 14, jy - 6); ctx.lineTo(jx + 10, jy + 4); ctx.stroke();
-      if (s.javPhase === 'landed') {
-        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(`🎯 ${s.javMeters.toFixed(1)} เมตร!`, 150, 85);
+    // Field Meter Lines past Foul Line (20m..100m)
+    ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+    for (let fm = 20; fm <= 120; fm += 20) {
+      const fx = 45 + (s.javRunLen + fm - camWorldM) * pxPerM;
+      if (fx > 0 && fx < 310) {
+        ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(fx, 130, 2, 170);
+        ctx.fillStyle = '#fef08a'; ctx.fillText(fm + 'm', fx, 125);
       }
     }
+
+    // Athlete Sprite on Runway
+    const athWorldM = Math.min(s.javRunLen - 2, s.dist);
+    const athScreenX = 45 + (athWorldM - camWorldM) * pxPerM;
+    const athY = 198;
+    if (athScreenX > -40 && athScreenX < 340) {
+      let sprName = `ath_${gPfx}_jav_${Math.floor(s.animT) % 2}`;
+      if (s.javSubPhase === 'aiming') sprName = `ath_${gPfx}_jav_windup`;
+      else if (s.javSubPhase === 'flying' || s.javSubPhase === 'landed') sprName = `ath_${gPfx}_jav_throw`;
+      else if (s.phase === 'ready') sprName = `ath_${gPfx}_jav_0`;
+      drawSprite(ctx, sprName, athScreenX, athY, 48, 48);
+    }
+
+    // Angle Aiming Arc
+    if (s.javSubPhase === 'aiming') {
+      const rad = (-s.javAngle * Math.PI) / 180;
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(athScreenX + 8, athY - 12); ctx.lineTo(athScreenX + 8 + Math.cos(rad) * 48, athY - 12 + Math.sin(rad) * 48); ctx.stroke();
+      ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(50, 12, 200, 28);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(`มุม: ${Math.round(s.javAngle)}° (ปล่อย B เลย!)`, 150, 30);
+    } else if (s.javSubPhase === 'runup' && s.phase === 'active') {
+      ctx.fillStyle = 'rgba(15,23,42,0.82)'; ctx.fillRect(20, 8, 260, 28);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('⚡ สปีดวิ่ง:', 28, 25);
+      ctx.fillStyle = '#334155'; ctx.fillRect(92, 16, 178, 12);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(92, 16, (s.speed / 100) * 178, 12);
+    }
+
+    // Flying or Landed Javelin Spear Sprite
+    if (s.javSubPhase === 'flying' || s.javSubPhase === 'landed') {
+      const javScreenX = 45 + (s.javRunLen + s.javX - camWorldM) * pxPerM;
+      const javScreenY = 205 - s.javY;
+      // Ground Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.beginPath(); ctx.ellipse(javScreenX, 214, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+      const pitch = s.javSubPhase === 'landed' ? 0.45 : Math.atan2(-s.javVy * 0.25, s.javVx);
+      if (!drawSprite(ctx, 'javelin_spear', javScreenX, javScreenY, 44, 12, pitch)) {
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(javScreenX - 14, javScreenY); ctx.lineTo(javScreenX + 14, javScreenY); ctx.stroke();
+      }
+      if (s.javSubPhase === 'landed') {
+        ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.fillRect(55, 16, 190, 32);
+        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`🎯 ${s.javMeters.toFixed(1)} เมตร!`, 150, 37);
+      }
+    }
+  }
+
+  // Countdown Big Overlay ("1 -> 2 -> 3 -> GO!")
+  if (s.phase === 'countdown') {
+    const num = Math.max(1, Math.min(3, 4 - Math.ceil(s.countdownTimer / 0.9))); // displays 1, then 2, then 3!
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.45)'; ctx.fillRect(0, 0, 300, 320);
+    ctx.fillStyle = '#facc15'; ctx.font = '900 72px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6; ctx.strokeText(num, 150, 155); ctx.fillText(num, 150, 155);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
+    ctx.fillText(num === 1 ? 'เข้าที่...' : (num === 2 ? 'ระวัง...' : 'เตรียมพร้อม!'), 150, 215);
+  } else if (s.goBannerTimer > 0) {
+    ctx.fillStyle = '#22c55e'; ctx.font = '900 44px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 5; ctx.strokeText('GO! 🔥', 150, 150); ctx.fillText('GO! 🔥', 150, 150);
   }
 }
 
