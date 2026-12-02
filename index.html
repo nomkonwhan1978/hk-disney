@@ -1398,13 +1398,13 @@
   color: #ffffff;
 }
 
-/* === RETRO FAMILY ARCADE 7-IN-1 CSS === */
+/* === FAMILY PARTY 5-IN-1 MULTIPLAYER ARCADE CSS === */
 #arcadeModal.fullscreen-view {
   background: #0f172a;
   color: #f8fafc;
 }
 #arcadeModal .fullscreen-header {
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(15, 23, 42, 0.96);
   border-bottom: 1px solid #334155;
   color: #f8fafc;
 }
@@ -1426,24 +1426,15 @@
   align-items: center;
   gap: 4px;
 }
-.arcade-btn-pill:active {
-  transform: scale(0.95);
-}
+.arcade-btn-pill:active { transform: scale(0.95); }
+
 .arcade-cartridge-card {
   background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
   border: 1.5px solid #334155;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 12px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  transition: transform 0.15s, border-color 0.2s;
-}
-.arcade-cartridge-card:active {
-  transform: scale(0.98);
-  border-color: #facc15;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22);
 }
 .arcade-stat-pill {
   background: rgba(255,255,255,0.07);
@@ -1456,13 +1447,111 @@
 }
 .arcade-stat-pill.high { color: #fef08a; border-color: rgba(250,204,21,0.3); }
 .arcade-stat-pill.low { color: #93c5fd; border-color: rgba(147,197,253,0.3); }
+.arcade-stat-pill.win { color: #86efac; border-color: rgba(134,239,172,0.3); }
 
-/* Console Screen & Controls */
+.arcade-clear-stat-btn {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.arcade-clear-stat-btn:active { transform: scale(0.94); }
+
+.arcade-play-mode-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.arcade-mode-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 0.12s;
+}
+.arcade-mode-btn:active { transform: scale(0.96); }
+.arcade-mode-btn.solo {
+  background: #334155;
+  color: #f8fafc;
+  border: 1px solid #475569;
+}
+.arcade-mode-btn.multi {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  color: #0f172a;
+}
+
+/* Lobby & Team Mode Pills */
+.lobby-mode-chip {
+  flex: 1;
+  background: #0f172a;
+  border: 1.5px solid #334155;
+  color: #94a3b8;
+  border-radius: 10px;
+  padding: 8px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.lobby-mode-chip.active {
+  background: #312e81;
+  border-color: #818cf8;
+  color: #fef08a;
+}
+
+.lobby-player-slot {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+/* Live 5-Player Strip during match */
+.live-players-strip {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin-bottom: 6px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.live-player-pill {
+  flex: 1;
+  min-width: 58px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 3px 5px;
+  text-align: center;
+  font-size: 10px;
+}
+.live-player-pill.dead { opacity: 0.45; }
+.live-player-pill.me { border-color: #facc15; }
+
+/* Console Screen & Famicom Controller */
 .arcade-bezel {
   background: #334155;
   border: 3px solid #475569;
   border-radius: 16px;
-  padding: 8px;
+  padding: 7px;
   max-width: 340px;
   margin: 0 auto;
   box-shadow: 0 10px 25px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.15);
@@ -1481,40 +1570,40 @@
 }
 .arcade-canvas-overlay {
   position: absolute;
-  inset: 8px;
+  inset: 7px;
   border-radius: 10px;
-  background: rgba(2, 6, 23, 0.88);
+  background: rgba(2, 6, 23, 0.90);
   backdrop-filter: blur(4px);
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 14px;
   text-align: center;
   z-index: 10;
+  overflow-y: auto;
 }
-.arcade-canvas-overlay.active {
-  display: flex;
-}
+.arcade-canvas-overlay.active { display: flex; }
+
 .arcade-controller-deck {
   max-width: 340px;
-  margin: 12px auto 0;
+  margin: 10px auto 0;
   background: #e2e8f0;
   border: 3px solid #94a3b8;
   border-radius: 20px;
-  padding: 12px 14px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 8px 0 #64748b;
+  box-shadow: 0 7px 0 #64748b;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 .dpad-grid {
   display: grid;
-  grid-template-columns: repeat(3, 36px);
-  grid-template-rows: repeat(3, 34px);
+  grid-template-columns: repeat(3, 35px);
+  grid-template-rows: repeat(3, 33px);
   gap: 2px;
 }
 .dpad-btn {
@@ -1522,7 +1611,7 @@
   color: #f8fafc;
   border: none;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 900;
   display: flex;
   align-items: center;
@@ -1543,8 +1632,8 @@
   align-items: flex-end;
 }
 .retro-action-btn {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ef4444 0%, #b91c1c 100%);
   color: #ffffff;
@@ -1574,24 +1663,7 @@
   cursor: pointer;
   box-shadow: 0 2px 0 #1e293b;
 }
-.retro-meta-btn:active {
-  transform: translateY(1px);
-}
-.runner-char-chip {
-  background: #1e293b;
-  border: 1.5px solid #334155;
-  color: #cbd5e1;
-  border-radius: 12px;
-  padding: 4px 9px;
-  font-size: 11.5px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.runner-char-chip.active {
-  background: #facc15;
-  border-color: #eab308;
-  color: #0f172a;
-}
+.retro-meta-btn:active { transform: translateY(1px); }
 
 </style>
 </head>
@@ -1700,8 +1772,8 @@
         <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
           <span style="font-size:19px; flex-shrink:0;">🕹️</span>
           <div style="min-width:0; flex:1;">
-            <div style="font-size:12px; font-weight:800; color:#fef08a; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">พักเบรกเล่นเกมส์ Retro (7 เกมส์ Family)</div>
-            <div id="homeArcadeSubtext" style="font-size:10px; color:#c7d2fe; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">งู • ดาวตก • วิ่งกระโดด • รถแข่ง • ยานอวกาศ • ตีอิฐ • เตอติส</div>
+            <div style="font-size:12px; font-weight:800; color:#fef08a; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Family Party 5-in-1 (เล่นพร้อมกัน 1–5 คน!)</div>
+            <div id="homeArcadeSubtext" style="font-size:10px; color:#c7d2fe; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">แข่งรถ Road Fighter • เตอติส • วางระเบิด • รถถัง • แพ็คแมน</div>
           </div>
         </div>
         <span style="font-size:11px; font-weight:900; background:#facc15; color:#1e1b4b; padding:4px 10px; border-radius:10px; white-space:nowrap; flex-shrink:0;">เล่นเลย ➔</span>
@@ -4707,14 +4779,14 @@
 </div>
 
   <!-- =====================================================================
-       RETRO FAMILY ARCADE MODAL (7-IN-1 CARTRIDGE)
+       FAMILY PARTY 5-IN-1 MULTIPLAYER ARCADE MODAL
        ===================================================================== -->
   <div id="arcadeModal" class="fullscreen-view">
     <div class="fullscreen-header" style="gap:6px;">
       <button class="fullscreen-back-btn" style="white-space:nowrap; padding:6px 10px; font-size:12px; flex-shrink:0;" onclick="closeArcadeModal()">
         <span>←</span> <span>หน้าหลัก</span>
       </button>
-      <div style="font-size:12.5px; font-weight:900; color:#facc15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🕹️ 7-in-1</div>
+      <div style="font-size:12.5px; font-weight:900; color:#facc15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🕹️ PARTY 5-IN-1</div>
       <div style="display:flex; gap:5px; flex-shrink:0;">
         <button id="arcadeMuteBtn" class="arcade-btn-pill" style="white-space:nowrap;" onclick="toggleArcadeMute()">🔊</button>
         <button id="arcadeHeaderPlayerBtn" class="arcade-btn-pill" style="white-space:nowrap; max-width:95px; overflow:hidden; text-overflow:ellipsis;" onclick="showArcadePlayerSetup()">👤 ชื่อ</button>
@@ -4726,40 +4798,65 @@
       <!-- 1. FIRST-TIME / EDIT PLAYER NAME SETUP -->
       <div id="arcadeSetupScreen" style="display:none; max-width:420px; margin:20px auto; background:#1e293b; border:2px solid #4f46e5; border-radius:20px; padding:22px 18px; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,0.4);">
         <div style="font-size:44px; margin-bottom:8px;">🎮</div>
-        <div style="font-size:18px; font-weight:900; color:#fef08a; margin-bottom:4px;">Family Arcade 7-in-1</div>
+        <div style="font-size:18px; font-weight:900; color:#fef08a; margin-bottom:4px;">Family Party 5-in-1</div>
         <div style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:16px;">
-          ตั้งชื่อผู้เล่นของคุณ เพื่อบันทึกสถิติ <b>คะแนนสูงสุด</b> และ <b>คะแนนต่ำสุด</b> ส่วนตัวในทุกเกมส์!
+          ตั้งชื่อผู้เล่นของคุณ เพื่อร่วมเล่นกับเพื่อน <b>สูงสุด 5 คนพร้อมกัน</b> และเก็บสถิติสูงสุด–ต่ำสุดส่วนตัว!
         </div>
-        <input type="text" id="arcadePlayerInput" maxlength="20" onkeydown="if(event.key==='Enter') saveArcadePlayerName()" placeholder="พิมพ์ชื่อเล่นของคุณ (เช่น พ่อ, แม่, ฟ้า)..." style="width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px; border:2px solid #6366f1; background:#0f172a; color:#ffffff; font-size:15px; font-weight:700; text-align:center; outline:none; margin-bottom:12px;">
+        <input type="text" id="arcadePlayerInput" maxlength="16" onkeydown="if(event.key==='Enter') saveArcadePlayerName()" placeholder="พิมพ์ชื่อเล่น (เช่น พ่อ, แม่, ฟ้า)..." style="width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px; border:2px solid #6366f1; background:#0f172a; color:#ffffff; font-size:15px; font-weight:700; text-align:center; outline:none; margin-bottom:12px;">
         
-        <div id="arcadeRecentPlayersRow" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:14px;">
-          <!-- Previous player chips rendered dynamically -->
-        </div>
+        <div id="arcadeRecentPlayersRow" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:14px;"></div>
 
         <button onclick="saveArcadePlayerName()" style="width:100%; padding:12px; background:linear-gradient(135deg, #facc15 0%, #eab308 100%); color:#0f172a; border:none; border-radius:12px; font-size:14px; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(250,204,21,0.3);">
-          ▶️ บันทึกชื่อ & เข้าสู่ตลับเกมส์
+          ▶️ บันทึกชื่อ & เข้าสู่ศูนย์รวมเกมส์
         </button>
       </div>
 
-      <!-- 2. 7-IN-1 CARTRIDGE GAME MENU -->
+      <!-- 2. 5-IN-1 CARTRIDGE GAME MENU & ONLINE ROOMS -->
       <div id="arcadeMenuScreen" style="display:none; max-width:460px; margin:0 auto;">
-        <!-- Player Stats Banner -->
+        <!-- Player Card + Firebase Status -->
         <div style="background:linear-gradient(135deg, #312e81 0%, #1e1b4b 100%); border:1.5px solid #4f46e5; border-radius:16px; padding:12px 14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <div style="font-size:11px; color:#c7d2fe; font-weight:700;">ผู้เล่นปัจจุบัน</div>
-            <div style="font-size:16px; font-weight:900; color:#fef08a; display:flex; align-items:center; gap:6px;">
+            <div style="font-size:11px; color:#c7d2fe; font-weight:700; display:flex; align-items:center; gap:6px;">
+              <span>ผู้เล่นปัจจุบัน</span>
+              <span id="arcadeNetBadge" style="font-size:10px; background:rgba(0,0,0,0.3); padding:1px 6px; border-radius:8px; color:#fde047;">⏳ เชื่อมต่อ...</span>
+            </div>
+            <div style="font-size:16px; font-weight:900; color:#fef08a; display:flex; align-items:center; gap:6px; margin-top:2px;">
               <span>👾</span> <span id="arcadePlayerLabel">-</span>
             </div>
           </div>
           <div style="text-align:right;">
             <div id="arcadeTotalPlaysLabel" style="font-size:11.5px; font-weight:800; color:#e0e7ff;">เล่นรวม 0 ครั้ง</div>
-            <button onclick="showArcadePlayerSetup()" style="margin-top:4px; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.25); color:#ffffff; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:8px; cursor:pointer;">✏️ เปลี่ยนชื่อผู้เล่น</button>
+            <button onclick="showArcadePlayerSetup()" style="margin-top:4px; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.25); color:#ffffff; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:8px; cursor:pointer;">✏️ เปลี่ยนชื่อ</button>
           </div>
         </div>
 
+        <!-- Join Friend's Room Box -->
+        <div style="background:#1e293b; border:1.5px solid #334155; border-radius:16px; padding:12px; margin-bottom:12px;">
+          <div style="font-size:12px; font-weight:900; color:#93c5fd; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span>🚪 เข้าห้องเล่นพร้อมเพื่อน (2–5 คน)</span>
+            <button onclick="toggleCloudLeaderboard()" style="background:#0f172a; border:1px solid #475569; color:#fef08a; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:8px; cursor:pointer;">🏆 อันดับทริป</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input type="tel" id="joinRoomCodeInput" maxlength="4" placeholder="ใส่เลขห้อง 4 หลัก" style="flex:1; padding:9px 12px; border-radius:10px; border:1.5px solid #475569; background:#0f172a; color:#ffffff; font-size:14px; font-weight:800; text-align:center; letter-spacing:2px; outline:none;">
+            <button onclick="joinArcadeRoomFromInput()" style="background:#0284c7; color:#ffffff; border:none; border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:900; cursor:pointer; white-space:nowrap;">เข้าร่วม ➔</button>
+          </div>
+          <div id="activeRoomsListContainer" style="margin-top:8px;">
+            <!-- Live open rooms from Firebase rendered here -->
+          </div>
+        </div>
+
+        <!-- Cloud Leaderboard Panel (Hidden by default) -->
+        <div id="cloudLeaderboardPanel" style="display:none; background:#1e293b; border:1.5px solid #facc15; border-radius:16px; padding:12px; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div style="font-size:13px; font-weight:900; color:#fef08a;">🏆 ตารางแชมป์ทริปฮ่องกง (5 ท่าน)</div>
+            <button onclick="toggleCloudLeaderboard()" style="background:none; border:none; color:#94a3b8; font-size:14px; cursor:pointer;">✕</button>
+          </div>
+          <div id="cloudLeaderboardBody" style="font-size:11.5px; color:#cbd5e1;">กำลังโหลดข้อมูล...</div>
+        </div>
+
         <div style="font-size:12px; font-weight:800; color:#94a3b8; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
-          <span>เลือกตลับเกมส์ (7 เกมส์คลาสสิก)</span>
-          <span style="font-size:10.5px; color:#facc15;">ออฟไลน์ 100%</span>
+          <span>เลือกเกมส์ยุค Family (5 เกมส์หลัก)</span>
+          <span style="font-size:10.5px; color:#86efac;">เล่นเดี่ยว / ทีม / แข่ง 5 คน</span>
         </div>
 
         <div id="arcadeGameListContainer">
@@ -4767,53 +4864,80 @@
         </div>
       </div>
 
-      <!-- 3. ACTIVE GAME CONSOLE SCREEN -->
+      <!-- 3. MULTIPLAYER ROOM LOBBY (2-5 PLAYERS) -->
+      <div id="arcadeLobbyScreen" style="display:none; max-width:440px; margin:0 auto;">
+        <div style="background:#1e293b; border:2px solid #4f46e5; border-radius:18px; padding:16px; text-align:center; margin-bottom:12px;">
+          <div style="font-size:11.5px; color:#c7d2fe; font-weight:700;" id="lobbyGameTitle">-</div>
+          <div style="font-size:11px; color:#94a3b8; margin-top:4px;">รหัสห้องเล่นพร้อมกัน (บอกเพื่อนให้พิมพ์เลขนี้):</div>
+          <div id="lobbyRoomCodeDisplay" style="font-size:34px; font-weight:900; color:#fef08a; letter-spacing:6px; margin:4px 0 10px; background:#0f172a; padding:6px 14px; border-radius:12px; display:inline-block; border:1px dashed #6366f1;">----</div>
+
+          <!-- Team Mode Selector -->
+          <div style="font-size:11px; font-weight:800; color:#cbd5e1; text-align:left; margin-bottom:6px;">เลือกรูปแบบการเล่น:</div>
+          <div style="display:flex; gap:6px; margin-bottom:12px;">
+            <button id="modeBtn-ffa" class="lobby-mode-chip active" onclick="setLobbyTeamMode('ffa')">⚔️ แข่งทุกคน</button>
+            <button id="modeBtn-coop" class="lobby-mode-chip" onclick="setLobbyTeamMode('coop')">🤝 ทีมเดียวกัน</button>
+            <button id="modeBtn-2team" class="lobby-mode-chip" onclick="setLobbyTeamMode('2team')">🔴🔵 แบ่ง 2 ทีม</button>
+          </div>
+
+          <!-- Team Switch Buttons (Only for 2-Team mode) -->
+          <div id="lobbyTeamSwitchRow" style="display:none; gap:8px; margin-bottom:12px;">
+            <button onclick="switchMyLobbyTeam('red')" style="flex:1; background:#991b1b; color:#fecaca; border:1.5px solid #ef4444; border-radius:10px; padding:7px; font-size:12px; font-weight:800; cursor:pointer;">🔴 ย้ายไปทีมแดง</button>
+            <button onclick="switchMyLobbyTeam('blue')" style="flex:1; background:#1e40af; color:#bfdbfe; border:1.5px solid #3b82f6; border-radius:10px; padding:7px; font-size:12px; font-weight:800; cursor:pointer;">🔵 ย้ายไปทีมน้ำเงิน</button>
+          </div>
+
+          <!-- Players List (Slots 1-5) -->
+          <div style="font-size:11px; font-weight:800; color:#cbd5e1; text-align:left; margin-bottom:6px;">ผู้เล่นในห้อง (<span id="lobbyPlayerCount">1</span> / 5 คน):</div>
+          <div id="lobbyPlayersList" style="text-align:left; margin-bottom:14px;"></div>
+
+          <div style="display:flex; gap:8px;">
+            <button onclick="leaveArcadeRoom()" style="flex:1; background:#334155; color:#f8fafc; border:1px solid #475569; border-radius:12px; padding:11px; font-size:12.5px; font-weight:800; cursor:pointer;">🚪 ออกจากห้อง</button>
+            <button id="lobbyStartGameBtn" onclick="hostStartRoomGame()" style="flex:2; background:linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color:#ffffff; border:none; border-radius:12px; padding:11px; font-size:13.5px; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(34,197,94,0.3);">▶️ เริ่มเกมส์พร้อมกัน!</button>
+          </div>
+          <div id="lobbyWaitingMsg" style="display:none; font-size:12px; font-weight:800; color:#fef08a; margin-top:10px;">⏳ รอหัวหน้าห้องกดปุ่มเริ่มเกมส์...</div>
+        </div>
+      </div>
+
+      <!-- 4. ACTIVE GAME CONSOLE SCREEN -->
       <div id="arcadePlayScreen" style="display:none; max-width:360px; margin:0 auto;">
-        <!-- Top Game HUD -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <button onclick="backToArcadeMenu()" style="background:#1e293b; border:1px solid #475569; color:#f8fafc; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:10px; cursor:pointer;">◀ เปลี่ยนเกมส์</button>
-          <div id="arcadeActiveTitle" style="font-size:13.5px; font-weight:900; color:#fef08a;">-</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <button onclick="exitCurrentGameToMenu()" style="background:#1e293b; border:1px solid #475569; color:#f8fafc; font-size:11px; font-weight:800; padding:5px 9px; border-radius:10px; cursor:pointer;">◀ ออกเกมส์</button>
+          <div id="arcadeActiveTitle" style="font-size:13px; font-weight:900; color:#fef08a;">-</div>
+          <span id="arcadeRoomBadge" style="display:none; font-size:10px; font-weight:800; background:#312e81; color:#fef08a; padding:3px 7px; border-radius:8px; border:1px solid #6366f1;">ห้อง ----</span>
         </div>
 
+        <!-- Live 5-Player Status Strip (Multiplayer) -->
+        <div id="livePlayersStrip" class="live-players-strip" style="display:none;"></div>
+
         <!-- Score + Personal High & Low HUD -->
-        <div style="background:#1e293b; border:1px solid #334155; border-radius:12px; padding:7px 10px; margin-bottom:8px; display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; text-align:center;">
+        <div style="background:#1e293b; border:1px solid #334155; border-radius:12px; padding:6px 8px; margin-bottom:6px; display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; text-align:center;">
           <div>
             <div style="font-size:9.5px; color:#94a3b8; font-weight:700;">คะแนน</div>
-            <div id="arcadeHudScore" style="font-size:13.5px; font-weight:900; color:#ffffff;">0</div>
+            <div id="arcadeHudScore" style="font-size:13px; font-weight:900; color:#ffffff;">0</div>
           </div>
           <div>
             <div style="font-size:9.5px; color:#fde047; font-weight:700;">🏆 สูงสุด</div>
-            <div id="arcadeHudHigh" style="font-size:13.5px; font-weight:900; color:#fef08a;">-</div>
+            <div id="arcadeHudHigh" style="font-size:13px; font-weight:900; color:#fef08a;">-</div>
           </div>
           <div>
             <div style="font-size:9.5px; color:#93c5fd; font-weight:700;">📉 ต่ำสุด</div>
-            <div id="arcadeHudLow" style="font-size:13.5px; font-weight:900; color:#bfdbfe;">-</div>
+            <div id="arcadeHudLow" style="font-size:13px; font-weight:900; color:#bfdbfe;">-</div>
           </div>
           <div>
             <div id="arcadeHudExtraLabel" style="font-size:9.5px; color:#fca5a5; font-weight:700;">❤️ ชีวิต</div>
-            <div id="arcadeHudExtraVal" style="font-size:13.5px; font-weight:900; color:#fecaca;">3</div>
+            <div id="arcadeHudExtraVal" style="font-size:13px; font-weight:900; color:#fecaca;">3</div>
           </div>
-        </div>
-
-        <!-- Animal Character Selector (Visible only in Runner game) -->
-        <div id="arcadeRunnerCharRow" style="display:none; justify-content:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
-          <button class="runner-char-chip active" onclick="selectRunnerChar('🐼', this)">🐼 แพนด้า</button>
-          <button class="runner-char-chip" onclick="selectRunnerChar('🐰', this)">🐰 กระต่าย</button>
-          <button class="runner-char-chip" onclick="selectRunnerChar('🦊', this)">🦊 จิ้งจอก</button>
-          <button class="runner-char-chip" onclick="selectRunnerChar('🐱', this)">🐱 แมวเหมียว</button>
         </div>
 
         <!-- Retro CRT Canvas Bezel -->
         <div class="arcade-bezel">
           <canvas id="arcadeCanvas" width="300" height="320"></canvas>
           <div id="arcadeCanvasOverlay" class="arcade-canvas-overlay">
-            <div id="arcadeOverlayContent"></div>
+            <div id="arcadeOverlayContent" style="width:100%;"></div>
           </div>
         </div>
 
         <!-- Famicom Handheld Controller -->
         <div class="arcade-controller-deck">
-          <!-- Left Cross D-Pad -->
           <div class="dpad-grid">
             <div></div>
             <button class="dpad-btn" data-dir="up" ontouchstart="arcadeInputStart('up', event)" ontouchend="arcadeInputEnd('up', event)" onmousedown="arcadeInputStart('up', event)" onmouseup="arcadeInputEnd('up', event)">▲</button>
@@ -4826,14 +4950,12 @@
             <div></div>
           </div>
 
-          <!-- Center Start/Pause -->
-          <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+          <div style="display:flex; flex-direction:column; gap:7px; align-items:center;">
             <div style="font-size:8.5px; font-weight:900; color:#475569; letter-spacing:0.8px;">FAMILY</div>
             <button class="retro-meta-btn" onclick="toggleArcadePause()">⏸️ พัก</button>
-            <button class="retro-meta-btn" onclick="restartArcadeGame()">🔄 ใหม่</button>
+            <button id="arcadeMetaRestartBtn" class="retro-meta-btn" onclick="restartArcadeGame()">🔄 ใหม่</button>
           </div>
 
-          <!-- Right B / A Buttons -->
           <div class="ab-cluster">
             <div style="text-align:center;">
               <button class="retro-action-btn" data-dir="b" ontouchstart="arcadeInputStart('b', event)" ontouchend="arcadeInputEnd('b', event)" onmousedown="arcadeInputStart('b', event)" onmouseup="arcadeInputEnd('b', event)">B</button>
@@ -4846,7 +4968,7 @@
           </div>
         </div>
 
-        <div id="arcadeControlHint" style="text-align:center; font-size:11px; color:#94a3b8; margin-top:8px; font-weight:600;">
+        <div id="arcadeControlHint" style="text-align:center; font-size:10.5px; color:#94a3b8; margin-top:7px; font-weight:600;">
           -
         </div>
       </div>
@@ -4870,6 +4992,9 @@
   </div>
 </div>
 
+<!-- Firebase Compat SDK (Multiplayer 2-5P Realtime DB) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 const itinerary = [
   {
@@ -7877,6 +8002,8 @@ window.addEventListener('popstate', (e) => {
   const am = document.getElementById('arcadeModal');
   if (am && am.classList.contains('active')) {
     stopArcadeLoop();
+    detachRoomListeners();
+    stopActiveRoomsListener();
     am.classList.remove('active');
   }
 
@@ -9252,8 +9379,36 @@ async function deleteExpenseItem(id) {
 }
 
 // =====================================================================
-// 🕹️ RETRO FAMILY ARCADE 7-IN-1 (GAME ENGINE & PLAYER STATS)
+// 🕹️ FAMILY PARTY 5-IN-1 (FIREBASE MULTIPLAYER + 5 CLASSIC GAMES)
 // =====================================================================
+const ARCADE_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDfdEZPq18bintoh2ljC7nJG9EuU6aHFQo",
+  authDomain: "trip-arcade.firebaseapp.com",
+  databaseURL: "https://trip-arcade-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "trip-arcade",
+  storageBucket: "trip-arcade.firebasestorage.app",
+  messagingSenderId: "531679144516",
+  appId: "1:531679144516:web:6f90e4c5fa845f58276a11"
+};
+
+let arcadeDb = null;
+let arcadeClientId = localStorage.getItem('hk_arcade_client_id');
+if (!arcadeClientId) {
+  arcadeClientId = 'p_' + Math.random().toString(36).slice(2, 10);
+  localStorage.setItem('hk_arcade_client_id', arcadeClientId);
+}
+
+try {
+  if (typeof firebase !== 'undefined') {
+    if (!firebase.apps || firebase.apps.length === 0) {
+      firebase.initializeApp(ARCADE_FIREBASE_CONFIG);
+    }
+    arcadeDb = firebase.database();
+  }
+} catch (e) {
+  console.warn('Firebase unavailable (offline mode):', e);
+}
+
 let arcadeAudioCtx = null;
 let arcadeMuted = localStorage.getItem('hk_arcade_muted') === '1';
 let arcadeRafId = null;
@@ -9263,19 +9418,79 @@ let arcadeIsPaused = false;
 let arcadeIsGameOver = false;
 let arcadeScore = 0;
 let arcadeInputState = { up: false, down: false, left: false, right: false, a: false, b: false };
-let runnerAnimalEmoji = '🐼';
+
+// Multiplayer Room State
+let currentRoomCode = null;
+let currentRoomData = null;
+let roomListenerRef = null;
+let activeRoomsListenerRef = null;
+let roomSyncTimer = 0;
+let processedActionIds = new Set();
+let processedAttackTotals = {};
+
+const PLAYER_COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#facc15', '#ec4899'];
 
 const ARCADE_GAMES_CATALOG = [
-  { id: 'snake', icon: '🐍', name: 'งูกินหาง (Snake)', desc: 'กินแอปเปิ้ล & ดาวทอง หางยาวขึ้นเรื่อยๆ ห้ามชนกำแพง', hint: 'ปัดจอ 4 ทิศ หรือกดปุ่มลูกศร ▲▼◀▶', aLabel: 'เร่ง', bLabel: 'พัก' },
-  { id: 'stars', icon: '🌠', name: 'เก็บดาวตก (Star Catcher)', desc: 'รับดาวตก +10 / ดาวรุ้ง +30 หลบอุกกาบาตระเบิด!', hint: 'ลากนิ้วซ้าย-ขวาบนจอ หรือกด ◀ ▶', aLabel: 'เร็ว', bLabel: 'พัก' },
-  { id: 'runner', icon: '🐾', name: 'สัตว์น้อยวิ่งข้ามด่าน', desc: 'เลือกสัตว์น่ารัก กระโดด 2 จังหวะข้ามสิ่งกีดขวาง', hint: 'แตะตรงไหนของจอ หรือกด A / ▲ เพื่อกระโดด 2 ชั้น', aLabel: 'กระโดด', bLabel: 'กระโดด' },
-  { id: 'racing', icon: '🏎️', name: 'รถแข่งทางด่วน (Road Fighter)', desc: 'รถอยู่ด้านล่าง ถนนเลื่อนลงมาเรื่อยๆ หลบรถ & เก็บน้ำมัน', hint: 'แตะ/ลากซ้าย-ขวา หรือกด ◀ ▶ (A = เทอร์โบ)', aLabel: 'เทอร์โบ', bLabel: 'เบรก' },
-  { id: 'shooter', icon: '🚀', name: 'ยานอวกาศยิงศัตรู', desc: 'ยิงเลเซอร์รัวถล่มเอเลี่ยน & หลบกระสุนอวกาศ', hint: 'ลากนิ้วยานบนจอ หรือกด ▲▼◀▶ (ยิงอัตโนมัติ / กด A)', aLabel: 'ยิงรัว', bLabel: 'โล่' },
-  { id: 'brick', icon: '🧱', name: 'ตีอิฐทำลายบล็อก (Breakout)', desc: 'เดาะลูกบอลทำลายกำแพงอิฐหลากสี 5 ชั้น', hint: 'ลากนิ้วเลื่อนแป้นบนจอ หรือกด ◀ ▶ (A = ปล่อยบอล)', aLabel: 'ปล่อย', bLabel: 'พัก' },
-  { id: 'tetris', icon: '🧩', name: 'เตอติส (Retro Tetris)', desc: 'ต่อบล็อก 7 แบบ หมุนวางให้เต็มแถว เคลียร์คอมโบ!', hint: '◀▶ เลื่อน • ▲/A หมุน • ▼ ลงเร็ว • B ทิ้งดิ่ง! (แตะจอ=หมุน)', aLabel: 'หมุน', bLabel: 'ทิ้งดิ่ง' }
+  {
+    id: 'roadfighter',
+    icon: '🏎️',
+    name: 'Road Fighter 5P (แข่งรถ 4 ด่าน)',
+    desc: 'หลบรถบรรทุก/คราบน้ำมัน เติมน้ำมัน เข้าเส้นชัยเป็นด่านๆ!',
+    hint: '◀ ▶ เปลี่ยนเลน • A เทอร์โบ • B เบรก (แตะซ้าย-ขวาได้)',
+    aLabel: 'เร่ง',
+    bLabel: 'เบรก'
+  },
+  {
+    id: 'tetris',
+    icon: '🧩',
+    name: 'Tetris Battle 5P (เตอติสแกล้งเพื่อน)',
+    desc: 'เคลียร์ 2–4 แถวส่งบล็อกขยะแกล้งเพื่อน หรือช่วยกันโหมดทีม!',
+    hint: '◀▶ เลื่อน • ▲/A หมุน • ▼ ลงเร็ว • B ทิ้งดิ่ง! (แตะจอ=หมุน)',
+    aLabel: 'หมุน',
+    bLabel: 'ทิ้งดิ่ง'
+  },
+  {
+    id: 'bomber',
+    icon: '💣',
+    name: 'Bomberman Arena 5P (วางระเบิด)',
+    desc: 'ระเบิดกำแพงเก็บไอเทม 💣🔥 ล่ามอนสเตอร์ หรือดวลกัน 5 คน!',
+    hint: '▲▼◀▶ เดินในเขาวงกต • กด A วางระเบิด! (ห้ามโดนแรงระเบิด)',
+    aLabel: 'วางระเบิด',
+    bLabel: 'พัก'
+  },
+  {
+    id: 'tank',
+    icon: '🛡️',
+    name: 'Tank 1990 (รถถังถล่มยิงอิฐ)',
+    desc: 'ยิงทะลุกำแพงอิฐ ปกป้องฐานนกอินทรี 🦅 หรือบุกถล่มอีกทีม!',
+    hint: '▲▼◀▶ ขับรถถัง • กด A ยิงกระสุน! (เก็บ ⭐ เพิ่มพลังยิง)',
+    aLabel: 'ยิงปืน',
+    bLabel: 'พัก'
+  },
+  {
+    id: 'pacman',
+    icon: '🟡',
+    name: 'Pac-Arena 5P (แพ็คแมนล่าจุด & ล่าผี)',
+    desc: 'กินจุดทอง 🍒 เก็บเม็ดพลัง ⚡ แล้วไล่งับผี & งับผู้เล่นอื่น!',
+    hint: '▲▼◀▶ หรือปัดจอเลือกทางเลี้ยว (เก็บ ⚡ เพื่อไล่งับศัตรู!)',
+    aLabel: 'เร่ง',
+    bLabel: 'พัก'
+  }
 ];
 
-window.playRetroSound = function(type, customFreq, customDur) {
+function mulberry32(a) {
+  return function () {
+    let t = (a += 0x6D2B79F5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// =====================================================================
+// 8-BIT SYNTHESIZER SOUND
+// =====================================================================
+window.playRetroSound = function (type, customFreq, customDur) {
   if (arcadeMuted) return;
   try {
     if (!arcadeAudioCtx) {
@@ -9297,62 +9512,62 @@ window.playRetroSound = function(type, customFreq, customDur) {
       osc.frequency.setValueAtTime(customFreq || 660, now);
       gain.gain.setValueAtTime(0.08, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + (customDur || 0.14));
-      osc.start(now);
-      osc.stop(now + (customDur || 0.14));
+      osc.start(now); osc.stop(now + (customDur || 0.14));
     } else if (type === 'coin' || type === 'eat') {
       osc.type = 'square';
       osc.frequency.setValueAtTime(587, now);
       osc.frequency.setValueAtTime(880, now + 0.05);
-      gain.gain.setValueAtTime(0.06, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-      osc.start(now);
-      osc.stop(now + 0.14);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      osc.start(now); osc.stop(now + 0.13);
     } else if (type === 'jump') {
       osc.type = 'square';
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(580, now + 0.11);
-      gain.gain.setValueAtTime(0.06, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-      osc.start(now);
-      osc.stop(now + 0.12);
+      osc.frequency.setValueAtTime(260, now);
+      osc.frequency.exponentialRampToValueAtTime(540, now + 0.09);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.start(now); osc.stop(now + 0.1);
     } else if (type === 'shoot') {
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(760, now);
+      osc.frequency.setValueAtTime(720, now);
       osc.frequency.exponentialRampToValueAtTime(180, now + 0.08);
       gain.gain.setValueAtTime(0.04, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-      osc.start(now);
-      osc.stop(now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === 'boom') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.28);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now); osc.stop(now + 0.3);
     } else if (type === 'hit' || type === 'brick') {
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(360, now);
-      osc.frequency.exponentialRampToValueAtTime(120, now + 0.09);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.1);
       gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      osc.start(now);
-      osc.stop(now + 0.09);
-    } else if (type === 'line') {
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.start(now); osc.stop(now + 0.1);
+    } else if (type === 'line' || type === 'win') {
       osc.type = 'square';
       osc.frequency.setValueAtTime(440, now);
       osc.frequency.setValueAtTime(554, now + 0.06);
       osc.frequency.setValueAtTime(659, now + 0.12);
       osc.frequency.setValueAtTime(880, now + 0.18);
-      gain.gain.setValueAtTime(0.07, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      osc.start(now);
-      osc.stop(now + 0.28);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now); osc.stop(now + 0.3);
     } else if (type === 'gameover') {
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(340, now);
-      osc.frequency.setValueAtTime(280, now + 0.12);
-      osc.frequency.setValueAtTime(210, now + 0.24);
-      osc.frequency.setValueAtTime(140, now + 0.36);
+      osc.frequency.setValueAtTime(260, now + 0.12);
+      osc.frequency.setValueAtTime(190, now + 0.24);
+      osc.frequency.setValueAtTime(120, now + 0.36);
       gain.gain.setValueAtTime(0.08, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-      osc.start(now);
-      osc.stop(now + 0.55);
+      osc.start(now); osc.stop(now + 0.55);
     }
-  } catch(e) {}
+  } catch (e) {}
 };
 
 function toggleArcadeMute() {
@@ -9366,33 +9581,38 @@ function updateArcadeMuteUI() {
   if (btn) btn.innerText = arcadeMuted ? '🔇 ปิด' : '🔊 เสียง';
 }
 
-// Player Profile & Per-Player High / Low Stats
+// =====================================================================
+// PLAYER PROFILE & STATS (WITH PER-GAME CLEAR STATS)
+// =====================================================================
 function getArcadeDB() {
   try {
-    return JSON.parse(localStorage.getItem('hk_arcade_db') || '{"currentPlayer":"","players":{}}');
-  } catch(e) {
+    return JSON.parse(localStorage.getItem('hk_party5_db') || '{"currentPlayer":"","players":{}}');
+  } catch (e) {
     return { currentPlayer: '', players: {} };
   }
 }
 
 function saveArcadeDB(db) {
   try {
-    localStorage.setItem('hk_arcade_db', JSON.stringify(db));
-  } catch(e) {}
+    localStorage.setItem('hk_party5_db', JSON.stringify(db));
+  } catch (e) {}
+}
+
+function getCurrentPlayerName() {
+  return getArcadeDB().currentPlayer || 'ผู้เล่น 1';
 }
 
 function getCurrentPlayerStats() {
   const db = getArcadeDB();
   const name = db.currentPlayer;
-  if (!name) return {};
-  return db.players[name] || {};
+  return (name && db.players[name]) ? db.players[name] : {};
 }
 
-function recordArcadeScore(gameId, scoreVal) {
+function recordArcadeScore(gameId, scoreVal, isWin) {
   const db = getArcadeDB();
-  const name = db.currentPlayer || 'Player 1';
+  const name = db.currentPlayer || 'ผู้เล่น 1';
   if (!db.players[name]) db.players[name] = {};
-  const st = db.players[name][gameId] || { high: null, low: null, plays: 0 };
+  const st = db.players[name][gameId] || { high: null, low: null, plays: 0, wins: 0 };
 
   let isNewHigh = false;
   if (st.high === null || scoreVal > st.high) {
@@ -9403,10 +9623,41 @@ function recordArcadeScore(gameId, scoreVal) {
     st.low = scoreVal;
   }
   st.plays = (st.plays || 0) + 1;
+  if (isWin) st.wins = (st.wins || 0) + 1;
   db.players[name][gameId] = st;
   saveArcadeDB(db);
+
+  // Also push best score to Firebase Trip Leaderboard
+  if (arcadeDb && isNewHigh) {
+    const safeKey = name.replace(/[.#$\[\]\/]/g, '_');
+    arcadeDb.ref(`arcade/leaderboard/${gameId}/${safeKey}`).set({
+      name: name,
+      high: st.high,
+      wins: st.wins || 0,
+      updatedAt: Date.now()
+    }).catch(() => {});
+  }
+
   updateHomeArcadeBanner();
   return { stat: st, isNewHigh: isNewHigh };
+}
+
+function clearGameStats(gameId) {
+  const g = ARCADE_GAMES_CATALOG.find(x => x.id === gameId);
+  const name = getCurrentPlayerName();
+  if (!confirm(`ต้องการล้างสถิติของเกม "${g ? g.name : gameId}" สำหรับผู้เล่น "${name}" ใช่หรือไม่?`)) return;
+
+  const db = getArcadeDB();
+  if (db.players[name] && db.players[name][gameId]) {
+    delete db.players[name][gameId];
+    saveArcadeDB(db);
+  }
+  if (arcadeDb) {
+    const safeKey = name.replace(/[.#$\[\]\/]/g, '_');
+    arcadeDb.ref(`arcade/leaderboard/${gameId}/${safeKey}`).remove().catch(() => {});
+  }
+  renderArcadeMenu();
+  updateHomeArcadeBanner();
 }
 
 function updateHomeArcadeBanner() {
@@ -9416,18 +9667,22 @@ function updateHomeArcadeBanner() {
   if (db.currentPlayer) {
     const pStats = db.players[db.currentPlayer] || {};
     const totalPlays = Object.values(pStats).reduce((s, x) => s + (x.plays || 0), 0);
-    sub.innerText = `ผู้เล่น: ${db.currentPlayer} • เล่นแล้ว ${totalPlays} ครั้ง • มีเตอติส!`;
+    sub.innerText = `ผู้เล่น: ${db.currentPlayer} • เล่นแล้ว ${totalPlays} ครั้ง • ห้อง 1–5 คน`;
   } else {
-    sub.innerText = 'งู • ดาวตก • วิ่งกระโดด • รถแข่ง • ยานอวกาศ • ตีอิฐ • เตอติส';
+    sub.innerText = 'แข่งรถ Road Fighter • เตอติส • วางระเบิด • รถถัง • แพ็คแมน';
   }
 }
 
+// =====================================================================
+// NAVIGATION & FIREBASE NETWORK STATUS
+// =====================================================================
 function openArcadeModal() {
   const modal = document.getElementById('arcadeModal');
   if (!modal) return;
   modal.classList.add('active');
   pushModalHistory('arcadeModal');
   updateArcadeMuteUI();
+  updateNetStatusIndicator();
 
   const db = getArcadeDB();
   if (!db.currentPlayer) {
@@ -9439,16 +9694,36 @@ function openArcadeModal() {
 
 function closeArcadeModal() {
   stopArcadeLoop();
+  detachRoomListeners();
+  stopActiveRoomsListener();
   dismissModal('arcadeModal', () => {
     const modal = document.getElementById('arcadeModal');
     if (modal) modal.classList.remove('active');
   });
 }
 
+function updateNetStatusIndicator() {
+  const badge = document.getElementById('arcadeNetBadge');
+  if (!badge) return;
+  if (!arcadeDb) {
+    badge.innerText = '🟡 ออฟไลน์ (เล่นเดี่ยว)';
+    badge.style.color = '#fde047';
+    return;
+  }
+  arcadeDb.ref('.info/connected').on('value', (snap) => {
+    const connected = snap.val() === true;
+    badge.innerText = connected ? '🟢 ออนไลน์ 5P พร้อม' : '🟡 กำลังเชื่อมต่อ...';
+    badge.style.color = connected ? '#86efac' : '#fde047';
+  });
+}
+
 function showArcadePlayerSetup() {
   stopArcadeLoop();
+  detachRoomListeners();
+  stopActiveRoomsListener();
   document.getElementById('arcadeSetupScreen').style.display = 'block';
   document.getElementById('arcadeMenuScreen').style.display = 'none';
+  document.getElementById('arcadeLobbyScreen').style.display = 'none';
   document.getElementById('arcadePlayScreen').style.display = 'none';
 
   const db = getArcadeDB();
@@ -9458,7 +9733,6 @@ function showArcadePlayerSetup() {
     setTimeout(() => inp.focus(), 100);
   }
 
-  // Render recent player pills
   const row = document.getElementById('arcadeRecentPlayersRow');
   if (row) {
     const names = Object.keys(db.players || {});
@@ -9484,7 +9758,7 @@ function saveArcadePlayerName() {
   const inp = document.getElementById('arcadePlayerInput');
   const val = inp ? inp.value.trim() : '';
   if (!val) {
-    alert('กรุณาพิมพ์ชื่อเล่นของคุณก่อนเริ่มเล่นนะครับ!');
+    alert('กรุณาพิมพ์ชื่อเล่นของคุณก่อนเริ่มนะครับ!');
     if (inp) inp.focus();
     return;
   }
@@ -9493,19 +9767,21 @@ function saveArcadePlayerName() {
 
 function showArcadeMenuScreen() {
   stopArcadeLoop();
+  detachRoomListeners();
+  currentRoomCode = null;
+  currentRoomData = null;
+
   document.getElementById('arcadeSetupScreen').style.display = 'none';
   document.getElementById('arcadeMenuScreen').style.display = 'block';
+  document.getElementById('arcadeLobbyScreen').style.display = 'none';
   document.getElementById('arcadePlayScreen').style.display = 'none';
   renderArcadeMenu();
-}
-
-function backToArcadeMenu() {
-  showArcadeMenuScreen();
+  startActiveRoomsListener();
 }
 
 function renderArcadeMenu() {
   const db = getArcadeDB();
-  const player = db.currentPlayer || 'Player 1';
+  const player = db.currentPlayer || 'ผู้เล่น 1';
   const stats = db.players[player] || {};
 
   const pLabel = document.getElementById('arcadePlayerLabel');
@@ -9522,39 +9798,583 @@ function renderArcadeMenu() {
 
   if (listEl) {
     listEl.innerHTML = ARCADE_GAMES_CATALOG.map(g => {
-      const st = stats[g.id] || { high: null, low: null, plays: 0 };
+      const st = stats[g.id] || { high: null, low: null, plays: 0, wins: 0 };
       const highStr = st.high !== null ? st.high.toLocaleString() : '-';
       const lowStr = st.low !== null ? st.low.toLocaleString() : '-';
       return `
-        <div class="arcade-cartridge-card" onclick="launchArcadeGame('${g.id}')">
-          <div style="font-size:32px; width:46px; height:46px; background:rgba(255,255,255,0.06); border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            ${g.icon}
-          </div>
-          <div style="flex:1; min-width:0;">
-            <div style="font-size:13.5px; font-weight:900; color:#f8fafc;">${g.name}</div>
-            <div style="font-size:11px; color:#94a3b8; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${g.desc}</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <span class="arcade-stat-pill high">🏆 สูงสุด: ${highStr}</span>
-              <span class="arcade-stat-pill low">📉 ต่ำสุด: ${lowStr}</span>
-              <span class="arcade-stat-pill">เล่น ${st.plays || 0}</span>
+        <div class="arcade-cartridge-card">
+          <div style="display:flex; align-items:flex-start; gap:11px;">
+            <div style="font-size:30px; width:46px; height:46px; background:rgba(255,255,255,0.07); border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              ${g.icon}
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <div style="font-size:13.5px; font-weight:900; color:#f8fafc;">${g.name}</div>
+                <button class="arcade-clear-stat-btn" onclick="clearGameStats('${g.id}')" title="ล้างสถิติเกมส์นี้">🗑️ ล้างสถิติ</button>
+              </div>
+              <div style="font-size:11px; color:#94a3b8; margin:3px 0 6px; line-height:1.35;">${g.desc}</div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <span class="arcade-stat-pill high">🏆 สูงสุด: ${highStr}</span>
+                <span class="arcade-stat-pill low">📉 ต่ำสุด: ${lowStr}</span>
+                <span class="arcade-stat-pill win">🏅 ชนะ: ${st.wins || 0}</span>
+                <span class="arcade-stat-pill">เล่น ${st.plays || 0}</span>
+              </div>
             </div>
           </div>
-          <span style="background:#facc15; color:#0f172a; font-size:11px; font-weight:900; padding:6px 10px; border-radius:10px; flex-shrink:0;">▶ เล่น</span>
+          <div class="arcade-play-mode-row">
+            <button class="arcade-mode-btn solo" onclick="launchSoloGame('${g.id}')">
+              <span>👤</span> <span>เล่นคนเดียว</span>
+            </button>
+            <button class="arcade-mode-btn multi" onclick="createArcadeRoom('${g.id}')">
+              <span>👥</span> <span>สร้างห้อง (2–5 คน)</span>
+            </button>
+          </div>
         </div>
       `;
     }).join('');
   }
 }
 
-function selectRunnerChar(emoji, btnEl) {
-  runnerAnimalEmoji = emoji;
-  document.querySelectorAll('.runner-char-chip').forEach(b => b.classList.remove('active'));
-  if (btnEl) btnEl.classList.add('active');
-  playRetroSound('coin');
+function toggleCloudLeaderboard() {
+  const panel = document.getElementById('cloudLeaderboardPanel');
+  const body = document.getElementById('cloudLeaderboardBody');
+  if (!panel) return;
+  if (panel.style.display === 'none') {
+    panel.style.display = 'block';
+    if (!arcadeDb) {
+      body.innerHTML = '<div style="color:#f87171;">ต้องต่ออินเทอร์เน็ตเพื่อดูตารางอันดับออนไลน์ครับ</div>';
+      return;
+    }
+    body.innerHTML = '⏳ กำลังโหลด...';
+    arcadeDb.ref('arcade/leaderboard').once('value').then(snap => {
+      const data = snap.val() || {};
+      let html = '';
+      ARCADE_GAMES_CATALOG.forEach(g => {
+        const entries = Object.values(data[g.id] || {}).sort((a, b) => (b.high || 0) - (a.high || 0)).slice(0, 3);
+        if (entries.length > 0) {
+          html += `<div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid #334155;">
+            <div style="font-weight:800; color:#fef08a; margin-bottom:3px;">${g.icon} ${g.name}</div>
+            ${entries.map((e, idx) => `<div style="display:flex; justify-content:space-between;"><span>${idx === 0 ? '🥇' : (idx === 1 ? '🥈' : '🥉')} ${e.name}</span><span style="font-weight:800; color:#86efac;">${e.high} คะแนน</span></div>`).join('')}
+          </div>`;
+        }
+      });
+      body.innerHTML = html || '<div style="text-align:center; padding:8px; color:#94a3b8;">ยังไม่มีสถิติออนไลน์ ลองเล่นสักเกมส์ได้เลย!</div>';
+    }).catch(() => {
+      body.innerHTML = '<div style="color:#f87171;">ไม่สามารถโหลดข้อมูลได้ในขณะนี้</div>';
+    });
+  } else {
+    panel.style.display = 'none';
+  }
 }
 
 // =====================================================================
-// GAME ENGINE CORE
+// MULTIPLAYER ROOM LOBBY (FIREBASE REALTIME DB UNDER arcade/rooms)
+// =====================================================================
+function startActiveRoomsListener() {
+  const box = document.getElementById('activeRoomsListContainer');
+  if (!arcadeDb || !box) return;
+  stopActiveRoomsListener();
+
+  activeRoomsListenerRef = arcadeDb.ref('arcade/rooms');
+  activeRoomsListenerRef.on('value', (snap) => {
+    const rooms = snap.val() || {};
+    const now = Date.now();
+    const openRooms = Object.entries(rooms)
+      .filter(([, r]) => r && r.status === 'lobby' && (now - (r.createdAt || 0) < 3600000))
+      .map(([code, r]) => ({ code, ...r }));
+
+    if (openRooms.length === 0) {
+      box.innerHTML = '<div style="font-size:10.5px; color:#64748b; text-align:center; margin-top:4px;">ยังไม่มีห้องที่เปิดรอ กด "สร้างห้อง (2–5 คน)" ด้านล่างได้เลย</div>';
+      return;
+    }
+
+    box.innerHTML = `<div style="font-size:10.5px; color:#86efac; font-weight:700; margin-bottom:4px;">🟢 ห้องที่กำลังรอเพื่อน:</div>` +
+      openRooms.map(r => {
+        const g = ARCADE_GAMES_CATALOG.find(x => x.id === r.gameId);
+        const pCount = r.players ? Object.keys(r.players).length : 1;
+        const mLabel = r.teamMode === 'coop' ? '🤝 ทีมเดียวกัน' : (r.teamMode === '2team' ? '🔴🔵 2 ทีม' : '⚔️ แข่งทุกคน');
+        return `
+          <div onclick="joinArcadeRoom('${r.code}')" style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:7px 10px; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+            <div>
+              <span style="font-size:12px; font-weight:900; color:#fef08a;">ห้อง ${r.code}</span>
+              <span style="font-size:11px; color:#cbd5e1;"> • ${g ? g.icon : ''} ${mLabel}</span>
+            </div>
+            <span style="font-size:11px; font-weight:800; background:#16a34a; color:#fff; padding:2px 8px; border-radius:8px;">${pCount}/5 เข้าร่วม</span>
+          </div>
+        `;
+      }).join('');
+  });
+}
+
+function stopActiveRoomsListener() {
+  if (activeRoomsListenerRef) {
+    activeRoomsListenerRef.off();
+    activeRoomsListenerRef = null;
+  }
+}
+
+function createArcadeRoom(gameId) {
+  if (!arcadeDb) {
+    alert('โหมดสร้างห้อง 2–5 คนต้องเชื่อมต่ออินเทอร์เน็ตครับ (คุณยังกด "เล่นคนเดียว" แบบออฟไลน์ได้ทันที!)');
+    return;
+  }
+  stopActiveRoomsListener();
+  const code = String(Math.floor(1000 + Math.random() * 9000));
+  const playerName = getCurrentPlayerName();
+
+  const roomObj = {
+    code: code,
+    gameId: gameId,
+    hostId: arcadeClientId,
+    hostName: playerName,
+    teamMode: 'ffa',
+    status: 'lobby',
+    seed: Math.floor(Math.random() * 999999),
+    createdAt: Date.now(),
+    players: {
+      [arcadeClientId]: {
+        id: arcadeClientId,
+        name: playerName,
+        slot: 0,
+        team: 'red',
+        alive: true,
+        score: 0,
+        lastSeen: Date.now()
+      }
+    }
+  };
+
+  arcadeDb.ref(`arcade/rooms/${code}`).set(roomObj).then(() => {
+    enterRoomLobby(code);
+  }).catch((err) => {
+    alert('สร้างห้องไม่สำเร็จ: ' + (err.message || err));
+  });
+}
+
+function joinArcadeRoomFromInput() {
+  const inp = document.getElementById('joinRoomCodeInput');
+  const code = inp ? inp.value.trim() : '';
+  if (code.length < 4) {
+    alert('กรุณาใส่เลขห้อง 4 หลักครับ');
+    return;
+  }
+  joinArcadeRoom(code);
+}
+
+function joinArcadeRoom(code) {
+  if (!arcadeDb) {
+    alert('ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อเข้าห้องเล่นกับเพื่อนครับ');
+    return;
+  }
+  stopActiveRoomsListener();
+  const roomRef = arcadeDb.ref(`arcade/rooms/${code}`);
+  roomRef.once('value').then((snap) => {
+    const room = snap.val();
+    if (!room) {
+      alert(`ไม่พบห้องหมายเลข ${code} ครับ`);
+      startActiveRoomsListener();
+      return;
+    }
+    const existingPlayers = room.players || {};
+    const ids = Object.keys(existingPlayers);
+    if (!existingPlayers[arcadeClientId] && ids.length >= 5) {
+      alert('ห้องนี้มีผู้เล่นครบ 5 คนแล้วครับ!');
+      startActiveRoomsListener();
+      return;
+    }
+
+    const usedSlots = new Set(Object.values(existingPlayers).map(p => p.slot));
+    let mySlot = existingPlayers[arcadeClientId] ? existingPlayers[arcadeClientId].slot : 0;
+    if (!existingPlayers[arcadeClientId]) {
+      for (let s = 0; s < 5; s++) {
+        if (!usedSlots.has(s)) { mySlot = s; break; }
+      }
+    }
+    const defaultTeam = mySlot % 2 === 0 ? 'red' : 'blue';
+
+    roomRef.child(`players/${arcadeClientId}`).set({
+      id: arcadeClientId,
+      name: getCurrentPlayerName(),
+      slot: mySlot,
+      team: existingPlayers[arcadeClientId] ? existingPlayers[arcadeClientId].team : defaultTeam,
+      alive: true,
+      score: 0,
+      lastSeen: Date.now()
+    }).then(() => {
+      enterRoomLobby(code);
+    });
+  });
+}
+
+function enterRoomLobby(code) {
+  detachRoomListeners();
+  currentRoomCode = code;
+
+  document.getElementById('arcadeSetupScreen').style.display = 'none';
+  document.getElementById('arcadeMenuScreen').style.display = 'none';
+  document.getElementById('arcadeLobbyScreen').style.display = 'block';
+  document.getElementById('arcadePlayScreen').style.display = 'none';
+  document.getElementById('lobbyRoomCodeDisplay').innerText = code;
+
+  roomListenerRef = arcadeDb.ref(`arcade/rooms/${code}`);
+  roomListenerRef.on('value', (snap) => {
+    const room = snap.val();
+    if (!room) {
+      alert('ห้องถูกปิดแล้ว');
+      showArcadeMenuScreen();
+      return;
+    }
+    currentRoomData = room;
+
+    if (document.getElementById('arcadeLobbyScreen').style.display === 'block') {
+      renderLobbyUI(room);
+      if (room.status === 'playing') {
+        startMultiplayerMatch(room);
+      }
+    } else if (document.getElementById('arcadePlayScreen').style.display === 'block') {
+      syncRoomToGame(room);
+    }
+  });
+
+  // Also listen to actions/events in room
+  arcadeDb.ref(`arcade/rooms/${code}/actions`).on('child_added', (snap) => {
+    const act = snap.val();
+    const key = snap.key;
+    if (!act || processedActionIds.has(key)) return;
+    processedActionIds.add(key);
+    if (act.ownerId === arcadeClientId) return; // already executed locally
+    handleRemoteGameAction(act);
+  });
+
+  // Listen to destroyed tiles (for Bomberman & Tank)
+  arcadeDb.ref(`arcade/rooms/${code}/destroyedTiles`).on('child_added', (snap) => {
+    const val = snap.val();
+    const key = snap.key; // "r_c"
+    if (val && gameState && gameState.onRemoteTileDestroyed) {
+      gameState.onRemoteTileDestroyed(key, val);
+    }
+  });
+}
+
+function detachRoomListeners() {
+  if (arcadeDb && currentRoomCode) {
+    arcadeDb.ref(`arcade/rooms/${currentRoomCode}`).off();
+    arcadeDb.ref(`arcade/rooms/${currentRoomCode}/actions`).off();
+    arcadeDb.ref(`arcade/rooms/${currentRoomCode}/destroyedTiles`).off();
+  }
+  roomListenerRef = null;
+  processedActionIds.clear();
+  processedAttackTotals = {};
+}
+
+function renderLobbyUI(room) {
+  const g = ARCADE_GAMES_CATALOG.find(x => x.id === room.gameId);
+  document.getElementById('lobbyGameTitle').innerText = g ? (g.icon + ' ' + g.name) : room.gameId;
+
+  const isHost = room.hostId === arcadeClientId;
+  ['ffa', 'coop', '2team'].forEach(m => {
+    const btn = document.getElementById('modeBtn-' + m);
+    if (btn) {
+      btn.classList.toggle('active', room.teamMode === m);
+      btn.disabled = !isHost;
+      btn.style.opacity = isHost ? '1' : '0.75';
+    }
+  });
+
+  const switchRow = document.getElementById('lobbyTeamSwitchRow');
+  if (switchRow) switchRow.style.display = room.teamMode === '2team' ? 'flex' : 'none';
+
+  const players = Object.values(room.players || {}).sort((a, b) => a.slot - b.slot);
+  document.getElementById('lobbyPlayerCount').innerText = players.length;
+
+  const listEl = document.getElementById('lobbyPlayersList');
+  if (listEl) {
+    let html = '';
+    for (let s = 0; s < 5; s++) {
+      const p = players.find(x => x.slot === s);
+      if (p) {
+        const isMe = p.id === arcadeClientId;
+        const tBadge = room.teamMode === '2team'
+          ? (p.team === 'red' ? '<span style="background:#991b1b; color:#fecaca; padding:2px 7px; border-radius:8px; font-size:10px; font-weight:800;">🔴 ทีมแดง</span>'
+            : '<span style="background:#1e40af; color:#bfdbfe; padding:2px 7px; border-radius:8px; font-size:10px; font-weight:800;">🔵 ทีมน้ำเงิน</span>')
+          : (room.teamMode === 'coop'
+            ? '<span style="background:#166534; color:#bbf7d0; padding:2px 7px; border-radius:8px; font-size:10px; font-weight:800;">🤝 ทีมเดียวกัน</span>'
+            : `<span style="background:#334155; color:#f8fafc; padding:2px 7px; border-radius:8px; font-size:10px; font-weight:800;">ผู้เล่น ${s + 1}</span>`);
+        html += `
+          <div class="lobby-player-slot" style="${isMe ? 'border-color:#facc15;' : ''}">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="width:12px; height:12px; border-radius:50%; background:${PLAYER_COLORS[s]}; display:inline-block;"></span>
+              <span style="font-weight:800; color:#f8fafc;">${p.name} ${p.id === room.hostId ? '👑' : ''} ${isMe ? '<span style="color:#facc15;font-size:10px;">(คุณ)</span>' : ''}</span>
+            </div>
+            ${tBadge}
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="lobby-player-slot" style="opacity:0.45; border-style:dashed;">
+            <span style="color:#94a3b8;">ช่องที่ ${s + 1} • ว่างรอเพื่อนเข้า</span>
+            <span style="font-size:10px; color:#64748b;">ว่าง</span>
+          </div>
+        `;
+      }
+    }
+    listEl.innerHTML = html;
+  }
+
+  document.getElementById('lobbyStartGameBtn').style.display = isHost ? 'block' : 'none';
+  document.getElementById('lobbyWaitingMsg').style.display = isHost ? 'none' : 'block';
+}
+
+function setLobbyTeamMode(mode) {
+  if (!arcadeDb || !currentRoomCode || !currentRoomData) return;
+  if (currentRoomData.hostId !== arcadeClientId) return;
+  arcadeDb.ref(`arcade/rooms/${currentRoomCode}/teamMode`).set(mode);
+}
+
+function switchMyLobbyTeam(teamColor) {
+  if (!arcadeDb || !currentRoomCode) return;
+  arcadeDb.ref(`arcade/rooms/${currentRoomCode}/players/${arcadeClientId}/team`).set(teamColor);
+}
+
+function leaveArcadeRoom() {
+  if (arcadeDb && currentRoomCode && currentRoomData) {
+    const roomRef = arcadeDb.ref(`arcade/rooms/${currentRoomCode}`);
+    if (currentRoomData.hostId === arcadeClientId) {
+      roomRef.remove();
+    } else {
+      roomRef.child(`players/${arcadeClientId}`).remove();
+    }
+  }
+  showArcadeMenuScreen();
+}
+
+function hostStartRoomGame() {
+  if (!arcadeDb || !currentRoomCode || !currentRoomData) return;
+  if (currentRoomData.hostId !== arcadeClientId) return;
+  const newSeed = Math.floor(Math.random() * 999999);
+  const updates = {};
+  updates['status'] = 'playing';
+  updates['seed'] = newSeed;
+  updates['actions'] = null;
+  updates['destroyedTiles'] = null;
+  updates['enemies'] = null;
+
+  const players = currentRoomData.players || {};
+  Object.keys(players).forEach(pid => {
+    updates[`players/${pid}/alive`] = true;
+    updates[`players/${pid}/score`] = 0;
+    updates[`players/${pid}/attacksSent`] = 0;
+    updates[`players/${pid}/dist`] = 0;
+    updates[`players/${pid}/stage`] = 1;
+    updates[`players/${pid}/finished`] = false;
+  });
+  arcadeDb.ref(`arcade/rooms/${currentRoomCode}`).update(updates);
+}
+
+// =====================================================================
+// LAUNCH SOLO OR MULTIPLAYER MATCH
+// =====================================================================
+function launchSoloGame(gameId) {
+  stopActiveRoomsListener();
+  currentRoomCode = null;
+  currentRoomData = {
+    gameId: gameId,
+    teamMode: 'solo',
+    seed: Math.floor(Math.random() * 999999),
+    hostId: arcadeClientId,
+    players: {
+      [arcadeClientId]: {
+        id: arcadeClientId,
+        name: getCurrentPlayerName(),
+        slot: 0,
+        team: 'red',
+        alive: true,
+        score: 0
+      }
+    }
+  };
+  startGamePlayScreen(gameId, false);
+}
+
+function startMultiplayerMatch(room) {
+  processedActionIds.clear();
+  processedAttackTotals = {};
+  startGamePlayScreen(room.gameId, true);
+}
+
+function startGamePlayScreen(gameId, isMulti) {
+  const g = ARCADE_GAMES_CATALOG.find(x => x.id === gameId);
+  if (!g) return;
+
+  arcadeCurrentGame = gameId;
+  document.getElementById('arcadeSetupScreen').style.display = 'none';
+  document.getElementById('arcadeMenuScreen').style.display = 'none';
+  document.getElementById('arcadeLobbyScreen').style.display = 'none';
+  document.getElementById('arcadePlayScreen').style.display = 'block';
+
+  document.getElementById('arcadeActiveTitle').innerText = g.icon + ' ' + g.name;
+  document.getElementById('arcadeControlHint').innerText = g.hint;
+  document.getElementById('arcadeBtnALabel').innerText = g.aLabel;
+  document.getElementById('arcadeBtnBLabel').innerText = g.bLabel;
+
+  const badge = document.getElementById('arcadeRoomBadge');
+  const strip = document.getElementById('livePlayersStrip');
+  const restartBtn = document.getElementById('arcadeMetaRestartBtn');
+
+  if (isMulti && currentRoomCode) {
+    badge.style.display = 'inline-block';
+    badge.innerText = 'ห้อง ' + currentRoomCode;
+    strip.style.display = 'flex';
+    if (restartBtn) restartBtn.style.display = 'none';
+  } else {
+    badge.style.display = 'none';
+    strip.style.display = 'none';
+    if (restartBtn) restartBtn.style.display = 'block';
+  }
+
+  initArcadeCanvasControls();
+  restartArcadeGame();
+}
+
+function exitCurrentGameToMenu() {
+  stopArcadeLoop();
+  if (currentRoomCode) {
+    leaveArcadeRoom();
+  } else {
+    showArcadeMenuScreen();
+  }
+}
+
+function backToLobbyFromMatch() {
+  stopArcadeLoop();
+  if (arcadeDb && currentRoomCode && currentRoomData) {
+    if (currentRoomData.hostId === arcadeClientId) {
+      arcadeDb.ref(`arcade/rooms/${currentRoomCode}/status`).set('lobby');
+    }
+    document.getElementById('arcadePlayScreen').style.display = 'none';
+    document.getElementById('arcadeLobbyScreen').style.display = 'block';
+    renderLobbyUI(currentRoomData);
+  } else {
+    showArcadeMenuScreen();
+  }
+}
+
+function isMultiplayerActive() {
+  return !!(currentRoomCode && arcadeDb && currentRoomData && currentRoomData.teamMode !== 'solo');
+}
+
+function isRoomHost() {
+  return !currentRoomData || currentRoomData.hostId === arcadeClientId;
+}
+
+function renderLivePlayersStrip() {
+  if (!isMultiplayerActive() || !currentRoomData) return;
+  const strip = document.getElementById('livePlayersStrip');
+  if (!strip) return;
+  const players = Object.values(currentRoomData.players || {}).sort((a, b) => a.slot - b.slot);
+  const is2Team = currentRoomData.teamMode === '2team';
+  strip.innerHTML = players.map(p => {
+    const teamDot = is2Team ? (p.team === 'red' ? '🔴' : '🔵') : '';
+    const isMe = p.id === arcadeClientId;
+    return `
+      <div class="live-player-pill ${p.alive === false ? 'dead' : ''} ${isMe ? 'me' : ''}">
+        <div style="font-weight:800; color:${PLAYER_COLORS[p.slot]}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          ${teamDot}${p.name} ${p.alive === false ? '💀' : ''}
+        </div>
+        <div style="font-weight:900; color:#f8fafc;">${p.score || 0}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function syncRoomToGame(room) {
+  renderLivePlayersStrip();
+  if (arcadeIsGameOver) return;
+
+  const players = room.players || {};
+  const myData = players[arcadeClientId] || {};
+  const teamMode = room.teamMode || 'ffa';
+
+  // Tetris Attack Check
+  if (arcadeCurrentGame === 'tetris' && gameState.receiveGarbage && teamMode !== 'coop') {
+    Object.values(players).forEach(p => {
+      if (p.id === arcadeClientId) return;
+      if (teamMode === '2team' && p.team === myData.team) return; // ignore teammate
+      const sent = p.attacksSent || 0;
+      const prev = processedAttackTotals[p.id] || 0;
+      if (sent > prev) {
+        const diff = sent - prev;
+        processedAttackTotals[p.id] = sent;
+        gameState.receiveGarbage(diff);
+      }
+    });
+  }
+
+  // Non-host syncs enemies array for Tank/Bomber/Pacman if present
+  if (!isRoomHost() && room.enemies && gameState.syncEnemies) {
+    gameState.syncEnemies(room.enemies);
+  }
+
+  // Check Multiplayer Victory Conditions
+  const playerArr = Object.values(players);
+  if (playerArr.length >= 2) {
+    if (teamMode === 'ffa') {
+      const aliveArr = playerArr.filter(p => p.alive !== false);
+      if (aliveArr.length === 1 && aliveArr[0].id === arcadeClientId && myData.alive !== false) {
+        triggerArcadeResult(true, '🏆 คุณรอดชีวิตเป็นคนสุดท้าย (แชมป์เดี่ยว!)');
+      }
+    } else if (teamMode === '2team') {
+      const redAlive = playerArr.filter(p => p.team === 'red' && p.alive !== false).length;
+      const blueAlive = playerArr.filter(p => p.team === 'blue' && p.alive !== false).length;
+      const redCount = playerArr.filter(p => p.team === 'red').length;
+      const blueCount = playerArr.filter(p => p.team === 'blue').length;
+      if (redCount > 0 && blueCount > 0) {
+        if (blueAlive === 0 && myData.team === 'red') {
+          triggerArcadeResult(true, '🔴 ทีมแดงเป็นฝ่ายชนะ!');
+        } else if (redAlive === 0 && myData.team === 'blue') {
+          triggerArcadeResult(true, '🔵 ทีมน้ำเงินเป็นฝ่ายชนะ!');
+        }
+      }
+    }
+  }
+}
+
+function pushLocalStateToFirebase(extraFields) {
+  if (!isMultiplayerActive()) return;
+  const payload = {
+    score: arcadeScore,
+    alive: !arcadeIsGameOver,
+    lastSeen: Date.now(),
+    ...extraFields
+  };
+  arcadeDb.ref(`arcade/rooms/${currentRoomCode}/players/${arcadeClientId}`).update(payload).catch(() => {});
+}
+
+function pushRoomAction(actionObj) {
+  if (!isMultiplayerActive()) return;
+  arcadeDb.ref(`arcade/rooms/${currentRoomCode}/actions`).push({
+    ...actionObj,
+    ownerId: arcadeClientId,
+    ts: Date.now()
+  }).catch(() => {});
+}
+
+function pushDestroyedTile(r, c, itemDrop) {
+  if (!isMultiplayerActive()) return;
+  arcadeDb.ref(`arcade/rooms/${currentRoomCode}/destroyedTiles/${r}_${c}`).set({
+    item: itemDrop || null,
+    ts: Date.now()
+  }).catch(() => {});
+}
+
+function handleRemoteGameAction(act) {
+  if (gameState && gameState.onRemoteAction) {
+    gameState.onRemoteAction(act);
+  }
+}
+
+// =====================================================================
+// CORE LOOP, HUD, GAME OVER / VICTORY OVERLAY
 // =====================================================================
 let gameState = {};
 
@@ -9564,27 +10384,6 @@ function stopArcadeLoop() {
     arcadeRafId = null;
   }
   arcadeInputState = { up: false, down: false, left: false, right: false, a: false, b: false };
-}
-
-function launchArcadeGame(gameId) {
-  const g = ARCADE_GAMES_CATALOG.find(x => x.id === gameId);
-  if (!g) return;
-
-  arcadeCurrentGame = gameId;
-  document.getElementById('arcadeSetupScreen').style.display = 'none';
-  document.getElementById('arcadeMenuScreen').style.display = 'none';
-  document.getElementById('arcadePlayScreen').style.display = 'block';
-
-  document.getElementById('arcadeActiveTitle').innerText = g.icon + ' ' + g.name;
-  document.getElementById('arcadeControlHint').innerText = g.hint;
-  document.getElementById('arcadeBtnALabel').innerText = g.aLabel;
-  document.getElementById('arcadeBtnBLabel').innerText = g.bLabel;
-
-  const runnerRow = document.getElementById('arcadeRunnerCharRow');
-  if (runnerRow) runnerRow.style.display = (gameId === 'runner') ? 'flex' : 'none';
-
-  initArcadeCanvasControls();
-  restartArcadeGame();
 }
 
 function updateArcadeHud(scoreVal, extraLabel, extraVal) {
@@ -9597,7 +10396,7 @@ function updateArcadeHud(scoreVal, extraLabel, extraVal) {
 }
 
 function toggleArcadePause() {
-  if (arcadeIsGameOver) return;
+  if (arcadeIsGameOver || isMultiplayerActive()) return;
   arcadeIsPaused = !arcadeIsPaused;
   const ov = document.getElementById('arcadeOverlayContent');
   const overlay = document.getElementById('arcadeCanvasOverlay');
@@ -9614,28 +10413,50 @@ function toggleArcadePause() {
   }
 }
 
-function triggerArcadeGameOver() {
+function triggerArcadeGameOver(customMsg) {
+  triggerArcadeResult(false, customMsg || 'GAME OVER');
+}
+
+function triggerArcadeResult(isWin, headline) {
   if (arcadeIsGameOver) return;
   arcadeIsGameOver = true;
-  playRetroSound('gameover');
+  playRetroSound(isWin ? 'win' : 'gameover');
 
-  const res = recordArcadeScore(arcadeCurrentGame, arcadeScore);
+  pushLocalStateToFirebase({ alive: false, finished: isWin });
+
+  const res = recordArcadeScore(arcadeCurrentGame, arcadeScore, isWin);
   const st = res.stat;
+
+  let standingsHtml = '';
+  if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
+    const sorted = Object.values(currentRoomData.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+    standingsHtml = `<div style="background:rgba(255,255,255,0.06); border-radius:10px; padding:8px; margin:8px 0; text-align:left; font-size:11px;">
+      <div style="font-weight:800; color:#fef08a; margin-bottom:4px;">📊 อันดับในห้องขณะนี้:</div>
+      ${sorted.map((p, i) => `<div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+        <span>${i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : '•'))} ${p.name}</span>
+        <span style="font-weight:800;">${p.id === arcadeClientId ? arcadeScore : (p.score || 0)} pts</span>
+      </div>`).join('')}
+    </div>`;
+  }
 
   const ov = document.getElementById('arcadeOverlayContent');
   const overlay = document.getElementById('arcadeCanvasOverlay');
   ov.innerHTML = `
-    <div style="font-size:32px; margin-bottom:4px;">💥</div>
-    <div style="font-size:18px; font-weight:900; color:#f87171; margin-bottom:4px;">GAME OVER</div>
-    ${res.isNewHigh ? '<div style="background:#facc15; color:#0f172a; font-size:11px; font-weight:900; padding:2px 10px; border-radius:10px; margin-bottom:8px;">✨ ทำลายสถิติสูงสุดใหม่!</div>' : ''}
-    <div style="font-size:24px; font-weight:900; color:#ffffff; margin-bottom:8px;">คะแนน: ${arcadeScore}</div>
-    <div style="display:flex; gap:10px; justify-content:center; margin-bottom:14px;">
+    <div style="font-size:30px; margin-bottom:2px;">${isWin ? '🏆🎉' : '💥'}</div>
+    <div style="font-size:16px; font-weight:900; color:${isWin ? '#4ade80' : '#f87171'}; margin-bottom:4px;">${headline}</div>
+    ${res.isNewHigh ? '<div style="background:#facc15; color:#0f172a; font-size:10.5px; font-weight:900; padding:2px 8px; border-radius:10px; display:inline-block; margin-bottom:6px;">✨ สถิติสูงสุดใหม่!</div>' : ''}
+    <div style="font-size:22px; font-weight:900; color:#ffffff; margin-bottom:6px;">คะแนน: ${arcadeScore}</div>
+    <div style="display:flex; gap:8px; justify-content:center; margin-bottom:10px;">
       <span class="arcade-stat-pill high">🏆 สูงสุด: ${st.high}</span>
       <span class="arcade-stat-pill low">📉 ต่ำสุด: ${st.low}</span>
     </div>
+    ${standingsHtml}
     <div style="display:flex; gap:8px; justify-content:center;">
-      <button onclick="restartArcadeGame()" style="background:#facc15; color:#0f172a; border:none; border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:900; cursor:pointer;">🔄 เล่นใหม่</button>
-      <button onclick="backToArcadeMenu()" style="background:#334155; color:#ffffff; border:1px solid #475569; border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:800; cursor:pointer;">🕹️ เมนูเกมส์</button>
+      ${isMultiplayerActive()
+        ? `<button onclick="backToLobbyFromMatch()" style="background:#facc15; color:#0f172a; border:none; border-radius:10px; padding:9px 14px; font-size:12px; font-weight:900; cursor:pointer;">🏠 กลับห้อง Lobby</button>`
+        : `<button onclick="restartArcadeGame()" style="background:#facc15; color:#0f172a; border:none; border-radius:10px; padding:9px 14px; font-size:12px; font-weight:900; cursor:pointer;">🔄 เล่นใหม่</button>`
+      }
+      <button onclick="exitCurrentGameToMenu()" style="background:#334155; color:#ffffff; border:1px solid #475569; border-radius:10px; padding:9px 14px; font-size:12px; font-weight:800; cursor:pointer;">🕹️ เมนู</button>
     </div>
   `;
   overlay.classList.add('active');
@@ -9647,15 +10468,15 @@ function restartArcadeGame() {
   arcadeIsPaused = false;
   arcadeIsGameOver = false;
   arcadeScore = 0;
+  roomSyncTimer = 0;
   document.getElementById('arcadeCanvasOverlay').classList.remove('active');
 
-  if (arcadeCurrentGame === 'snake') initSnake();
-  else if (arcadeCurrentGame === 'stars') initStars();
-  else if (arcadeCurrentGame === 'runner') initRunner();
-  else if (arcadeCurrentGame === 'racing') initRacing();
-  else if (arcadeCurrentGame === 'shooter') initShooter();
-  else if (arcadeCurrentGame === 'brick') initBrick();
-  else if (arcadeCurrentGame === 'tetris') initTetris();
+  const seed = (currentRoomData && currentRoomData.seed) ? currentRoomData.seed : 12345;
+  if (arcadeCurrentGame === 'roadfighter') initRoadFighter(seed);
+  else if (arcadeCurrentGame === 'tetris') initTetris(seed);
+  else if (arcadeCurrentGame === 'bomber') initBomber(seed);
+  else if (arcadeCurrentGame === 'tank') initTank(seed);
+  else if (arcadeCurrentGame === 'pacman') initPacman(seed);
 
   arcadeLastTime = performance.now();
   arcadeRafId = requestAnimationFrame(arcadeTick);
@@ -9666,14 +10487,22 @@ function arcadeTick(now) {
   arcadeLastTime = now;
 
   if (!arcadeIsPaused && !arcadeIsGameOver) {
-    if (arcadeCurrentGame === 'snake') updateSnake(dt);
-    else if (arcadeCurrentGame === 'stars') updateStars(dt);
-    else if (arcadeCurrentGame === 'runner') updateRunner(dt);
-    else if (arcadeCurrentGame === 'racing') updateRacing(dt);
-    else if (arcadeCurrentGame === 'shooter') updateShooter(dt);
-    else if (arcadeCurrentGame === 'brick') updateBrick(dt);
+    if (arcadeCurrentGame === 'roadfighter') updateRoadFighter(dt);
     else if (arcadeCurrentGame === 'tetris') updateTetris(dt);
+    else if (arcadeCurrentGame === 'bomber') updateBomber(dt);
+    else if (arcadeCurrentGame === 'tank') updateTank(dt);
+    else if (arcadeCurrentGame === 'pacman') updatePacman(dt);
+
+    if (isMultiplayerActive()) {
+      roomSyncTimer += dt;
+      if (roomSyncTimer >= 0.12) {
+        roomSyncTimer = 0;
+        const extra = gameState.getSyncPayload ? gameState.getSyncPayload() : {};
+        pushLocalStateToFirebase(extra);
+      }
+    }
   }
+
   drawArcadeFrame();
   arcadeRafId = requestAnimationFrame(arcadeTick);
 }
@@ -9682,54 +10511,48 @@ function drawArcadeFrame() {
   const canvas = document.getElementById('arcadeCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  if (arcadeCurrentGame === 'snake') drawSnake(ctx);
-  else if (arcadeCurrentGame === 'stars') drawStars(ctx);
-  else if (arcadeCurrentGame === 'runner') drawRunner(ctx);
-  else if (arcadeCurrentGame === 'racing') drawRacing(ctx);
-  else if (arcadeCurrentGame === 'shooter') drawShooter(ctx);
-  else if (arcadeCurrentGame === 'brick') drawBrick(ctx);
+  if (arcadeCurrentGame === 'roadfighter') drawRoadFighter(ctx);
   else if (arcadeCurrentGame === 'tetris') drawTetris(ctx);
+  else if (arcadeCurrentGame === 'bomber') drawBomber(ctx);
+  else if (arcadeCurrentGame === 'tank') drawTank(ctx);
+  else if (arcadeCurrentGame === 'pacman') drawPacman(ctx);
 }
 
 // =====================================================================
-// INPUT HANDLERS (D-PAD, A/B, SWIPE/DRAG, KEYBOARD)
+// TOUCH / D-PAD / KEYBOARD INPUTS
 // =====================================================================
 function arcadeInputStart(btn, ev) {
   if (ev) ev.preventDefault();
   arcadeInputState[btn] = true;
   if (arcadeIsPaused || arcadeIsGameOver) return;
 
-  if (arcadeCurrentGame === 'snake') {
-    const s = gameState;
-    if (btn === 'up' && s.dir.y !== 1) s.nextDir = { x: 0, y: -1 };
-    if (btn === 'down' && s.dir.y !== -1) s.nextDir = { x: 0, y: 1 };
-    if (btn === 'left' && s.dir.x !== 1) s.nextDir = { x: -1, y: 0 };
-    if (btn === 'right' && s.dir.x !== -1) s.nextDir = { x: 1, y: 0 };
-    if (btn === 'b') toggleArcadePause();
-  } else if (arcadeCurrentGame === 'runner') {
-    if (btn === 'a' || btn === 'b' || btn === 'up') runnerJump();
-  } else if (arcadeCurrentGame === 'racing') {
-    if (btn === 'left') racingMoveLane(-1);
-    if (btn === 'right') racingMoveLane(1);
-  } else if (arcadeCurrentGame === 'brick') {
-    if (btn === 'a' && !gameState.launched) gameState.launched = true;
-    if (btn === 'b') toggleArcadePause();
-  } else if (arcadeCurrentGame === 'stars') {
-    if (btn === 'b') toggleArcadePause();
-  } else if (arcadeCurrentGame === 'shooter') {
-    if (btn === 'a') shooterFire();
+  if (arcadeCurrentGame === 'roadfighter') {
+    if (btn === 'left') gameState.targetLean = -1;
+    if (btn === 'right') gameState.targetLean = 1;
   } else if (arcadeCurrentGame === 'tetris') {
     if (btn === 'left') tetrisMove(-1);
     if (btn === 'right') tetrisMove(1);
     if (btn === 'down') tetrisSoftDrop();
     if (btn === 'up' || btn === 'a') tetrisRotate();
     if (btn === 'b') tetrisHardDrop();
+  } else if (arcadeCurrentGame === 'bomber') {
+    if (btn === 'a') bomberDropBomb();
+    if (btn === 'b') toggleArcadePause();
+  } else if (arcadeCurrentGame === 'tank') {
+    if (btn === 'a') tankFireBullet();
+    if (btn === 'b') toggleArcadePause();
+  } else if (arcadeCurrentGame === 'pacman') {
+    if (['up', 'down', 'left', 'right'].includes(btn)) gameState.queuedDir = btn;
+    if (btn === 'b') toggleArcadePause();
   }
 }
 
 function arcadeInputEnd(btn, ev) {
   if (ev) ev.preventDefault();
   arcadeInputState[btn] = false;
+  if (arcadeCurrentGame === 'roadfighter' && (btn === 'left' || btn === 'right')) {
+    gameState.targetLean = 0;
+  }
 }
 
 let canvasControlsInitialized = false;
@@ -9746,23 +10569,10 @@ function initArcadeCanvasControls() {
     const rect = canvas.getBoundingClientRect();
     const x = (e.clientX - rect.left) * (300 / rect.width);
     const y = (e.clientY - rect.top) * (320 / rect.height);
-    touchStartX = x;
-    touchStartY = y;
-    isDragging = true;
+    touchStartX = x; touchStartY = y; isDragging = true;
 
-    if (arcadeCurrentGame === 'runner') {
-      runnerJump();
-    } else if (arcadeCurrentGame === 'racing') {
-      if (x < 150) racingMoveLane(-1);
-      else racingMoveLane(1);
-    } else if (arcadeCurrentGame === 'brick') {
-      if (!gameState.launched) gameState.launched = true;
-      gameState.paddleX = Math.max(gameState.paddleW / 2, Math.min(300 - gameState.paddleW / 2, x));
-    } else if (arcadeCurrentGame === 'stars') {
-      gameState.basketX = Math.max(24, Math.min(276, x));
-    } else if (arcadeCurrentGame === 'shooter') {
-      gameState.shipX = Math.max(20, Math.min(280, x));
-      gameState.shipY = Math.max(120, Math.min(295, y));
+    if (arcadeCurrentGame === 'roadfighter') {
+      gameState.carX = Math.max(36, Math.min(222, x));
     }
   });
 
@@ -9772,34 +10582,18 @@ function initArcadeCanvasControls() {
     const x = (e.clientX - rect.left) * (300 / rect.width);
     const y = (e.clientY - rect.top) * (320 / rect.height);
 
-    if (arcadeCurrentGame === 'stars') {
-      gameState.basketX = Math.max(24, Math.min(276, x));
-    } else if (arcadeCurrentGame === 'brick') {
-      gameState.paddleX = Math.max(gameState.paddleW / 2, Math.min(300 - gameState.paddleW / 2, x));
-    } else if (arcadeCurrentGame === 'shooter') {
-      gameState.shipX = Math.max(20, Math.min(280, x));
-      gameState.shipY = Math.max(120, Math.min(295, y));
-    } else if (arcadeCurrentGame === 'snake') {
-      const dx = x - touchStartX;
-      const dy = y - touchStartY;
-      if (Math.hypot(dx, dy) > 22) {
-        if (Math.abs(dx) > Math.abs(dy)) {
-          arcadeInputStart(dx > 0 ? 'right' : 'left');
-        } else {
-          arcadeInputStart(dy > 0 ? 'down' : 'up');
-        }
-        touchStartX = x;
-        touchStartY = y;
-      }
+    if (arcadeCurrentGame === 'roadfighter') {
+      gameState.carX = Math.max(36, Math.min(222, x));
     } else if (arcadeCurrentGame === 'tetris') {
-      const dx = x - touchStartX;
-      const dy = y - touchStartY;
-      if (Math.abs(dx) > 24) {
-        tetrisMove(dx > 0 ? 1 : -1);
-        touchStartX = x;
-      } else if (dy > 28) {
-        tetrisSoftDrop();
-        touchStartY = y;
+      const dx = x - touchStartX, dy = y - touchStartY;
+      if (Math.abs(dx) > 22) { tetrisMove(dx > 0 ? 1 : -1); touchStartX = x; }
+      else if (dy > 26) { tetrisSoftDrop(); touchStartY = y; }
+    } else if (arcadeCurrentGame === 'pacman') {
+      const dx = x - touchStartX, dy = y - touchStartY;
+      if (Math.hypot(dx, dy) > 18) {
+        if (Math.abs(dx) > Math.abs(dy)) gameState.queuedDir = dx > 0 ? 'right' : 'left';
+        else gameState.queuedDir = dy > 0 ? 'down' : 'up';
+        touchStartX = x; touchStartY = y;
       }
     }
   });
@@ -9811,13 +10605,10 @@ function initArcadeCanvasControls() {
       const rect = canvas.getBoundingClientRect();
       const x = (e.clientX - rect.left) * (300 / rect.width);
       const y = (e.clientY - rect.top) * (320 / rect.height);
-      if (Math.hypot(x - touchStartX, y - touchStartY) < 10) {
-        tetrisRotate();
-      }
+      if (Math.hypot(x - touchStartX, y - touchStartY) < 10) tetrisRotate();
     }
   });
 
-  // Keyboard support for desktop testing
   window.addEventListener('keydown', (e) => {
     const modal = document.getElementById('arcadeModal');
     if (!modal || !modal.classList.contains('active')) return;
@@ -9835,716 +10626,345 @@ function initArcadeCanvasControls() {
 }
 
 // =====================================================================
-// GAME 1: 🐍 RETRO SNAKE (15x16 grid @ 20px)
+// GAME 1: 🏎️ ROAD FIGHTER (4 STAGES, FUEL, TRUCKS, OIL SLICKS, 5P RACE)
 // =====================================================================
-function initSnake() {
+const RF_STAGES = [
+  { name: 'Stage 1: ทางด่วน', bg: '#15803d', road: '#334155', len: 1500 },
+  { name: 'Stage 2: สะพานข้ามน้ำ', bg: '#0284c7', road: '#475569', len: 1700 },
+  { name: 'Stage 3: ถนนเลียบทะเล', bg: '#0369a1', road: '#334155', len: 1900 },
+  { name: 'Stage 4: ช่องเขา', bg: '#78350f', road: '#1e293b', len: 2100 }
+];
+
+function initRoadFighter(seed) {
+  const rng = mulberry32(seed || 777);
+  // Pre-generate deterministic traffic & hazards per stage
+  const stageSpawns = RF_STAGES.map((st, sIdx) => {
+    const list = [];
+    for (let d = 140; d < st.len - 100; d += (65 - sIdx * 6)) {
+      const lanes = [55, 97, 139, 181];
+      const laneIdx = Math.floor(rng() * 4);
+      const r = rng();
+      let kind = 'yellow';
+      if (r < 0.16) kind = 'rainbow';
+      else if (r < 0.34) kind = 'truck';
+      else if (r < 0.50 && sIdx >= 1) kind = 'blue';
+      else if (r < 0.62 && sIdx >= 1) kind = 'oil';
+      else if (r < 0.72 && sIdx >= 2) kind = 'hole';
+      list.push({ dist: d, x: lanes[laneIdx], baseX: lanes[laneIdx], kind: kind, spawned: false, swervePhase: rng() * 6 });
+    }
+    return list;
+  });
+
+  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId].slot : 0;
+
   gameState = {
-    cols: 15, rows: 16, cell: 20,
-    snake: [{ x: 7, y: 8 }, { x: 6, y: 8 }, { x: 5, y: 8 }],
-    dir: { x: 1, y: 0 },
-    nextDir: { x: 1, y: 0 },
-    food: { x: 11, y: 8, gold: false },
-    timer: 0,
-    stepRate: 0.16
+    stageIdx: 0,
+    dist: 0,
+    totalDist: 0,
+    fuel: 100,
+    carX: 97 + (mySlot % 2) * 42,
+    carColor: PLAYER_COLORS[mySlot],
+    spinTimer: 0,
+    invuln: 0,
+    stageBannerTimer: 2.0,
+    stageSpawns: stageSpawns,
+    activeHazards: [],
+    getSyncPayload: () => ({
+      dist: Math.round(gameState.totalDist),
+      stage: gameState.stageIdx + 1,
+      x: Math.round(gameState.carX)
+    })
   };
-  spawnSnakeFood();
-  updateArcadeHud(0, '🐍 ความยาว', 3);
+  updateArcadeHud(0, '⛽ น้ำมัน', '100%');
 }
 
-function spawnSnakeFood() {
+function updateRoadFighter(dt) {
   const s = gameState;
-  let fx, fy;
-  do {
-    fx = Math.floor(Math.random() * s.cols);
-    fy = Math.floor(Math.random() * s.rows);
-  } while (s.snake.some(seg => seg.x === fx && seg.y === fy));
-  s.food = { x: fx, y: fy, gold: Math.random() < 0.2 };
-}
+  const st = RF_STAGES[s.stageIdx];
+  if (s.stageBannerTimer > 0) s.stageBannerTimer -= dt;
+  if (s.invuln > 0) s.invuln -= dt;
 
-function updateSnake(dt) {
-  const s = gameState;
-  const speedBoost = arcadeInputState.a ? 0.08 : Math.max(0.085, s.stepRate - Math.floor(arcadeScore / 100) * 0.01);
-  s.timer += dt;
-  if (s.timer < speedBoost) return;
-  s.timer = 0;
+  const isTurbo = arcadeInputState.a && s.spinTimer <= 0;
+  const isBrake = arcadeInputState.b;
+  let speed = isTurbo ? 260 : (isBrake ? 105 : 175);
+  if (s.spinTimer > 0) {
+    s.spinTimer -= dt;
+    speed = 110;
+    s.carX += Math.sin(s.spinTimer * 18) * 120 * dt;
+  } else {
+    if (arcadeInputState.left) s.carX -= 165 * dt;
+    if (arcadeInputState.right) s.carX += 165 * dt;
+  }
 
-  s.dir = s.nextDir;
-  const head = { x: s.snake[0].x + s.dir.x, y: s.snake[0].y + s.dir.y };
+  // Guardrail bounds
+  if (s.carX < 38 || s.carX > 220) {
+    s.carX = Math.max(40, Math.min(218, s.carX));
+    if (s.invuln <= 0) {
+      s.fuel -= 8;
+      s.invuln = 0.6;
+      playRetroSound('hit');
+    }
+  }
 
-  if (head.x < 0 || head.x >= s.cols || head.y < 0 || head.y >= s.rows ||
-      s.snake.some(seg => seg.x === head.x && seg.y === head.y)) {
-    triggerArcadeGameOver();
+  s.dist += speed * dt;
+  s.totalDist += speed * dt;
+  s.fuel -= (isTurbo ? 4.2 : 2.6) * dt;
+  arcadeScore = Math.floor(s.totalDist / 5);
+
+  if (s.fuel <= 0) {
+    s.fuel = 0;
+    updateArcadeHud(arcadeScore, '⛽ น้ำมัน', '0%');
+    triggerArcadeGameOver('⛽ น้ำมันหมดกลางทาง!');
     return;
   }
 
-  s.snake.unshift(head);
-  if (head.x === s.food.x && head.y === s.food.y) {
-    arcadeScore += s.food.gold ? 30 : 10;
-    playRetroSound('eat');
-    spawnSnakeFood();
-  } else {
-    s.snake.pop();
-  }
-  updateArcadeHud(arcadeScore, '🐍 ความยาว', s.snake.length);
-}
-
-function drawSnake(ctx) {
-  ctx.fillStyle = '#064e3b';
-  ctx.fillRect(0, 0, 300, 320);
-
-  // Subtle retro grid
-  ctx.strokeStyle = 'rgba(16, 185, 129, 0.14)';
-  ctx.lineWidth = 1;
-  for (let x = 0; x <= 300; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 320); ctx.stroke(); }
-  for (let y = 0; y <= 320; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(300, y); ctx.stroke(); }
-
-  const s = gameState;
-  // Food
-  ctx.font = '16px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(s.food.gold ? '🌟' : '🍎', s.food.x * 20 + 10, s.food.y * 20 + 11);
-
-  // Snake
-  s.snake.forEach((seg, idx) => {
-    ctx.fillStyle = idx === 0 ? '#facc15' : '#34d399';
-    ctx.fillRect(seg.x * 20 + 2, seg.y * 20 + 2, 16, 16);
-    if (idx === 0) {
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(seg.x * 20 + 5, seg.y * 20 + 5, 3, 3);
-      ctx.fillRect(seg.x * 20 + 12, seg.y * 20 + 5, 3, 3);
+  // Spawn upcoming hazards from stage schedule
+  const schedule = s.stageSpawns[s.stageIdx];
+  for (let item of schedule) {
+    if (!item.spawned && item.dist <= s.dist + 340) {
+      item.spawned = true;
+      s.activeHazards.push({ ...item, y: -30 });
     }
-  });
-}
-
-// =====================================================================
-// GAME 2: 🌠 STAR CATCHER
-// =====================================================================
-function initStars() {
-  gameState = {
-    basketX: 150,
-    lives: 3,
-    items: [],
-    spawnTimer: 0
-  };
-  updateArcadeHud(0, '❤️ ชีวิต', 3);
-}
-
-function updateStars(dt) {
-  const s = gameState;
-  const moveSpd = arcadeInputState.a ? 290 : 210;
-  if (arcadeInputState.left) s.basketX = Math.max(24, s.basketX - moveSpd * dt);
-  if (arcadeInputState.right) s.basketX = Math.min(276, s.basketX + moveSpd * dt);
-
-  s.spawnTimer += dt;
-  const interval = Math.max(0.32, 0.72 - arcadeScore * 0.001);
-  if (s.spawnTimer >= interval) {
-    s.spawnTimer = 0;
-    const r = Math.random();
-    const kind = r < 0.24 ? 'bomb' : (r < 0.38 ? 'rainbow' : 'star');
-    s.items.push({
-      x: 20 + Math.random() * 260,
-      y: -15,
-      vy: 115 + Math.random() * 65 + Math.min(120, arcadeScore * 0.15),
-      kind: kind
-    });
   }
 
-  for (let i = s.items.length - 1; i >= 0; i--) {
-    const it = s.items[i];
-    it.y += it.vy * dt;
+  // Move hazards & collisions
+  for (let i = s.activeHazards.length - 1; i >= 0; i--) {
+    const h = s.activeHazards[i];
+    const relSpd = (h.kind === 'oil' || h.kind === 'hole') ? speed : (speed - 55);
+    h.y += relSpd * dt;
+    if (h.kind === 'blue') {
+      h.swervePhase += dt * 3;
+      h.x = h.baseX + Math.sin(h.swervePhase) * 28;
+    }
 
-    if (it.y >= 272 && it.y <= 302 && Math.abs(it.x - s.basketX) <= 28) {
-      if (it.kind === 'bomb') {
-        s.lives--;
-        playRetroSound('hit');
-        if (s.lives <= 0) { triggerArcadeGameOver(); return; }
-      } else {
-        arcadeScore += (it.kind === 'rainbow' ? 30 : 10);
+    const hitW = h.kind === 'truck' ? 24 : 20;
+    const hitH = h.kind === 'truck' ? 32 : 24;
+    if (Math.abs(h.x - s.carX) < hitW && Math.abs(h.y - 260) < hitH) {
+      if (h.kind === 'rainbow') {
+        s.fuel = Math.min(100, s.fuel + 28);
+        arcadeScore += 150;
         playRetroSound('coin');
+        s.activeHazards.splice(i, 1);
+        continue;
+      } else if (h.kind === 'oil') {
+        if (s.spinTimer <= 0) {
+          s.spinTimer = 0.75;
+          playRetroSound('jump');
+        }
+        s.activeHazards.splice(i, 1);
+        continue;
+      } else if (s.invuln <= 0) {
+        s.fuel -= 18;
+        s.invuln = 1.0;
+        playRetroSound('boom');
+        s.activeHazards.splice(i, 1);
+        continue;
       }
-      s.items.splice(i, 1);
-      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-      continue;
     }
-    if (it.y > 330) s.items.splice(i, 1);
-  }
-}
-
-function drawStars(ctx) {
-  const grad = ctx.createLinearGradient(0, 0, 0, 320);
-  grad.addColorStop(0, '#090d26');
-  grad.addColorStop(1, '#1e1b4b');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 300, 320);
-
-  // Background twinkles
-  ctx.fillStyle = 'rgba(255,255,255,0.4)';
-  for (let i = 0; i < 18; i++) {
-    ctx.fillRect((i * 53) % 296, (i * 89) % 280, 2, 2);
+    if (h.y > 350) s.activeHazards.splice(i, 1);
   }
 
-  const s = gameState;
-  ctx.font = '22px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  s.items.forEach(it => {
-    const icon = it.kind === 'bomb' ? '💣' : (it.kind === 'rainbow' ? '🌟' : '⭐');
-    ctx.fillText(icon, it.x, it.y);
-  });
-
-  // Catcher basket
-  ctx.fillStyle = '#facc15';
-  ctx.fillRect(s.basketX - 24, 282, 48, 12);
-  ctx.fillStyle = '#ea580c';
-  ctx.fillRect(s.basketX - 20, 294, 40, 8);
-  ctx.font = '14px sans-serif';
-  ctx.fillText('🧺', s.basketX, 278);
-}
-
-// =====================================================================
-// GAME 3: 🐾 PIXEL ANIMAL RUNNER (DOUBLE JUMP)
-// =====================================================================
-function initRunner() {
-  gameState = {
-    y: 250,
-    vy: 0,
-    jumpsLeft: 2,
-    groundY: 250,
-    obstacles: [],
-    coins: [],
-    spawnTimer: 0.4,
-    distTimer: 0,
-    speed: 175
-  };
-  updateArcadeHud(0, '🐾 ตัวละคร', runnerAnimalEmoji);
-}
-
-function runnerJump() {
-  const s = gameState;
-  if (s.jumpsLeft > 0) {
-    s.vy = -345;
-    s.jumpsLeft--;
-    playRetroSound('jump');
-  }
-}
-
-function updateRunner(dt) {
-  const s = gameState;
-  s.speed = Math.min(340, 175 + arcadeScore * 0.22);
-
-  s.vy += 980 * dt;
-  s.y += s.vy * dt;
-  if (s.y >= s.groundY) {
-    s.y = s.groundY;
-    s.vy = 0;
-    s.jumpsLeft = 2;
-  }
-
-  s.distTimer += dt;
-  if (s.distTimer >= 0.2) {
-    s.distTimer = 0;
-    arcadeScore += 2;
-    updateArcadeHud(arcadeScore, '🐾 ตัวละคร', runnerAnimalEmoji);
-  }
-
-  s.spawnTimer -= dt;
-  if (s.spawnTimer <= 0) {
-    s.spawnTimer = 0.85 + Math.random() * 0.85;
-    const isFlying = Math.random() < 0.25 && arcadeScore > 40;
-    s.obstacles.push({
-      x: 320,
-      y: isFlying ? 200 : 252,
-      icon: isFlying ? '🦇' : (Math.random() < 0.5 ? '🌵' : '📦')
-    });
-    if (Math.random() < 0.7) {
-      s.coins.push({ x: 340, y: isFlying ? 245 : 190, collected: false });
-    }
-  }
-
-  for (let i = s.obstacles.length - 1; i >= 0; i--) {
-    const ob = s.obstacles[i];
-    ob.x -= s.speed * dt;
-    if (Math.abs(ob.x - 55) < 18 && Math.abs(ob.y - s.y) < 20) {
-      triggerArcadeGameOver();
+  // Stage Finish Check
+  if (s.dist >= st.len) {
+    const fuelBonus = Math.floor(s.fuel * 8);
+    arcadeScore += fuelBonus;
+    playRetroSound('line');
+    if (s.stageIdx + 1 >= RF_STAGES.length) {
+      triggerArcadeResult(true, '🏁 เข้าเส้นชัยครบ 4 ด่าน!');
       return;
-    }
-    if (ob.x < -30) s.obstacles.splice(i, 1);
-  }
-
-  for (let i = s.coins.length - 1; i >= 0; i--) {
-    const c = s.coins[i];
-    c.x -= s.speed * dt;
-    if (!c.collected && Math.abs(c.x - 55) < 22 && Math.abs(c.y - s.y) < 22) {
-      c.collected = true;
-      arcadeScore += 15;
-      playRetroSound('coin');
-      updateArcadeHud(arcadeScore, '🐾 ตัวละคร', runnerAnimalEmoji);
-    }
-    if (c.x < -20 || c.collected) s.coins.splice(i, 1);
-  }
-}
-
-function drawRunner(ctx) {
-  ctx.fillStyle = '#0284c7';
-  ctx.fillRect(0, 0, 300, 270);
-  // Grass & Ground
-  ctx.fillStyle = '#16a34a';
-  ctx.fillRect(0, 266, 300, 10);
-  ctx.fillStyle = '#78350f';
-  ctx.fillRect(0, 276, 300, 44);
-
-  // Clouds
-  ctx.font = '20px sans-serif';
-  ctx.fillText('☁️', 70, 55);
-  ctx.fillText('☁️', 220, 80);
-
-  const s = gameState;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  // Coins
-  ctx.font = '18px sans-serif';
-  s.coins.forEach(c => ctx.fillText('🪙', c.x, c.y));
-
-  // Obstacles
-  ctx.font = '24px sans-serif';
-  s.obstacles.forEach(ob => ctx.fillText(ob.icon, ob.x, ob.y));
-
-  // Player Animal
-  ctx.font = '28px sans-serif';
-  ctx.fillText(runnerAnimalEmoji, 55, s.y);
-}
-
-// =====================================================================
-// GAME 4: 🏎️ ROAD FIGHTER RACING
-// =====================================================================
-function initRacing() {
-  gameState = {
-    lane: 1, // 0, 1, 2, 3
-    lanesX: [68, 122, 178, 232],
-    carX: 122,
-    scrollOffset: 0,
-    obstacles: [],
-    fuels: [],
-    spawnTimer: 0.4,
-    distTimer: 0,
-    lives: 3,
-    invuln: 0
-  };
-  updateArcadeHud(0, '❤️ ชีวิต', 3);
-}
-
-function racingMoveLane(dir) {
-  const s = gameState;
-  s.lane = Math.max(0, Math.min(3, s.lane + dir));
-  playRetroSound('jump');
-}
-
-function updateRacing(dt) {
-  const s = gameState;
-  const turbo = arcadeInputState.a ? 1.55 : 1;
-  const speed = (175 + Math.min(160, arcadeScore * 0.25)) * turbo;
-
-  if (s.invuln > 0) s.invuln -= dt;
-
-  const targetX = s.lanesX[s.lane];
-  s.carX += (targetX - s.carX) * Math.min(1, dt * 16);
-  s.scrollOffset = (s.scrollOffset + speed * dt) % 40;
-
-  s.distTimer += dt * turbo;
-  if (s.distTimer >= 0.22) {
-    s.distTimer = 0;
-    arcadeScore += 5;
-    updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-  }
-
-  s.spawnTimer -= dt * turbo;
-  if (s.spawnTimer <= 0) {
-    s.spawnTimer = 0.65 + Math.random() * 0.45;
-    const laneIdx = Math.floor(Math.random() * 4);
-    if (Math.random() < 0.25) {
-      s.fuels.push({ lane: laneIdx, x: s.lanesX[laneIdx], y: -20 });
     } else {
-      const icons = ['🚙', '🚕', '🚧', '🚚'];
-      s.obstacles.push({
-        lane: laneIdx,
-        x: s.lanesX[laneIdx],
-        y: -25,
-        icon: icons[Math.floor(Math.random() * icons.length)]
-      });
+      s.stageIdx++;
+      s.dist = 0;
+      s.fuel = Math.min(100, s.fuel + 35);
+      s.activeHazards = [];
+      s.stageBannerTimer = 2.2;
     }
   }
 
-  for (let i = s.obstacles.length - 1; i >= 0; i--) {
-    const ob = s.obstacles[i];
-    ob.y += speed * 0.85 * dt;
-    if (s.invuln <= 0 && Math.abs(ob.x - s.carX) < 24 && Math.abs(ob.y - 270) < 28) {
-      s.lives--;
-      s.invuln = 1.2;
-      playRetroSound('hit');
-      s.obstacles.splice(i, 1);
-      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-      if (s.lives <= 0) { triggerArcadeGameOver(); return; }
-      continue;
-    }
-    if (ob.y > 340) s.obstacles.splice(i, 1);
-  }
-
-  for (let i = s.fuels.length - 1; i >= 0; i--) {
-    const f = s.fuels[i];
-    f.y += speed * 0.85 * dt;
-    if (Math.abs(f.x - s.carX) < 24 && Math.abs(f.y - 270) < 28) {
-      arcadeScore += 25;
-      playRetroSound('coin');
-      s.fuels.splice(i, 1);
-      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-      continue;
-    }
-    if (f.y > 340) s.fuels.splice(i, 1);
-  }
+  updateArcadeHud(arcadeScore, '⛽ น้ำมัน', Math.max(0, Math.round(s.fuel)) + '%');
 }
 
-function drawRacing(ctx) {
-  // Side grass
-  ctx.fillStyle = '#15803d';
-  ctx.fillRect(0, 0, 300, 320);
+function drawRoadFighter(ctx) {
+  const s = gameState;
+  const st = RF_STAGES[s.stageIdx];
+
+  // Background terrain
+  ctx.fillStyle = st.bg;
+  ctx.fillRect(0, 0, 240, 320);
 
   // Road
-  ctx.fillStyle = '#334155';
-  ctx.fillRect(40, 0, 220, 320);
+  ctx.fillStyle = st.road;
+  ctx.fillRect(26, 0, 206, 320);
 
-  // Curbs
-  ctx.fillStyle = '#ef4444';
-  ctx.fillRect(36, 0, 4, 320);
-  ctx.fillRect(260, 0, 4, 320);
+  // Red/White Curbs
+  const offset = (s.dist * 1.4) % 32;
+  for (let y = -32 + offset; y < 320; y += 32) {
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(22, y, 5, 16); ctx.fillRect(231, y, 5, 16);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(22, y + 16, 5, 16); ctx.fillRect(231, y + 16, 5, 16);
+  }
 
-  const s = gameState;
-  // Moving lane lines
-  ctx.fillStyle = '#fef08a';
-  [95, 150, 205].forEach(lx => {
-    for (let y = s.scrollOffset - 40; y < 320; y += 40) {
+  // Lane dashes
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.7)';
+  [76, 129, 182].forEach(lx => {
+    for (let y = -40 + (s.dist * 1.4) % 40; y < 320; y += 40) {
       ctx.fillRect(lx - 1.5, y, 3, 20);
     }
   });
 
+  // Draw Finish Banner if close to stage end
+  const remainDist = st.len - s.dist;
+  if (remainDist < 300) {
+    const finY = 260 - remainDist;
+    for (let cx = 26; cx < 230; cx += 16) {
+      ctx.fillStyle = ((cx / 16) % 2 === 0) ? '#ffffff' : '#0f172a';
+      ctx.fillRect(cx, finY, 16, 10);
+      ctx.fillStyle = ((cx / 16) % 2 === 0) ? '#0f172a' : '#ffffff';
+      ctx.fillRect(cx, finY + 10, 16, 10);
+    }
+  }
+
+  // Hazards
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = '24px sans-serif';
-  s.fuels.forEach(f => ctx.fillText('⛽', f.x, f.y));
-  s.obstacles.forEach(ob => ctx.fillText(ob.icon, ob.x, ob.y));
+  s.activeHazards.forEach(h => {
+    if (h.kind === 'truck') { ctx.font = '26px sans-serif'; ctx.fillText('🚚', h.x, h.y); }
+    else if (h.kind === 'blue') { ctx.font = '22px sans-serif'; ctx.fillText('🚙', h.x, h.y); }
+    else if (h.kind === 'yellow') { ctx.font = '22px sans-serif'; ctx.fillText('🚕', h.x, h.y); }
+    else if (h.kind === 'rainbow') { ctx.font = '22px sans-serif'; ctx.fillText('🌈', h.x, h.y); }
+    else if (h.kind === 'oil') { ctx.font = '20px sans-serif'; ctx.fillText('🛢️', h.x, h.y); }
+    else { ctx.font = '18px sans-serif'; ctx.fillText('🕳️', h.x, h.y); }
+  });
 
-  // Player Car at bottom (blink if invuln)
-  if (s.invuln <= 0 || Math.floor(s.invuln * 12) % 2 === 0) {
-    ctx.font = '28px sans-serif';
-    ctx.fillText('🏎️', s.carX, 270);
-  }
-}
-
-// =====================================================================
-// GAME 5: 🚀 SPACE SHOOTER
-// =====================================================================
-function initShooter() {
-  gameState = {
-    shipX: 150,
-    shipY: 275,
-    bullets: [],
-    enemies: [],
-    enemyBullets: [],
-    fireTimer: 0,
-    spawnTimer: 0.3,
-    lives: 3,
-    invuln: 0
-  };
-  updateArcadeHud(0, '❤️ ชีวิต', 3);
-}
-
-function shooterFire() {
-  const s = gameState;
-  s.bullets.push({ x: s.shipX, y: s.shipY - 14 });
-  playRetroSound('shoot');
-}
-
-function updateShooter(dt) {
-  const s = gameState;
-  const spd = 210;
-  if (arcadeInputState.left) s.shipX = Math.max(18, s.shipX - spd * dt);
-  if (arcadeInputState.right) s.shipX = Math.min(282, s.shipX + spd * dt);
-  if (arcadeInputState.up) s.shipY = Math.max(120, s.shipY - spd * dt);
-  if (arcadeInputState.down) s.shipY = Math.min(295, s.shipY + spd * dt);
-
-  if (s.invuln > 0) s.invuln -= dt;
-
-  // Auto-fire
-  s.fireTimer += dt;
-  const fireInterval = arcadeInputState.a ? 0.14 : 0.24;
-  if (s.fireTimer >= fireInterval) {
-    s.fireTimer = 0;
-    s.bullets.push({ x: s.shipX, y: s.shipY - 14 });
-  }
-
-  // Spawn enemies
-  s.spawnTimer -= dt;
-  if (s.spawnTimer <= 0) {
-    s.spawnTimer = Math.max(0.45, 1.05 - arcadeScore * 0.0012);
-    const isBoss = Math.random() < 0.2;
-    s.enemies.push({
-      x: 24 + Math.random() * 252,
-      y: -20,
-      vy: 65 + Math.random() * 45 + Math.min(80, arcadeScore * 0.1),
-      hp: isBoss ? 2 : 1,
-      icon: isBoss ? '🛸' : '👾',
-      shootTimer: 0.9 + Math.random() * 1.2
+  // Render Nearby Other Players on the Highway!
+  if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
+    Object.values(currentRoomData.players).forEach(p => {
+      if (p.id === arcadeClientId || p.alive === false) return;
+      const dDiff = (p.dist || 0) - s.totalDist;
+      if (Math.abs(dDiff) < 250) {
+        const py = 260 - dDiff;
+        const px = p.x || 129;
+        ctx.save();
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = PLAYER_COLORS[p.slot];
+        ctx.fillRect(px - 10, py - 15, 20, 30);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText(p.name.slice(0, 5), px, py - 21);
+        ctx.restore();
+      }
     });
   }
 
-  for (let i = s.bullets.length - 1; i >= 0; i--) {
-    s.bullets[i].y -= 360 * dt;
-    if (s.bullets[i].y < -10) s.bullets.splice(i, 1);
+  // Player Car
+  if (s.invuln <= 0 || Math.floor(s.invuln * 14) % 2 === 0) {
+    ctx.save();
+    ctx.translate(s.carX, 260);
+    if (s.spinTimer > 0) ctx.rotate(s.spinTimer * 16);
+    ctx.fillStyle = s.carColor;
+    ctx.fillRect(-10, -15, 20, 30);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(-12, -11, 3, 8); ctx.fillRect(9, -11, 3, 8);
+    ctx.fillRect(-12, 5, 3, 8); ctx.fillRect(9, 5, 3, 8);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(-6, -12, 12, 6);
+    ctx.restore();
   }
 
-  for (let i = s.enemies.length - 1; i >= 0; i--) {
-    const en = s.enemies[i];
-    en.y += en.vy * dt;
-    en.shootTimer -= dt;
-    if (en.shootTimer <= 0 && en.y > 10 && en.y < 200) {
-      en.shootTimer = 2.0;
-      s.enemyBullets.push({ x: en.x, y: en.y + 12 });
-    }
-
-    // Check bullet collision
-    let destroyed = false;
-    for (let j = s.bullets.length - 1; j >= 0; j--) {
-      const b = s.bullets[j];
-      if (Math.abs(b.x - en.x) < 16 && Math.abs(b.y - en.y) < 16) {
-        s.bullets.splice(j, 1);
-        en.hp--;
-        if (en.hp <= 0) {
-          arcadeScore += en.icon === '🛸' ? 25 : 10;
-          playRetroSound('eat');
-          updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-          s.enemies.splice(i, 1);
-          destroyed = true;
-          break;
-        }
-      }
-    }
-    if (destroyed) continue;
-
-    // Ship collision
-    if (s.invuln <= 0 && Math.abs(en.x - s.shipX) < 20 && Math.abs(en.y - s.shipY) < 20) {
-      s.lives--;
-      s.invuln = 1.2;
-      playRetroSound('hit');
-      s.enemies.splice(i, 1);
-      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-      if (s.lives <= 0) { triggerArcadeGameOver(); return; }
-      continue;
-    }
-
-    if (en.y > 335) s.enemies.splice(i, 1);
+  // Stage Title Banner
+  if (s.stageBannerTimer > 0) {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillRect(36, 130, 186, 40);
+    ctx.fillStyle = '#fef08a';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(st.name, 129, 150);
   }
 
-  for (let i = s.enemyBullets.length - 1; i >= 0; i--) {
-    const eb = s.enemyBullets[i];
-    eb.y += 170 * dt;
-    if (s.invuln <= 0 && Math.abs(eb.x - s.shipX) < 15 && Math.abs(eb.y - s.shipY) < 15) {
-      s.lives--;
-      s.invuln = 1.2;
-      playRetroSound('hit');
-      s.enemyBullets.splice(i, 1);
-      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-      if (s.lives <= 0) { triggerArcadeGameOver(); return; }
-      continue;
-    }
-    if (eb.y > 330) s.enemyBullets.splice(i, 1);
-  }
-}
-
-function drawShooter(ctx) {
-  ctx.fillStyle = '#020617';
-  ctx.fillRect(0, 0, 300, 320);
-
-  ctx.fillStyle = 'rgba(255,255,255,0.45)';
-  for (let i = 0; i < 20; i++) ctx.fillRect((i * 47) % 298, (i * 71) % 315, 2, 2);
-
-  const s = gameState;
-  // Player Lasers
-  ctx.fillStyle = '#38bdf8';
-  s.bullets.forEach(b => ctx.fillRect(b.x - 2, b.y - 6, 4, 10));
-
-  // Enemy Lasers
-  ctx.fillStyle = '#f87171';
-  s.enemyBullets.forEach(eb => {
-    ctx.beginPath(); ctx.arc(eb.x, eb.y, 4, 0, Math.PI * 2); ctx.fill();
-  });
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = '22px sans-serif';
-  s.enemies.forEach(en => ctx.fillText(en.icon, en.x, en.y));
-
-  if (s.invuln <= 0 || Math.floor(s.invuln * 12) % 2 === 0) {
-    ctx.font = '26px sans-serif';
-    ctx.fillText('🚀', s.shipX, s.shipY);
-  }
-}
-
-// =====================================================================
-// GAME 6: 🧱 BRICK BREAKER
-// =====================================================================
-function initBrick() {
-  gameState = {
-    paddleX: 150,
-    paddleW: 66,
-    ballX: 150,
-    ballY: 268,
-    vx: 135,
-    vy: -165,
-    launched: false,
-    lives: 3,
-    bricks: []
-  };
-  spawnBricksWave();
-  updateArcadeHud(0, '❤️ ชีวิต', 3);
-}
-
-function spawnBricksWave() {
-  const colors = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8'];
-  gameState.bricks = [];
-  for (let r = 0; r < 5; r++) {
-    for (let c = 0; c < 6; c++) {
-      gameState.bricks.push({
-        x: 12 + c * 46,
-        y: 28 + r * 20,
-        w: 42,
-        h: 14,
-        color: colors[r],
-        alive: true
-      });
-    }
-  }
-}
-
-function updateBrick(dt) {
-  const s = gameState;
-  if (arcadeInputState.left) s.paddleX = Math.max(s.paddleW / 2, s.paddleX - 240 * dt);
-  if (arcadeInputState.right) s.paddleX = Math.min(300 - s.paddleW / 2, s.paddleX + 240 * dt);
-
-  if (!s.launched) {
-    s.ballX = s.paddleX;
-    s.ballY = 272;
-    return;
-  }
-
-  s.ballX += s.vx * dt;
-  s.ballY += s.vy * dt;
-
-  if (s.ballX <= 6) { s.ballX = 6; s.vx = Math.abs(s.vx); playRetroSound('jump'); }
-  if (s.ballX >= 294) { s.ballX = 294; s.vx = -Math.abs(s.vx); playRetroSound('jump'); }
-  if (s.ballY <= 6) { s.ballY = 6; s.vy = Math.abs(s.vy); playRetroSound('jump'); }
-
-  // Paddle hit
-  if (s.vy > 0 && s.ballY >= 274 && s.ballY <= 288 && Math.abs(s.ballX - s.paddleX) <= s.paddleW / 2 + 5) {
-    const offset = (s.ballX - s.paddleX) / (s.paddleW / 2);
-    s.vx = offset * 190;
-    s.vy = -Math.abs(s.vy);
-    playRetroSound('jump');
-  }
-
-  // Brick hit
-  let aliveCount = 0;
-  for (let b of s.bricks) {
-    if (!b.alive) continue;
-    aliveCount++;
-    if (s.ballX >= b.x - 4 && s.ballX <= b.x + b.w + 4 && s.ballY >= b.y - 4 && s.ballY <= b.y + b.h + 4) {
-      b.alive = false;
-      aliveCount--;
-      s.vy = -s.vy;
-      arcadeScore += 10;
-      playRetroSound('brick');
-      updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-      break;
-    }
-  }
-
-  if (aliveCount === 0) {
-    spawnBricksWave();
-    s.launched = false;
-    s.vy *= 1.08;
-    playRetroSound('line');
-  }
-
-  if (s.ballY > 325) {
-    s.lives--;
-    playRetroSound('hit');
-    updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
-    if (s.lives <= 0) { triggerArcadeGameOver(); return; }
-    s.launched = false;
-  }
-}
-
-function drawBrick(ctx) {
+  // Right Side Panel: Fuel Gauge + Live Course Minimap
   ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, 300, 320);
+  ctx.fillRect(240, 0, 60, 320);
+  ctx.strokeStyle = '#475569';
+  ctx.beginPath(); ctx.moveTo(240, 0); ctx.lineTo(240, 320); ctx.stroke();
 
-  const s = gameState;
-  s.bricks.forEach(b => {
-    if (!b.alive) return;
-    ctx.fillStyle = b.color;
-    ctx.fillRect(b.x, b.y, b.w, b.h);
-    ctx.fillStyle = 'rgba(255,255,255,0.25)';
-    ctx.fillRect(b.x, b.y, b.w, 3);
-  });
+  ctx.fillStyle = '#fef08a';
+  ctx.font = 'bold 10px sans-serif';
+  ctx.fillText('FUEL', 270, 14);
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(252, 24, 36, 12);
+  ctx.fillStyle = s.fuel > 30 ? '#22c55e' : '#ef4444';
+  ctx.fillRect(252, 24, Math.max(0, (s.fuel / 100) * 36), 12);
 
-  // Paddle
-  ctx.fillStyle = '#facc15';
-  ctx.fillRect(s.paddleX - s.paddleW / 2, 280, s.paddleW, 10);
+  // Course Minimap (Stage Progress + All 5 Racers)
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = 'bold 9px sans-serif';
+  ctx.fillText('GOAL 🏁', 270, 56);
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(267, 68, 6, 230);
 
-  // Ball
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(s.ballX, s.ballY, 6, 0, Math.PI * 2);
-  ctx.fill();
-
-  if (!s.launched) {
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('แตะจอหรือกด A เพื่อปล่อยลูกบอล', 150, 225);
+  const totalCourseLen = RF_STAGES.reduce((acc, item) => acc + item.len, 0);
+  if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
+    Object.values(currentRoomData.players).forEach(p => {
+      const pDist = p.id === arcadeClientId ? s.totalDist : (p.dist || 0);
+      const frac = Math.min(1, pDist / totalCourseLen);
+      const dotY = 298 - frac * 230;
+      ctx.fillStyle = PLAYER_COLORS[p.slot];
+      ctx.beginPath(); ctx.arc(270, dotY, p.id === arcadeClientId ? 6 : 4, 0, Math.PI * 2); ctx.fill();
+    });
+  } else {
+    const frac = Math.min(1, s.totalDist / totalCourseLen);
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath(); ctx.arc(270, 298 - frac * 230, 6, 0, Math.PI * 2); ctx.fill();
   }
 }
 
 // =====================================================================
-// GAME 7: 🧩 RETRO TETRIS (10x18 GRID + NEXT PREVIEW)
+// GAME 2: 🧩 TETRIS BATTLE 5P (GARBAGE ATTACKS + CO-OP TARGET)
 // =====================================================================
 const TETRIS_SHAPES = [
-  { color: '#06b6d4', mat: [[1, 1, 1, 1]] }, // I
-  { color: '#facc15', mat: [[1, 1], [1, 1]] }, // O
-  { color: '#a855f7', mat: [[0, 1, 0], [1, 1, 1]] }, // T
-  { color: '#22c55e', mat: [[0, 1, 1], [1, 1, 0]] }, // S
-  { color: '#ef4444', mat: [[1, 1, 0], [0, 1, 1]] }, // Z
-  { color: '#3b82f6', mat: [[1, 0, 0], [1, 1, 1]] }, // J
-  { color: '#f97316', mat: [[0, 0, 1], [1, 1, 1]] }  // L
+  { color: '#06b6d4', mat: [[1, 1, 1, 1]] },
+  { color: '#facc15', mat: [[1, 1], [1, 1]] },
+  { color: '#a855f7', mat: [[0, 1, 0], [1, 1, 1]] },
+  { color: '#22c55e', mat: [[0, 1, 1], [1, 1, 0]] },
+  { color: '#ef4444', mat: [[1, 1, 0], [0, 1, 1]] },
+  { color: '#3b82f6', mat: [[1, 0, 0], [1, 1, 1]] },
+  { color: '#f97316', mat: [[0, 0, 1], [1, 1, 1]] }
 ];
 
-function initTetris() {
+function initTetris(seed) {
+  const rng = mulberry32(seed || 999);
   const board = Array.from({ length: 18 }, () => Array(10).fill(null));
   gameState = {
+    rng: rng,
     board: board,
-    piece: randomTetrisPiece(),
-    next: randomTetrisPiece(),
+    piece: randomTetrisPiece(rng),
+    next: randomTetrisPiece(rng),
     lines: 0,
+    attacksSent: 0,
     dropTimer: 0,
-    dropInterval: 0.65
+    dropInterval: 0.65,
+    receiveGarbage: (rowsCount) => {
+      for (let i = 0; i < rowsCount; i++) {
+        const hole = Math.floor(Math.random() * 10);
+        const gRow = Array(10).fill('#64748b');
+        gRow[hole] = null;
+        gameState.board.shift();
+        gameState.board.push(gRow);
+        if (gameState.piece.y > 0) gameState.piece.y--;
+      }
+      playRetroSound('hit');
+    },
+    getSyncPayload: () => ({ lines: gameState.lines, attacksSent: gameState.attacksSent })
   };
   updateArcadeHud(0, '🧩 แถว', 0);
 }
 
-function randomTetrisPiece() {
-  const tpl = TETRIS_SHAPES[Math.floor(Math.random() * TETRIS_SHAPES.length)];
+function randomTetrisPiece(rng) {
+  const r = rng ? rng() : Math.random();
+  const tpl = TETRIS_SHAPES[Math.floor(r * TETRIS_SHAPES.length)];
   return {
-    mat: tpl.mat.map(r => r.slice()),
+    mat: tpl.mat.map(row => row.slice()),
     color: tpl.color,
     x: Math.floor((10 - tpl.mat[0].length) / 2),
     y: 0
@@ -10556,8 +10976,7 @@ function tetrisValid(mat, px, py) {
   for (let r = 0; r < mat.length; r++) {
     for (let c = 0; c < mat[r].length; c++) {
       if (!mat[r][c]) continue;
-      const nx = px + c;
-      const ny = py + r;
+      const nx = px + c, ny = py + r;
       if (nx < 0 || nx >= 10 || ny >= 18) return false;
       if (ny >= 0 && b[ny][nx]) return false;
     }
@@ -10567,51 +10986,34 @@ function tetrisValid(mat, px, py) {
 
 function tetrisMove(dx) {
   const p = gameState.piece;
-  if (tetrisValid(p.mat, p.x + dx, p.y)) {
-    p.x += dx;
-    playRetroSound('jump');
-  }
+  if (tetrisValid(p.mat, p.x + dx, p.y)) { p.x += dx; playRetroSound('jump'); }
 }
 
 function tetrisRotate() {
   const p = gameState.piece;
   const rows = p.mat.length, cols = p.mat[0].length;
-  const rot = Array.from({ length: cols }, (_, c) =>
-    Array.from({ length: rows }, (_, r) => p.mat[rows - 1 - r][c])
-  );
-  // Wall kick try offsets
+  const rot = Array.from({ length: cols }, (_, c) => Array.from({ length: rows }, (_, r) => p.mat[rows - 1 - r][c]));
   for (let ox of [0, -1, 1, -2, 2]) {
     if (tetrisValid(rot, p.x + ox, p.y)) {
-      p.mat = rot;
-      p.x += ox;
-      playRetroSound('jump');
-      return;
+      p.mat = rot; p.x += ox; playRetroSound('jump'); return;
     }
   }
 }
 
 function tetrisSoftDrop() {
   const p = gameState.piece;
-  if (tetrisValid(p.mat, p.x, p.y + 1)) {
-    p.y++;
-    gameState.dropTimer = 0;
-  } else {
-    tetrisLockPiece();
-  }
+  if (tetrisValid(p.mat, p.x, p.y + 1)) { p.y++; gameState.dropTimer = 0; }
+  else tetrisLockPiece();
 }
 
 function tetrisHardDrop() {
   const p = gameState.piece;
-  while (tetrisValid(p.mat, p.x, p.y + 1)) {
-    p.y++;
-    arcadeScore += 1;
-  }
+  while (tetrisValid(p.mat, p.x, p.y + 1)) { p.y++; arcadeScore += 1; }
   tetrisLockPiece();
 }
 
 function tetrisLockPiece() {
-  const s = gameState;
-  const p = s.piece;
+  const s = gameState, p = s.piece;
   for (let r = 0; r < p.mat.length; r++) {
     for (let c = 0; c < p.mat[r].length; c++) {
       if (!p.mat[r][c]) continue;
@@ -10620,65 +11022,55 @@ function tetrisLockPiece() {
     }
   }
 
-  // Clear full lines
   let cleared = 0;
   for (let r = 17; r >= 0; r--) {
     if (s.board[r].every(cell => cell !== null)) {
       s.board.splice(r, 1);
       s.board.unshift(Array(10).fill(null));
-      cleared++;
-      r++;
+      cleared++; r++;
     }
   }
   if (cleared > 0) {
-    const pts = [0, 100, 300, 500, 800][cleared] || 800;
-    arcadeScore += pts;
+    arcadeScore += ([0, 100, 300, 500, 800][cleared] || 800);
     s.lines += cleared;
+    if (cleared >= 2) s.attacksSent += (cleared === 4 ? 4 : cleared - 1);
     s.dropInterval = Math.max(0.18, 0.65 - Math.floor(s.lines / 5) * 0.06);
     playRetroSound('line');
   } else {
     playRetroSound('hit');
   }
 
+  // Co-op shared target win check (30 lines combined)
+  if (isMultiplayerActive() && currentRoomData && currentRoomData.teamMode === 'coop') {
+    const othersLines = Object.values(currentRoomData.players || {})
+      .filter(pl => pl.id !== arcadeClientId)
+      .reduce((acc, pl) => acc + (pl.lines || 0), 0);
+    if (s.lines + othersLines >= 30) {
+      triggerArcadeResult(true, '🤝 ทีมร่วมใจเคลียร์ครบ 30 แถวสำเร็จ!');
+      return;
+    }
+  }
+
   s.piece = s.next;
   s.next = randomTetrisPiece();
   updateArcadeHud(arcadeScore, '🧩 แถว', s.lines);
-
-  if (!tetrisValid(s.piece.mat, s.piece.x, s.piece.y)) {
-    triggerArcadeGameOver();
-  }
+  if (!tetrisValid(s.piece.mat, s.piece.x, s.piece.y)) triggerArcadeGameOver();
 }
 
 function updateTetris(dt) {
   const s = gameState;
   s.dropTimer += dt;
   const speed = arcadeInputState.down ? 0.07 : s.dropInterval;
-  if (s.dropTimer >= speed) {
-    s.dropTimer = 0;
-    tetrisSoftDrop();
-  }
+  if (s.dropTimer >= speed) { s.dropTimer = 0; tetrisSoftDrop(); }
 }
 
 function drawTetris(ctx) {
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, 300, 320);
-
-  // Board area: 170x306 centered/left @ x=25, y=7, cell=17
-  const ox = 24, oy = 7, cell = 17;
-  ctx.fillStyle = '#020617';
-  ctx.fillRect(ox, oy, 10 * cell, 18 * cell);
-  ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(ox - 1, oy - 1, 10 * cell + 2, 18 * cell + 2);
-
-  // Grid lines
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-  ctx.lineWidth = 1;
-  for (let c = 1; c < 10; c++) { ctx.beginPath(); ctx.moveTo(ox + c * cell, oy); ctx.lineTo(ox + c * cell, oy + 18 * cell); ctx.stroke(); }
-  for (let r = 1; r < 18; r++) { ctx.beginPath(); ctx.moveTo(ox, oy + r * cell); ctx.lineTo(ox + 10 * cell, oy + r * cell); ctx.stroke(); }
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 300, 320);
+  const ox = 20, oy = 7, cell = 17;
+  ctx.fillStyle = '#020617'; ctx.fillRect(ox, oy, 10 * cell, 18 * cell);
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.strokeRect(ox - 1, oy - 1, 10 * cell + 2, 18 * cell + 2);
 
   const s = gameState;
-  // Locked blocks
   for (let r = 0; r < 18; r++) {
     for (let c = 0; c < 10; c++) {
       if (s.board[r][c]) {
@@ -10688,43 +11080,30 @@ function drawTetris(ctx) {
     }
   }
 
-  // Ghost shadow
   let ghostY = s.piece.y;
   while (tetrisValid(s.piece.mat, s.piece.x, ghostY + 1)) ghostY++;
   ctx.fillStyle = 'rgba(255,255,255,0.16)';
   for (let r = 0; r < s.piece.mat.length; r++) {
     for (let c = 0; c < s.piece.mat[r].length; c++) {
-      if (s.piece.mat[r][c]) {
-        ctx.fillRect(ox + (s.piece.x + c) * cell + 1, oy + (ghostY + r) * cell + 1, cell - 2, cell - 2);
-      }
+      if (s.piece.mat[r][c]) ctx.fillRect(ox + (s.piece.x + c) * cell + 1, oy + (ghostY + r) * cell + 1, cell - 2, cell - 2);
     }
   }
 
-  // Active piece
   ctx.fillStyle = s.piece.color;
   for (let r = 0; r < s.piece.mat.length; r++) {
     for (let c = 0; c < s.piece.mat[r].length; c++) {
-      if (s.piece.mat[r][c]) {
-        ctx.fillRect(ox + (s.piece.x + c) * cell + 1, oy + (s.piece.y + r) * cell + 1, cell - 2, cell - 2);
-      }
+      if (s.piece.mat[r][c]) ctx.fillRect(ox + (s.piece.x + c) * cell + 1, oy + (s.piece.y + r) * cell + 1, cell - 2, cell - 2);
     }
   }
 
-  // Side Info & Next Piece Preview
-  ctx.fillStyle = '#1e293b';
-  ctx.fillRect(206, 12, 82, 92);
-  ctx.strokeStyle = '#475569';
-  ctx.strokeRect(206, 12, 82, 92);
-
-  ctx.fillStyle = '#fef08a';
-  ctx.font = 'bold 11px sans-serif';
-  ctx.textAlign = 'center';
+  // Side HUD
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(204, 12, 86, 88);
+  ctx.strokeStyle = '#475569'; ctx.strokeRect(204, 12, 86, 88);
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('NEXT', 247, 28);
 
-  const np = s.next;
-  const nCell = 13;
-  const nx = 247 - (np.mat[0].length * nCell) / 2;
-  const ny = 64 - (np.mat.length * nCell) / 2;
+  const np = s.next, nCell = 13;
+  const nx = 247 - (np.mat[0].length * nCell) / 2, ny = 60 - (np.mat.length * nCell) / 2;
   ctx.fillStyle = np.color;
   for (let r = 0; r < np.mat.length; r++) {
     for (let c = 0; c < np.mat[r].length; c++) {
@@ -10732,17 +11111,829 @@ function drawTetris(ctx) {
     }
   }
 
-  // Side Lines box
-  ctx.fillStyle = '#1e293b';
-  ctx.fillRect(206, 118, 82, 60);
-  ctx.strokeStyle = '#475569';
-  ctx.strokeRect(206, 118, 82, 60);
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = 'bold 10px sans-serif';
-  ctx.fillText('LINES', 247, 136);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 18px sans-serif';
-  ctx.fillText(s.lines, 247, 160);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(204, 114, 86, 60); ctx.strokeRect(204, 114, 86, 60);
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('LINES', 247, 132);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(s.lines, 247, 156);
+
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(204, 186, 86, 60); ctx.strokeRect(204, 186, 86, 60);
+  ctx.fillStyle = '#f87171'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('ATTACK SENT', 247, 204);
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(s.attacksSent + ' 💥', 247, 228);
+}
+
+// =====================================================================
+// GAME 3: 💣 BOMBERMAN ARENA 5P (13x11 GRID)
+// =====================================================================
+const BOMBER_SPAWNS = [
+  { r: 1, c: 1 }, { r: 9, c: 11 }, { r: 1, c: 11 }, { r: 9, c: 1 }, { r: 5, c: 6 }
+];
+
+function initBomber(seed) {
+  const rng = mulberry32(seed || 333);
+  const rows = 11, cols = 13;
+  // 0 = empty, 1 = steel wall, 2 = brick wall
+  const grid = Array.from({ length: rows }, () => Array(cols).fill(0));
+  const powerups = {};
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (r === 0 || r === rows - 1 || c === 0 || c === cols - 1 || (r % 2 === 0 && c % 2 === 0)) {
+        grid[r][c] = 1;
+      } else {
+        // Keep spawn safe zones clear
+        const nearSpawn = BOMBER_SPAWNS.some(sp => Math.abs(sp.r - r) + Math.abs(sp.c - c) <= 1);
+        if (!nearSpawn && rng() < 0.55) {
+          grid[r][c] = 2;
+          if (rng() < 0.25) {
+            const pTypes = ['bomb', 'fire', 'speed'];
+            powerups[`${r}_${c}`] = pTypes[Math.floor(rng() * pTypes.length)];
+          }
+        }
+      }
+    }
+  }
+
+  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId].slot : 0;
+  const sp = BOMBER_SPAWNS[mySlot];
+
+  // Monsters (in Solo or Co-op mode)
+  const teamMode = (currentRoomData && currentRoomData.teamMode) || 'solo';
+  const enemies = (teamMode === 'solo' || teamMode === 'coop') ? [
+    { id: 1, x: 11 * 22 + 11, y: 1 * 22 + 11, dir: 'down', alive: true },
+    { id: 2, x: 11 * 22 + 11, y: 9 * 22 + 11, dir: 'left', alive: true },
+    { id: 3, x: 1 * 22 + 11, y: 9 * 22 + 11, dir: 'right', alive: true },
+    { id: 4, x: 6 * 22 + 11, y: 5 * 22 + 11, dir: 'up', alive: true }
+  ] : [];
+
+  gameState = {
+    rows: rows, cols: cols, cell: 22, ox: 7, oy: 40,
+    grid: grid,
+    powerups: powerups,
+    px: sp.c * 22 + 11,
+    py: sp.r * 22 + 11,
+    speed: 78,
+    maxBombs: 1,
+    range: 2,
+    bombs: [],
+    flames: [],
+    enemies: enemies,
+    getSyncPayload: () => ({ x: Math.round(gameState.px), y: Math.round(gameState.py) }),
+    onRemoteTileDestroyed: (key) => {
+      const [rr, cc] = key.split('_').map(Number);
+      if (gameState.grid[rr]) gameState.grid[rr][cc] = 0;
+    },
+    onRemoteAction: (act) => {
+      if (act.type === 'bomb') {
+        gameState.bombs.push({ r: act.r, c: act.c, timer: 2.1, range: act.range || 2, ownerId: act.ownerId, team: act.team });
+      }
+    },
+    syncEnemies: (arr) => { if (Array.isArray(arr)) gameState.enemies = arr; }
+  };
+  updateArcadeHud(0, '💣 ระเบิด', '1 / 🔥2');
+}
+
+function bomberDropBomb() {
+  const s = gameState;
+  const myBombs = s.bombs.filter(b => b.ownerId === arcadeClientId).length;
+  if (myBombs >= s.maxBombs) return;
+
+  const r = Math.floor(s.py / s.cell);
+  const c = Math.floor(s.px / s.cell);
+  if (s.bombs.some(b => b.r === r && b.c === c)) return;
+
+  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId].team : 'red';
+  s.bombs.push({ r: r, c: c, timer: 2.2, range: s.range, ownerId: arcadeClientId, team: myTeam });
+  playRetroSound('jump');
+  pushRoomAction({ type: 'bomb', r: r, c: c, range: s.range, team: myTeam });
+}
+
+function canBomberStand(x, y, s) {
+  const pad = 7;
+  const corners = [[x - pad, y - pad], [x + pad, y - pad], [x - pad, y + pad], [x + pad, y + pad]];
+  for (let [cx, cy] of corners) {
+    const r = Math.floor(cy / s.cell), c = Math.floor(cx / s.cell);
+    if (r < 0 || r >= s.rows || c < 0 || c >= s.cols) return false;
+    if (s.grid[r][c] !== 0) return false;
+  }
+  return true;
+}
+
+function updateBomber(dt) {
+  const s = gameState;
+  let dx = 0, dy = 0;
+  if (arcadeInputState.left) dx = -1;
+  else if (arcadeInputState.right) dx = 1;
+  else if (arcadeInputState.up) dy = -1;
+  else if (arcadeInputState.down) dy = 1;
+
+  if (dx !== 0) {
+    const nx = s.px + dx * s.speed * dt;
+    if (canBomberStand(nx, s.py, s)) s.px = nx;
+    else {
+      // Corner nudge assist
+      const centerRowY = (Math.floor(s.py / s.cell)) * s.cell + 11;
+      if (Math.abs(s.py - centerRowY) <= 9) s.py += Math.sign(centerRowY - s.py) * s.speed * dt;
+    }
+  }
+  if (dy !== 0) {
+    const ny = s.py + dy * s.speed * dt;
+    if (canBomberStand(s.px, ny, s)) s.py = ny;
+    else {
+      const centerColX = (Math.floor(s.px / s.cell)) * s.cell + 11;
+      if (Math.abs(s.px - centerColX) <= 9) s.px += Math.sign(centerColX - s.px) * s.speed * dt;
+    }
+  }
+
+  // Pick up powerups
+  const pr = Math.floor(s.py / s.cell), pc = Math.floor(s.px / s.cell);
+  const pKey = `${pr}_${pc}`;
+  if (s.powerups[pKey] && s.grid[pr][pc] === 0) {
+    const pType = s.powerups[pKey];
+    delete s.powerups[pKey];
+    if (pType === 'bomb') s.maxBombs = Math.min(4, s.maxBombs + 1);
+    else if (pType === 'fire') s.range = Math.min(5, s.range + 1);
+    else if (pType === 'speed') s.speed = Math.min(115, s.speed + 14);
+    arcadeScore += 50;
+    playRetroSound('coin');
+    updateArcadeHud(arcadeScore, '💣 ระเบิด', `${s.maxBombs} / 🔥${s.range}`);
+  }
+
+  // Bombs countdown & explode
+  for (let i = s.bombs.length - 1; i >= 0; i--) {
+    const b = s.bombs[i];
+    b.timer -= dt;
+    if (b.timer <= 0) {
+      s.bombs.splice(i, 1);
+      detonateBomb(b, s);
+    }
+  }
+
+  // Flames check
+  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId].team : 'red';
+  const teamMode = (currentRoomData && currentRoomData.teamMode) || 'solo';
+
+  for (let i = s.flames.length - 1; i >= 0; i--) {
+    const fl = s.flames[i];
+    fl.timer -= dt;
+    if (fl.r === pr && fl.c === pc) {
+      const friendlySafe = (teamMode === 'coop' && fl.ownerId !== arcadeClientId) ||
+        (teamMode === '2team' && fl.team === myTeam && fl.ownerId !== arcadeClientId);
+      if (!friendlySafe) {
+        triggerArcadeGameOver('💥 โดนแรงระเบิด!');
+        return;
+      }
+    }
+    // Check monster kill
+    for (let en of s.enemies) {
+      if (!en.alive) continue;
+      if (Math.floor(en.y / s.cell) === fl.r && Math.floor(en.x / s.cell) === fl.c) {
+        en.alive = false;
+        arcadeScore += 100;
+        playRetroSound('coin');
+        updateArcadeHud(arcadeScore);
+      }
+    }
+    if (fl.timer <= 0) s.flames.splice(i, 1);
+  }
+
+  // Move Enemies (Host simulates in Coop/Solo)
+  if (isRoomHost() && s.enemies.length > 0) {
+    let aliveEn = 0;
+    for (let en of s.enemies) {
+      if (!en.alive) continue;
+      aliveEn++;
+      const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+      const [ex, ey] = dirs[en.dir];
+      const nx = en.x + ex * 46 * dt, ny = en.y + ey * 46 * dt;
+      if (canBomberStand(nx, ny, s)) { en.x = nx; en.y = ny; }
+      else {
+        const opts = ['up', 'down', 'left', 'right'];
+        en.dir = opts[Math.floor(Math.random() * 4)];
+      }
+    }
+    if (aliveEn === 0) {
+      arcadeScore += 300;
+      triggerArcadeResult(true, '🎉 กำจัดมอนสเตอร์ครบหมดแล้ว!');
+      return;
+    }
+    if (isMultiplayerActive() && Math.random() < 0.25) {
+      arcadeDb.ref(`arcade/rooms/${currentRoomCode}/enemies`).set(s.enemies).catch(() => {});
+    }
+  }
+
+  // Touch monster = die
+  for (let en of s.enemies) {
+    if (en.alive && Math.hypot(en.x - s.px, en.y - s.py) < 15) {
+      triggerArcadeGameOver('👻 โดนมอนสเตอร์จับได้!');
+      return;
+    }
+  }
+}
+
+function detonateBomb(b, s) {
+  playRetroSound('boom');
+  const addFlame = (rr, cc) => s.flames.push({ r: rr, c: cc, timer: 0.45, ownerId: b.ownerId, team: b.team });
+  addFlame(b.r, b.c);
+
+  const dirs = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+  for (let [dr, dc] of dirs) {
+    for (let step = 1; step <= b.range; step++) {
+      const rr = b.r + dr * step, cc = b.c + dc * step;
+      if (rr < 0 || rr >= s.rows || cc < 0 || cc >= s.cols) break;
+      if (s.grid[rr][cc] === 1) break;
+      addFlame(rr, cc);
+      if (s.grid[rr][cc] === 2) {
+        s.grid[rr][cc] = 0;
+        if (b.ownerId === arcadeClientId) {
+          arcadeScore += 20;
+          updateArcadeHud(arcadeScore);
+          pushDestroyedTile(rr, cc, s.powerups[`${rr}_${cc}`]);
+        }
+        break;
+      }
+      // Chain detonate
+      const hitIdx = s.bombs.findIndex(ob => ob.r === rr && ob.c === cc);
+      if (hitIdx !== -1) s.bombs[hitIdx].timer = 0.01;
+    }
+  }
+}
+
+function drawBomber(ctx) {
+  ctx.fillStyle = '#064e3b'; ctx.fillRect(0, 0, 300, 320);
+  const s = gameState;
+  const { ox, oy, cell } = s;
+
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('BOMBERMAN ARENA', 150, 22);
+
+  for (let r = 0; r < s.rows; r++) {
+    for (let c = 0; c < s.cols; c++) {
+      const x = ox + c * cell, y = oy + r * cell;
+      if (s.grid[r][c] === 1) {
+        ctx.fillStyle = '#64748b'; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+      } else if (s.grid[r][c] === 2) {
+        ctx.fillStyle = '#b45309'; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(x + 2, y + 10, cell - 4, 2);
+      } else if (s.powerups[`${r}_${c}`]) {
+        const icon = s.powerups[`${r}_${c}`] === 'bomb' ? '💣' : (s.powerups[`${r}_${c}`] === 'fire' ? '🔥' : '⚡');
+        ctx.font = '14px sans-serif'; ctx.textBaseline = 'middle';
+        ctx.fillText(icon, x + cell / 2, y + cell / 2 + 1);
+      }
+    }
+  }
+
+  ctx.textBaseline = 'middle';
+  s.bombs.forEach(b => {
+    ctx.font = '16px sans-serif';
+    ctx.fillText('💣', ox + b.c * cell + cell / 2, oy + b.r * cell + cell / 2 + 1);
+  });
+  s.flames.forEach(fl => {
+    ctx.fillStyle = 'rgba(249, 115, 22, 0.85)';
+    ctx.fillRect(ox + fl.c * cell + 2, oy + fl.r * cell + 2, cell - 4, cell - 4);
+  });
+  s.enemies.forEach(en => {
+    if (!en.alive) return;
+    ctx.font = '16px sans-serif';
+    ctx.fillText('👻', ox + en.x, oy + en.y + 1);
+  });
+
+  // Remote Players
+  if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
+    Object.values(currentRoomData.players).forEach(p => {
+      if (p.id === arcadeClientId || p.alive === false) return;
+      ctx.fillStyle = PLAYER_COLORS[p.slot];
+      ctx.beginPath(); ctx.arc(ox + (p.x || 33), oy + (p.y || 33), 8, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  // My Bomber
+  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId].slot : 0;
+  ctx.fillStyle = PLAYER_COLORS[mySlot];
+  ctx.beginPath(); ctx.arc(ox + s.px, oy + s.py, 8.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+// =====================================================================
+// GAME 4: 🛡️ TANK 1990 / BATTLE CITY 5P (13x13 GRID)
+// =====================================================================
+const TANK_SPAWNS = [
+  { r: 12, c: 4, dir: 'up' }, { r: 12, c: 8, dir: 'up' },
+  { r: 0, c: 4, dir: 'down' }, { r: 0, c: 8, dir: 'down' },
+  { r: 6, c: 0, dir: 'right' }
+];
+
+function initTank(seed) {
+  const rng = mulberry32(seed || 555);
+  const rows = 13, cols = 13;
+  // 0 empty, 1 brick, 2 steel, 3 water, 4 bush, 5 eagle-bottom, 6 eagle-top
+  const grid = Array.from({ length: rows }, () => Array(cols).fill(0));
+  for (let r = 1; r < rows - 1; r++) {
+    for (let c = 1; c < cols - 1; c++) {
+      if (r === 6 && c === 6) { grid[r][c] = 2; continue; }
+      const v = rng();
+      if (v < 0.36) grid[r][c] = 1;
+      else if (v < 0.44) grid[r][c] = 2;
+      else if (v < 0.49 && r > 3 && r < 9) grid[r][c] = 4;
+    }
+  }
+
+  const teamMode = (currentRoomData && currentRoomData.teamMode) || 'solo';
+  // Bottom Eagle
+  grid[12][6] = 5;
+  grid[11][5] = 1; grid[11][6] = 1; grid[11][7] = 1;
+  grid[12][5] = 1; grid[12][7] = 1;
+
+  // Top Eagle (only in 2-team mode)
+  if (teamMode === '2team') {
+    grid[0][6] = 6;
+    grid[1][5] = 1; grid[1][6] = 1; grid[1][7] = 1;
+    grid[0][5] = 1; grid[0][7] = 1;
+  }
+
+  const myPlayer = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId] : { slot: 0, team: 'red' };
+  let sp = TANK_SPAWNS[myPlayer.slot];
+  if (teamMode === '2team') {
+    sp = myPlayer.team === 'blue' ? TANK_SPAWNS[0] : TANK_SPAWNS[2]; // Red top, Blue bottom
+  } else {
+    sp = { r: 12, c: Math.min(11, 2 + myPlayer.slot * 2), dir: 'up' };
+  }
+  grid[sp.r][sp.c] = 0;
+
+  // Enemy AI tanks for Solo / Co-op
+  const aiTanks = (teamMode === 'solo' || teamMode === 'coop') ? [
+    { id: 1, x: 11, y: 11, dir: 'down', fireT: 1.5, alive: true },
+    { id: 2, x: 6 * 22 + 11, y: 11, dir: 'down', fireT: 1.2, alive: true },
+    { id: 3, x: 12 * 22 + 11, y: 11, dir: 'down', fireT: 1.8, alive: true },
+    { id: 4, x: 3 * 22 + 11, y: 4 * 22 + 11, dir: 'right', fireT: 2.0, alive: true }
+  ] : [];
+
+  gameState = {
+    rows: rows, cols: cols, cell: 22, ox: 7, oy: 18,
+    grid: grid,
+    px: sp.c * 22 + 11,
+    py: sp.r * 22 + 11,
+    dir: sp.dir,
+    lives: 3,
+    powerLevel: 1,
+    bullets: [],
+    aiTanks: aiTanks,
+    fireCooldown: 0,
+    starItem: { r: 6, c: 2, active: true },
+    getSyncPayload: () => ({ x: Math.round(gameState.px), y: Math.round(gameState.py), dir: gameState.dir }),
+    onRemoteTileDestroyed: (key) => {
+      const [rr, cc] = key.split('_').map(Number);
+      if (gameState.grid[rr]) gameState.grid[rr][cc] = 0;
+    },
+    onRemoteAction: (act) => {
+      if (act.type === 'bullet') {
+        gameState.bullets.push({ x: act.x, y: act.y, dir: act.dir, ownerId: act.ownerId, team: act.team, isEnemy: false });
+      } else if (act.type === 'starTaken') {
+        gameState.starItem.active = false;
+      }
+    },
+    syncEnemies: (arr) => { if (Array.isArray(arr)) gameState.aiTanks = arr; }
+  };
+  updateArcadeHud(0, '❤️ เกราะ', 3);
+}
+
+function tankFireBullet() {
+  const s = gameState;
+  if (s.fireCooldown > 0) return;
+  s.fireCooldown = s.powerLevel > 1 ? 0.22 : 0.42;
+  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId].team : 'red';
+  s.bullets.push({ x: s.px, y: s.py, dir: s.dir, ownerId: arcadeClientId, team: myTeam, isEnemy: false });
+  playRetroSound('shoot');
+  pushRoomAction({ type: 'bullet', x: s.px, y: s.py, dir: s.dir, team: myTeam });
+}
+
+function canTankStand(x, y, s) {
+  const pad = 8;
+  const corners = [[x - pad, y - pad], [x + pad, y - pad], [x - pad, y + pad], [x + pad, y + pad]];
+  for (let [cx, cy] of corners) {
+    const r = Math.floor(cy / s.cell), c = Math.floor(cx / s.cell);
+    if (r < 0 || r >= s.rows || c < 0 || c >= s.cols) return false;
+    const t = s.grid[r][c];
+    if (t === 1 || t === 2 || t === 3 || t === 5 || t === 6) return false;
+  }
+  return true;
+}
+
+function updateTank(dt) {
+  const s = gameState;
+  if (s.fireCooldown > 0) s.fireCooldown -= dt;
+
+  const spd = 76;
+  let moved = false;
+  if (arcadeInputState.left) { s.dir = 'left'; const nx = s.px - spd * dt; if (canTankStand(nx, s.py, s)) s.px = nx; moved = true; }
+  else if (arcadeInputState.right) { s.dir = 'right'; const nx = s.px + spd * dt; if (canTankStand(nx, s.py, s)) s.px = nx; moved = true; }
+  else if (arcadeInputState.up) { s.dir = 'up'; const ny = s.py - spd * dt; if (canTankStand(s.px, ny, s)) s.py = ny; moved = true; }
+  else if (arcadeInputState.down) { s.dir = 'down'; const ny = s.py + spd * dt; if (canTankStand(s.px, ny, s)) s.py = ny; moved = true; }
+
+  // Star Power-up
+  if (s.starItem.active) {
+    const sr = Math.floor(s.py / s.cell), sc = Math.floor(s.px / s.cell);
+    if (sr === s.starItem.r && sc === s.starItem.c) {
+      s.starItem.active = false;
+      s.powerLevel = 2;
+      arcadeScore += 100;
+      playRetroSound('coin');
+      pushRoomAction({ type: 'starTaken' });
+      updateArcadeHud(arcadeScore);
+    }
+  }
+
+  const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  const myTeam = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId].team : 'red';
+  const teamMode = (currentRoomData && currentRoomData.teamMode) || 'solo';
+
+  // Move Bullets
+  for (let i = s.bullets.length - 1; i >= 0; i--) {
+    const b = s.bullets[i];
+    const [bx, by] = dirs[b.dir];
+    b.x += bx * 210 * dt;
+    b.y += by * 210 * dt;
+
+    const br = Math.floor(b.y / s.cell), bc = Math.floor(b.x / s.cell);
+    if (br < 0 || br >= s.rows || bc < 0 || bc >= s.cols) { s.bullets.splice(i, 1); continue; }
+
+    const tile = s.grid[br][bc];
+    if (tile === 1) {
+      s.grid[br][bc] = 0;
+      s.bullets.splice(i, 1);
+      playRetroSound('brick');
+      if (b.ownerId === arcadeClientId) { arcadeScore += 10; updateArcadeHud(arcadeScore); pushDestroyedTile(br, bc); }
+      continue;
+    } else if (tile === 2) {
+      s.bullets.splice(i, 1);
+      playRetroSound('hit');
+      continue;
+    } else if (tile === 5 || tile === 6) {
+      s.grid[br][bc] = 0;
+      s.bullets.splice(i, 1);
+      playRetroSound('boom');
+      if (tile === 5 && (teamMode === 'solo' || teamMode === 'coop' || myTeam === 'blue')) {
+        triggerArcadeGameOver('🦅 ฐานนกอินทรีถูกทำลาย!');
+        return;
+      } else if (tile === 6 && myTeam === 'red') {
+        triggerArcadeGameOver('🦅 ฐานทีมแดงถูกทำลาย!');
+        return;
+      } else if ((tile === 5 && myTeam === 'red') || (tile === 6 && myTeam === 'blue')) {
+        arcadeScore += 500;
+        triggerArcadeResult(true, '🦅 ถล่มฐานศัตรูสำเร็จ!');
+        return;
+      }
+      continue;
+    }
+
+    // Bullet hit AI Tank
+    let hitTank = false;
+    if (!b.isEnemy) {
+      for (let ai of s.aiTanks) {
+        if (ai.alive && Math.hypot(ai.x - b.x, ai.y - b.y) < 13) {
+          ai.alive = false;
+          hitTank = true;
+          playRetroSound('boom');
+          if (b.ownerId === arcadeClientId) { arcadeScore += 100; updateArcadeHud(arcadeScore); }
+          break;
+        }
+      }
+    }
+    if (hitTank) { s.bullets.splice(i, 1); continue; }
+
+    // Bullet hit Player
+    if (b.ownerId !== arcadeClientId && Math.hypot(s.px - b.x, s.py - b.y) < 12) {
+      const friendly = (teamMode === 'coop' && !b.isEnemy) || (teamMode === '2team' && b.team === myTeam);
+      s.bullets.splice(i, 1);
+      if (!friendly) {
+        s.lives--;
+        playRetroSound('hit');
+        updateArcadeHud(arcadeScore, '❤️ เกราะ', s.lives);
+        if (s.lives <= 0) { triggerArcadeGameOver('🛡️ รถถังถูกทำลาย!'); return; }
+      }
+    }
+  }
+
+  // AI Tanks (Host drives)
+  if (isRoomHost() && s.aiTanks.length > 0) {
+    let aliveAI = 0;
+    for (let ai of s.aiTanks) {
+      if (!ai.alive) continue;
+      aliveAI++;
+      const [ax, ay] = dirs[ai.dir];
+      const nx = ai.x + ax * 48 * dt, ny = ai.y + ay * 48 * dt;
+      if (canTankStand(nx, ny, s)) { ai.x = nx; ai.y = ny; }
+      else {
+        const opts = ['up', 'down', 'left', 'right'];
+        ai.dir = opts[Math.floor(Math.random() * 4)];
+      }
+      ai.fireT -= dt;
+      if (ai.fireT <= 0) {
+        ai.fireT = 1.6 + Math.random();
+        s.bullets.push({ x: ai.x, y: ai.y, dir: ai.dir, ownerId: 'ai', isEnemy: true });
+      }
+    }
+    if (aliveAI === 0) {
+      arcadeScore += 300;
+      triggerArcadeResult(true, '🛡️ ทำลายรถถังศัตรูครบทุกคัน!');
+      return;
+    }
+    if (isMultiplayerActive() && Math.random() < 0.25) {
+      arcadeDb.ref(`arcade/rooms/${currentRoomCode}/enemies`).set(s.aiTanks).catch(() => {});
+    }
+  }
+}
+
+function drawTankSprite(ctx, x, y, dir, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  const rot = dir === 'right' ? Math.PI / 2 : (dir === 'down' ? Math.PI : (dir === 'left' ? -Math.PI / 2 : 0));
+  ctx.rotate(rot);
+  ctx.fillStyle = color;
+  ctx.fillRect(-8, -8, 16, 16);
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(-10, -8, 3, 16); ctx.fillRect(7, -8, 3, 16);
+  ctx.fillStyle = '#fef08a';
+  ctx.fillRect(-2, -12, 4, 10);
+  ctx.restore();
+}
+
+function drawTank(ctx) {
+  ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 300, 320);
+  const s = gameState, { ox, oy, cell } = s;
+
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+  ctx.strokeRect(ox - 1, oy - 1, s.cols * cell + 2, s.rows * cell + 2);
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let r = 0; r < s.rows; r++) {
+    for (let c = 0; c < s.cols; c++) {
+      const t = s.grid[r][c], x = ox + c * cell, y = oy + r * cell;
+      if (t === 1) {
+        ctx.fillStyle = '#b45309'; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(x + 1, y + 10, cell - 2, 2);
+      } else if (t === 2) {
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(x + 2, y + 2, cell - 4, cell - 4);
+      } else if (t === 5 || t === 6) {
+        ctx.font = '18px sans-serif'; ctx.fillText('🦅', x + 11, y + 12);
+      }
+    }
+  }
+
+  if (s.starItem.active) {
+    ctx.font = '16px sans-serif';
+    ctx.fillText('⭐', ox + s.starItem.c * cell + 11, oy + s.starItem.r * cell + 11);
+  }
+
+  s.aiTanks.forEach(ai => { if (ai.alive) drawTankSprite(ctx, ox + ai.x, oy + ai.y, ai.dir, '#94a3b8'); });
+
+  if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
+    Object.values(currentRoomData.players).forEach(p => {
+      if (p.id === arcadeClientId || p.alive === false) return;
+      drawTankSprite(ctx, ox + (p.x || 55), oy + (p.y || 250), p.dir || 'up', PLAYER_COLORS[p.slot]);
+    });
+  }
+
+  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId].slot : 0;
+  drawTankSprite(ctx, ox + s.px, oy + s.py, s.dir, PLAYER_COLORS[mySlot]);
+
+  // Bush canopy drawn on top
+  for (let r = 0; r < s.rows; r++) {
+    for (let c = 0; c < s.cols; c++) {
+      if (s.grid[r][c] === 4) {
+        ctx.fillStyle = 'rgba(22, 163, 74, 0.85)';
+        ctx.fillRect(ox + c * cell + 1, oy + r * cell + 1, cell - 2, cell - 2);
+      }
+    }
+  }
+
+  // Bullets
+  ctx.fillStyle = '#fef08a';
+  s.bullets.forEach(b => {
+    ctx.beginPath(); ctx.arc(ox + b.x, oy + b.y, 3, 0, Math.PI * 2); ctx.fill();
+  });
+}
+
+// =====================================================================
+// GAME 5: 🟡 PAC-ARENA 5P (15x15 NEON MAZE + POWER PELLETS)
+// =====================================================================
+const PAC_MAZE_TEMPLATE = [
+  "###############",
+  "#P.....#.....P#",
+  "#.###..#..###.#",
+  "#.............#",
+  "#.#.###.###.#.#",
+  "#.#....C....#.#",
+  "#...##...##...#",
+  "###.#.....#.###",
+  "#...##...##...#",
+  "#.#.........#.#",
+  "#.#.###.###.#.#",
+  "#......F......#",
+  "#.###..#..###.#",
+  "#P.....#.....P#",
+  "###############"
+];
+
+function initPacman(seed) {
+  const rows = 15, cols = 15;
+  const grid = PAC_MAZE_TEMPLATE.map(r => r.split(''));
+  let totalDots = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (grid[r][c] === '.' || grid[r][c] === 'P' || grid[r][c] === 'F') totalDots++;
+    }
+  }
+
+  const spawns = [{ r: 7, c: 7 }, { r: 3, c: 1 }, { r: 3, c: 13 }, { r: 11, c: 1 }, { r: 11, c: 13 }];
+  const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+    ? currentRoomData.players[arcadeClientId].slot : 0;
+  const sp = spawns[mySlot];
+
+  const ghosts = [
+    { id: 1, x: 7 * 19 + 9.5, y: 5 * 19 + 9.5, dir: 'left', color: '#ef4444' },
+    { id: 2, x: 6 * 19 + 9.5, y: 7 * 19 + 9.5, dir: 'right', color: '#f472b6' },
+    { id: 3, x: 8 * 19 + 9.5, y: 7 * 19 + 9.5, dir: 'up', color: '#38bdf8' }
+  ];
+
+  gameState = {
+    rows: rows, cols: cols, cell: 19, ox: 7, oy: 22,
+    grid: grid,
+    dotsRemaining: totalDots,
+    px: sp.c * 19 + 9.5,
+    py: sp.r * 19 + 9.5,
+    dir: 'right',
+    queuedDir: 'right',
+    powerTimer: 0,
+    lives: 3,
+    invuln: 0,
+    mouthAnim: 0,
+    ghosts: ghosts,
+    getSyncPayload: () => ({ x: Math.round(gameState.px), y: Math.round(gameState.py), dir: gameState.dir, power: gameState.powerTimer > 0 }),
+    onRemoteTileDestroyed: (key) => {
+      const [rr, cc] = key.split('_').map(Number);
+      if (gameState.grid[rr] && gameState.grid[rr][cc] !== '#') {
+        if (gameState.grid[rr][cc] !== ' ') {
+          gameState.grid[rr][cc] = ' ';
+          gameState.dotsRemaining = Math.max(0, gameState.dotsRemaining - 1);
+        }
+      }
+    },
+    syncEnemies: (arr) => { if (Array.isArray(arr)) gameState.ghosts = arr; }
+  };
+  updateArcadeHud(0, '❤️ ชีวิต', 3);
+}
+
+function pacCanMove(r, c, s) {
+  if (r < 0 || r >= s.rows || c < 0 || c >= s.cols) return false;
+  return s.grid[r][c] !== '#';
+}
+
+function updatePacman(dt) {
+  const s = gameState;
+  s.mouthAnim += dt * 10;
+  if (s.powerTimer > 0) s.powerTimer -= dt;
+  if (s.invuln > 0) s.invuln -= dt;
+
+  const spd = arcadeInputState.a ? 105 : 85;
+  const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+
+  const curR = Math.floor(s.py / s.cell), curC = Math.floor(s.px / s.cell);
+  const centerX = curC * s.cell + s.cell / 2, centerY = curR * s.cell + s.cell / 2;
+
+  // Try turning at tile center
+  if (s.queuedDir !== s.dir && Math.abs(s.px - centerX) < 3.5 && Math.abs(s.py - centerY) < 3.5) {
+    const [qdx, qdy] = dirs[s.queuedDir];
+    if (pacCanMove(curR + qdy, curC + qdx, s)) {
+      s.dir = s.queuedDir;
+      s.px = centerX; s.py = centerY;
+    }
+  }
+
+  const [dx, dy] = dirs[s.dir];
+  const nx = s.px + dx * spd * dt, ny = s.py + dy * spd * dt;
+  const nextR = Math.floor((ny + dy * 7) / s.cell), nextC = Math.floor((nx + dx * 7) / s.cell);
+  if (pacCanMove(nextR, nextC, s)) {
+    s.px = nx; s.py = ny;
+  } else {
+    s.px = centerX; s.py = centerY;
+  }
+
+  // Eat Dot / Power / Fruit
+  const cellVal = s.grid[curR][curC];
+  if (cellVal === '.' || cellVal === 'P' || cellVal === 'F') {
+    s.grid[curR][curC] = ' ';
+    s.dotsRemaining--;
+    if (cellVal === 'P') {
+      s.powerTimer = 7.0;
+      arcadeScore += 50;
+      playRetroSound('line');
+    } else if (cellVal === 'F') {
+      arcadeScore += 100;
+      playRetroSound('coin');
+    } else {
+      arcadeScore += 10;
+      playRetroSound('coin');
+    }
+    pushDestroyedTile(curR, curC);
+    updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+    if (s.dotsRemaining <= 0) {
+      arcadeScore += 300;
+      triggerArcadeResult(true, '🟡 กินเม็ดทองครบหมดเขาวงกต!');
+      return;
+    }
+  }
+
+  // Ghosts movement & eat/hit
+  if (isRoomHost()) {
+    for (let gh of s.ghosts) {
+      const [gx, gy] = dirs[gh.dir];
+      const gnx = gh.x + gx * 56 * dt, gny = gh.y + gy * 56 * dt;
+      const gr = Math.floor((gny + gy * 7) / s.cell), gc = Math.floor((gnx + gx * 7) / s.cell);
+      if (pacCanMove(gr, gc, s)) { gh.x = gnx; gh.y = gny; }
+      else {
+        const opts = ['up', 'down', 'left', 'right'];
+        gh.dir = opts[Math.floor(Math.random() * 4)];
+      }
+    }
+    if (isMultiplayerActive() && Math.random() < 0.25) {
+      arcadeDb.ref(`arcade/rooms/${currentRoomCode}/enemies`).set(s.ghosts).catch(() => {});
+    }
+  }
+
+  for (let gh of s.ghosts) {
+    if (Math.hypot(gh.x - s.px, gh.y - s.py) < 12) {
+      if (s.powerTimer > 0) {
+        arcadeScore += 100;
+        gh.x = 7 * 19 + 9.5; gh.y = 5 * 19 + 9.5;
+        playRetroSound('eat');
+        updateArcadeHud(arcadeScore);
+      } else if (s.invuln <= 0) {
+        s.lives--;
+        s.invuln = 1.6;
+        playRetroSound('hit');
+        updateArcadeHud(arcadeScore, '❤️ ชีวิต', s.lives);
+        if (s.lives <= 0) { triggerArcadeGameOver('👻 โดนผีเขาวงกตจับได้!'); return; }
+      }
+    }
+  }
+}
+
+function drawPacman(ctx) {
+  ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 300, 320);
+  const s = gameState, { ox, oy, cell } = s;
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let r = 0; r < s.rows; r++) {
+    for (let c = 0; c < s.cols; c++) {
+      const ch = s.grid[r][c], x = ox + c * cell, y = oy + r * cell;
+      if (ch === '#') {
+        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+      } else if (ch === '.') {
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, 2.3, 0, Math.PI * 2); ctx.fill();
+      } else if (ch === 'P') {
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, 5.5, 0, Math.PI * 2); ctx.fill();
+      } else if (ch === 'F') {
+        ctx.font = '13px sans-serif'; ctx.fillText('🍒', x + cell / 2, y + cell / 2 + 1);
+      }
+    }
+  }
+
+  // Ghosts
+  s.ghosts.forEach(gh => {
+    ctx.font = '15px sans-serif';
+    ctx.fillText(s.powerTimer > 0 ? '😱' : '👻', ox + gh.x, oy + gh.y + 1);
+  });
+
+  // Remote Pac-Men
+  if (isMultiplayerActive() && currentRoomData && currentRoomData.players) {
+    Object.values(currentRoomData.players).forEach(p => {
+      if (p.id === arcadeClientId || p.alive === false) return;
+      ctx.fillStyle = PLAYER_COLORS[p.slot];
+      ctx.beginPath(); ctx.arc(ox + (p.x || 140), oy + (p.y || 140), 7.5, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  // Player Pac-Man
+  if (s.invuln <= 0 || Math.floor(s.invuln * 12) % 2 === 0) {
+    const mySlot = (currentRoomData && currentRoomData.players && currentRoomData.players[arcadeClientId])
+      ? currentRoomData.players[arcadeClientId].slot : 0;
+    const mouth = 0.25 + Math.abs(Math.sin(s.mouthAnim)) * 0.35;
+    const rot = s.dir === 'right' ? 0 : (s.dir === 'down' ? Math.PI / 2 : (s.dir === 'left' ? Math.PI : -Math.PI / 2));
+    ctx.fillStyle = s.powerTimer > 0 ? '#38bdf8' : (mySlot === 0 ? '#facc15' : PLAYER_COLORS[mySlot]);
+    ctx.beginPath();
+    ctx.moveTo(ox + s.px, oy + s.py);
+    ctx.arc(ox + s.px, oy + s.py, 8, rot + mouth, rot + Math.PI * 2 - mouth);
+    ctx.closePath(); ctx.fill();
+  }
 }
 
 
