@@ -5017,6 +5017,14 @@
         <div id="arcadeControlHint" style="text-align:center; font-size:10.5px; color:#94a3b8; margin-top:7px; font-weight:600;">
           -
         </div>
+
+        <!-- Master Volume Slider Bar -->
+        <div id="arcadeVolumeBar" style="display:flex; align-items:center; justify-content:center; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:5px 10px; margin-top:7px;">
+          <button id="arcadeVolMuteToggle" onclick="toggleArcadeMute()" style="background:none; border:none; color:#fef08a; font-size:14px; cursor:pointer; padding:0; line-height:1;" title="เปิด/ปิดเสียง">🔊</button>
+          <span style="font-size:10.5px; font-weight:800; color:#cbd5e1; white-space:nowrap;">ระดับเสียง</span>
+          <input id="arcadeVolSlider" type="range" min="0" max="100" step="5" value="75" oninput="setArcadeVolume(this.value)" style="flex:1; accent-color:#facc15; height:5px; cursor:pointer;">
+          <span id="arcadeVolPct" style="font-size:11px; font-weight:900; color:#fef08a; min-width:34px; text-align:right;">75%</span>
+        </div>
       </div>
 
     </div>
@@ -9456,7 +9464,13 @@ try {
 }
 
 let arcadeAudioCtx = null;
+let arcadeMasterGain = null;
+let arcadeCompressor = null;
 let arcadeMuted = localStorage.getItem('hk_arcade_muted') === '1';
+let arcadeVolume = (() => {
+  const v = parseInt(localStorage.getItem('hk_arcade_vol') ?? '75', 10);
+  return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 75;
+})();
 let arcadeRafId = null;
 let arcadeLastTime = 0;
 let arcadeCurrentGame = null;
@@ -9650,6 +9664,10 @@ let arcadeBgmControl = null;
 let arcadeBgmActiveGame = null;
 let arcadeNoiseBuffer = null;
 
+function getArcadeMasterGainValue() {
+  return (arcadeVolume / 100) * 2.8;
+}
+
 function ensureArcadeAudioCtx() {
   try {
     if (!arcadeAudioCtx) {
@@ -9658,6 +9676,19 @@ function ensureArcadeAudioCtx() {
     }
     if (!arcadeAudioCtx) return null;
     if (arcadeAudioCtx.state === 'suspended') arcadeAudioCtx.resume();
+    if (!arcadeMasterGain) {
+      arcadeCompressor = arcadeAudioCtx.createDynamicsCompressor();
+      arcadeCompressor.threshold.value = -14;
+      arcadeCompressor.knee.value = 12;
+      arcadeCompressor.ratio.value = 4;
+      arcadeCompressor.attack.value = 0.003;
+      arcadeCompressor.release.value = 0.15;
+
+      arcadeMasterGain = arcadeAudioCtx.createGain();
+      arcadeMasterGain.gain.value = arcadeMuted ? 0 : getArcadeMasterGainValue();
+      arcadeMasterGain.connect(arcadeCompressor);
+      arcadeCompressor.connect(arcadeAudioCtx.destination);
+    }
     if (!arcadeNoiseBuffer) {
       const sr = arcadeAudioCtx.sampleRate;
       const buf = arcadeAudioCtx.createBuffer(1, sr * 2, sr);
@@ -9708,7 +9739,7 @@ function updateArcadeBGMPitch(mode, val) {
       arcadeBgmControl.master.gain.setTargetAtTime(moving ? 0.135 : 0.105, now, 0.07);
       if (arcadeBgmControl.rumbleGain) arcadeBgmControl.rumbleGain.gain.setTargetAtTime(moving ? 0.065 : 0.040, now, 0.07);
     } else if (mode === 'olympic' && arcadeBgmControl.gain) {
-      arcadeBgmControl.gain.gain.setTargetAtTime(val ? 0.068 : 0.045, now, 0.25);
+      arcadeBgmControl.gain.gain.setTargetAtTime(val ? 0.036 : 0.024, now, 0.25);
     }
   } catch (e) {}
 }
@@ -9718,6 +9749,7 @@ function startArcadeBGM(gameId) {
   if (arcadeMuted || !gameId) return;
   const ctx = ensureArcadeAudioCtx();
   if (!ctx) return;
+  const outBus = arcadeMasterGain || ctx.destination;
   arcadeBgmActiveGame = gameId;
 
   const playNote = (freq, type, dur, vol) => {
@@ -9730,7 +9762,7 @@ function startArcadeBGM(gameId) {
     g.gain.setValueAtTime(0.0001, now);
     g.gain.linearRampToValueAtTime(vol, now + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-    osc.connect(g); g.connect(ctx.destination);
+    osc.connect(g); g.connect(outBus);
     osc.start(now); osc.stop(now + dur + 0.02);
   };
 
@@ -9744,7 +9776,7 @@ function startArcadeBGM(gameId) {
     const g = ctx.createGain();
     g.gain.setValueAtTime(vol, now);
     g.gain.exponentialRampToValueAtTime(0.0008, now + 0.032);
-    src.connect(hp); hp.connect(g); g.connect(ctx.destination);
+    src.connect(hp); hp.connect(g); g.connect(outBus);
     src.start(now); src.stop(now + 0.035);
   };
 
@@ -9785,7 +9817,7 @@ function startArcadeBGM(gameId) {
     osc1.connect(filter);
     osc2.connect(filter);
     filter.connect(master);
-    master.connect(ctx.destination);
+    master.connect(outBus);
 
     osc1.start(); osc2.start(); lfo.start();
     arcadeBgmNodes.push(osc1, osc2, lfo, lfoGain, chugGain, filter, master);
@@ -9801,7 +9833,7 @@ function startArcadeBGM(gameId) {
       nBp.Q.value = 0.9;
       const nGain = ctx.createGain();
       nGain.gain.value = isTank ? 0.042 : 0.045;
-      nSrc.connect(nBp); nBp.connect(nGain); nGain.connect(ctx.destination);
+      nSrc.connect(nBp); nBp.connect(nGain); nGain.connect(outBus);
       nSrc.start();
       arcadeBgmNodes.push(nSrc, nBp, nGain);
       if (isTank) rumbleGain = nGain; else roadGain = nGain;
@@ -9840,8 +9872,8 @@ function startArcadeBGM(gameId) {
     arcadeBgmTimer = setInterval(() => {
       if (arcadeMuted || arcadeIsPaused || arcadeIsGameOver) return;
       const m = mel[idx % mel.length], b = bas[idx % bas.length];
-      if (m) playNote(m, 'triangle', 0.15, 0.023);
-      if (b) playNote(b, 'square', 0.11, 0.011);
+      if (m) playNote(m, 'triangle', 0.15, 0.016);
+      if (b) playNote(b, 'square', 0.11, 0.008);
       idx++;
     }, 175);
   } else if (gameId === 'olympic' && arcadeNoiseBuffer) {
@@ -9857,16 +9889,16 @@ function startArcadeBGM(gameId) {
     const lfo = ctx.createOscillator();
     const lfoGain = ctx.createGain();
     lfo.type = 'sine'; lfo.frequency.value = 0.42;
-    lfoGain.gain.value = 0.018;
+    lfoGain.gain.value = 0.009;
 
     const master = ctx.createGain();
-    master.gain.value = 0.045;
+    master.gain.value = 0.024;
     lfo.connect(lfoGain);
     lfoGain.connect(master.gain);
 
     src.connect(bp1); src.connect(bp2);
     bp1.connect(master); bp2.connect(master);
-    master.connect(ctx.destination);
+    master.connect(outBus);
 
     src.start(); lfo.start();
     arcadeBgmNodes.push(src, bp1, bp2, lfo, lfoGain, master);
@@ -9875,15 +9907,16 @@ function startArcadeBGM(gameId) {
 }
 
 window.playRetroSound = function (type, customFreq, customDur) {
-  if (arcadeMuted) return;
+  if (arcadeMuted || arcadeVolume <= 0) return;
   try {
     const ctx = ensureArcadeAudioCtx();
     if (!ctx) return;
+    const outBus = arcadeMasterGain || ctx.destination;
 
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(outBus);
 
     const now = ctx.currentTime;
     if (type === 'chime') {
@@ -9918,7 +9951,7 @@ window.playRetroSound = function (type, customFreq, customDur) {
       const snap = ctx.createOscillator(), sg = ctx.createGain();
       snap.type = 'square'; snap.frequency.setValueAtTime(540, now);
       sg.gain.setValueAtTime(0.035, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
-      snap.connect(sg); sg.connect(ctx.destination);
+      snap.connect(sg); sg.connect(outBus);
       snap.start(now); snap.stop(now + 0.035);
     } else if (type === 'step') {
       osc.type = 'triangle';
@@ -10007,9 +10040,43 @@ window.playRetroSound = function (type, customFreq, customDur) {
   } catch (e) {}
 };
 
+function setArcadeVolume(val) {
+  const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+  arcadeVolume = num;
+  localStorage.setItem('hk_arcade_vol', String(num));
+
+  const wasMuted = arcadeMuted;
+  arcadeMuted = (num === 0);
+  localStorage.setItem('hk_arcade_muted', arcadeMuted ? '1' : '0');
+
+  const ctx = ensureArcadeAudioCtx();
+  if (arcadeMasterGain && ctx) {
+    arcadeMasterGain.gain.setTargetAtTime(arcadeMuted ? 0 : getArcadeMasterGainValue(), ctx.currentTime, 0.03);
+  }
+  updateArcadeMuteUI();
+
+  if (arcadeMuted) {
+    stopArcadeBGM();
+  } else if (wasMuted) {
+    const playScr = document.getElementById('arcadePlayScreen');
+    const isPlaying = playScr && playScr.style.display === 'block' && !arcadeIsGameOver && !arcadeIsPaused && !arcadeWaitingStart;
+    if (isPlaying && (arcadeCurrentGame !== 'olympic' || (gameState && gameState.phase !== 'ready'))) {
+      startArcadeBGM(arcadeCurrentGame);
+    }
+  }
+}
+
 function toggleArcadeMute() {
   arcadeMuted = !arcadeMuted;
+  if (!arcadeMuted && arcadeVolume === 0) {
+    arcadeVolume = 75;
+    localStorage.setItem('hk_arcade_vol', '75');
+  }
   localStorage.setItem('hk_arcade_muted', arcadeMuted ? '1' : '0');
+  const ctx = ensureArcadeAudioCtx();
+  if (arcadeMasterGain && ctx) {
+    arcadeMasterGain.gain.setTargetAtTime(arcadeMuted ? 0 : getArcadeMasterGainValue(), ctx.currentTime, 0.03);
+  }
   updateArcadeMuteUI();
   if (arcadeMuted) {
     stopArcadeBGM();
@@ -10024,7 +10091,13 @@ function toggleArcadeMute() {
 
 function updateArcadeMuteUI() {
   const btn = document.getElementById('arcadeMuteBtn');
-  if (btn) btn.innerText = arcadeMuted ? '🔇 ปิด' : '🔊 เสียง';
+  if (btn) btn.innerText = arcadeMuted ? '🔇 ปิด' : `🔊 ${arcadeVolume}%`;
+  const mBtn = document.getElementById('arcadeVolMuteToggle');
+  if (mBtn) mBtn.innerText = arcadeMuted ? '🔇' : '🔊';
+  const slider = document.getElementById('arcadeVolSlider');
+  if (slider) slider.value = arcadeMuted ? 0 : arcadeVolume;
+  const pct = document.getElementById('arcadeVolPct');
+  if (pct) pct.innerText = arcadeMuted ? 'ปิด' : `${arcadeVolume}%`;
 }
 
 // =====================================================================
@@ -11000,7 +11073,7 @@ function restartArcadeGame() {
 }
 
 function arcadeTick(now) {
-  const dt = Math.min((now - arcadeLastTime) / 1000, 0.05);
+  const dt = Math.max(0, Math.min((now - arcadeLastTime) / 1000, 0.05));
   arcadeLastTime = now;
 
   if (!arcadeIsPaused && !arcadeIsGameOver && !arcadeWaitingStart) {
