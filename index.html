@@ -2,8 +2,15 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<title>HK Disneyland VIP Guide & DPA Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HK Trip 2027">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e1b4b'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E%F0%9F%8F%B0%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="temple-wongtaisin.jpg">
+<title>HK Trip 2027 • Family Guide</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -1693,34 +1700,25 @@
 <body>
 
   <!-- =====================================================================
-       1. HOME SCREEN DASHBOARD (MATCHING iOS SAFARI USER REFERENCE)
+       1. HOME SCREEN DASHBOARD (CLEAN MOBILE-FIRST PWA LAYOUT)
        ===================================================================== -->
-  <div id="homeScreen">
+  <div id="homeScreen" style="padding-bottom:24px;">
     
-    <!-- iOS Status Bar -->
-    <div class="ios-status-bar">
-      <span>11:45 PM</span>
-      <span style="font-size:10px; color:#64748b; font-weight:600;">HONG KONG 2027</span>
-      <span style="font-size:11px;">5G 🔋</span>
-    </div>
-
-    <!-- Safari Address Bar Header -->
-    <div class="ios-safari-bar">
-      <span>🔲</span>
-      <div class="safari-url-pill">
-        <span>🔒</span>
-        <span>hk-travel.app</span>
+    <!-- Live Trip Countdown Bar -->
+    <div style="max-width:540px; margin:10px auto 2px; padding:0 14px;">
+      <div id="tripCountdownBanner" style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color:#f8fafc; border-radius:14px; padding:9px 14px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 12px rgba(15,23,42,0.14);">
+        <div style="font-size:12px; font-weight:800; color:#fef08a;">🇭🇰 ทริปฮ่องกง 1–3 ม.ค. 2027</div>
+        <span id="tripCountdownBadge" style="font-size:11px; font-weight:900; background:#facc15; color:#0f172a; padding:2.5px 9px; border-radius:10px;">⏳ อีก ... วัน</span>
       </div>
-      <span>🔄</span>
     </div>
 
     <!-- Dashboard Title Banner -->
-    <div class="home-hero-title">
+    <div class="home-hero-title" style="padding-top:10px;">
       <h1>Your Travel Dashboard</h1>
-      <p>B P International Hotel • ทริปฮ่องกง 1–3 ม.ค. 2027 (5 ท่าน)</p>
+      <p>B P International Hotel • 5 ท่าน</p>
     </div>
 
-    <!-- 6 Main Feature Cards (2 Columns) -->
+    <!-- 7 Main Feature Cards -->
     <div class="dashboard-grid">
       
       <!-- Card 1: Disneyland Guide (Featured Top Hero Card - Span 2) -->
@@ -1732,7 +1730,7 @@
               <div class="card-title" style="font-size:0.95rem; color:#854d0e; margin:0;">Disneyland Guide</div>
               <span style="font-size:10px; font-weight:700; background:#fef08a; color:#854d0e; padding:2px 8px; border-radius:10px;">VIP & DPA</span>
             </div>
-            <div class="card-desc" style="margin-top:2px;">แผนที่พาร์ค GPS • บัตรลัดคิว DPA 8 สิทธิ์ • ไทม์ไลน์ 14 จุด</div>
+            <div class="card-desc" style="margin-top:2px;">แผนที่พาร์ค GPS • บัตรลัดคิว DPA • ไทม์ไลน์ 14 จุด</div>
           </div>
           <span style="color:#ca8a04; font-size:1.1rem; font-weight:800;">➔</span>
         </div>
@@ -1741,49 +1739,49 @@
       <!-- Sub Card 1: วัดดัง & มูเตลู (Span 1) -->
       <div class="dashboard-card" onclick="openTempleModal()" style="border-color:#fed7aa; background:linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);">
         <div class="card-icon">🛕🧧</div>
-        <div class="card-title" style="color:#c2410c;">วัดดัง & ไหว้พระมูเตลู</div>
-        <div class="card-desc">8 วัดดังขอพร • ฮองฮำ แชกงหมิว หวังต้าเซียน เจ้าแม่กวนอิม</div>
-        <div class="card-action-link" style="color:#ea580c;">[รูปจริง & แผนที่ Maps ➔]</div>
+        <div class="card-title" style="color:#c2410c;">วัดดัง & มูเตลู</div>
+        <div class="card-desc">8 วัดดังขอพร • ฮองฮำ แชกงหมิว หวังต้าเซียน</div>
+        <div class="card-action-link" style="color:#ea580c;">[รูป & แผนที่ Maps ➔]</div>
       </div>
 
       <!-- Sub Card 2: Transit Routes (Span 1) -->
       <div class="dashboard-card" onclick="openTransitModal()">
         <div class="card-icon">🚇🚕</div>
         <div class="card-title">Transit Routes</div>
-        <div class="card-desc">✈️ สนามบิน ➔ รร. B P (Day 1) • Disney • นองปิง ➔ สนามบิน (Day 3)</div>
-        <div class="card-action-link">[เปิด 5 เส้นทาง ➔]</div>
+        <div class="card-desc">5 เส้นทางหลัก • สนามบิน B P Disney นองปิง</div>
+        <div class="card-action-link">[เปิดแผนที่ 5 เส้นทาง ➔]</div>
       </div>
 
       <!-- Sub Card 3: Current Weather (Span 1) -->
       <div class="dashboard-card" onclick="openWeatherModal()">
         <div class="card-icon">⛅🧣</div>
         <div class="card-title">Current Weather</div>
-        <div class="card-desc">อากาศสด 6 พิกัด (รวมสนามบิน) + พยากรณ์ 14 วัน & ไกด์แต่งกาย</div>
-        <div class="card-action-link">[เช็กอากาศ & แนวโน้ม ➔]</div>
+        <div class="card-desc">อากาศสด 6 พิกัด + พยากรณ์ 14 วัน</div>
+        <div class="card-action-link">[เช็กอากาศ ➔]</div>
       </div>
 
       <!-- Sub Card 4: Convert Currency (Span 1) -->
       <div class="dashboard-card" onclick="openCurrencyModal()">
         <div class="card-icon">💱💵</div>
-        <div class="card-title">Convert Currency</div>
-        <div class="card-desc">เรตสดอัปเดตวันนี้ + กราฟย้อนหลัง 1-12M & เครื่องคิดเลข</div>
-        <div class="card-action-link">[เครื่องคิดเลขด่วน ➔]</div>
+        <div class="card-title">เงินตรา & บันทึกบิล</div>
+        <div class="card-desc">เรตสด HKD/THB • ถ่ายบิล & สรุปยอด</div>
+        <div class="card-action-link">[คิดเลข & จดบิล ➔]</div>
       </div>
 
-      <!-- Sub Card 5: Octopus & วิธีชำระเงิน (Span 1 - NEW CARD!) -->
+      <!-- Sub Card 5: Octopus & วิธีชำระเงิน (Span 1) -->
       <div class="dashboard-card" onclick="openPaymentModal()" style="border-color:#bae6fd; background:linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);">
         <div class="card-icon">💳📱</div>
-        <div class="card-title" style="color:#0284c7;">Octopus & วิธีชำระเงิน</div>
-        <div class="card-desc">ซื้อบัตรที่สนามบิน • Apple Wallet • แตะบัตรเครดิต MTR • TrueMoney</div>
-        <div class="card-action-link" style="color:#0284c7;">[คู่มือชำระเงิน ➔]</div>
+        <div class="card-title" style="color:#0284c7;">Octopus & ชำระเงิน</div>
+        <div class="card-desc">Octopus • บัตรแตะ MTR • ป้ายจีนจ่ายเงิน</div>
+        <div class="card-action-link" style="color:#0284c7;">[วิธีใช้ & ป้ายจีน ➔]</div>
       </div>
 
-      <!-- Sub Card 6: ฉุกเฉิน & ป้ายจีนแท็กซี่ (Span 1) -->
+      <!-- Sub Card 6: ฉุกเฉิน & ป้ายสื่อสาร (Span 1) -->
       <div class="dashboard-card" onclick="openEmergencyModal()" style="border-color:#fecaca; background:linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);">
-        <div class="card-icon">🚨📞</div>
-        <div class="card-title" style="color:#b91c1c;">ฉุกเฉิน & ป้ายจีนแท็กซี่</div>
-        <div class="card-desc">ตำรวจ/กู้ภัย 999 • นามบัตรจีน รร. B P • กฎแท็กซี่ 5 ที่นั่ง</div>
-        <div class="card-action-link" style="color:#dc2626;">[เบอร์โทร & ป้ายจีน ➔]</div>
+        <div class="card-icon">🚨🗣️</div>
+        <div class="card-title" style="color:#b91c1c;">ฉุกเฉิน & ป้ายสื่อสาร</div>
+        <div class="card-desc">โทร 999 • ป้ายแท็กซี่ • สั่งอาหาร & ช้อปปิ้ง</div>
+        <div class="card-action-link" style="color:#dc2626;">[ป้ายจีน & เบอร์ด่วน ➔]</div>
       </div>
 
     </div>
@@ -1801,15 +1799,6 @@
         </div>
         <span style="font-size:11px; font-weight:900; background:#facc15; color:#1e1b4b; padding:4px 10px; border-radius:10px; white-space:nowrap; flex-shrink:0;">เล่นเลย ➔</span>
       </div>
-    </div>
-
-    <!-- Safari Bottom Bar Simulation -->
-    <div style="background:rgba(255,255,255,0.95); border-top:1px solid #e2e8f0; padding:10px 24px; display:flex; justify-content:space-between; align-items:center; color:#0284c7; font-size:16px; position:fixed; bottom:0; left:0; right:0; z-index:900;">
-      <span>〈</span>
-      <span>〉</span>
-      <span>📤</span>
-      <span>📖</span>
-      <span>🔲</span>
     </div>
 
   </div>
@@ -2933,7 +2922,7 @@
       
       <!-- Location Selector Chips -->
       <div style="font-size:12px; font-weight:800; color:#475569; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
-        <span>📍 เลือกจุดหมายที่ต้องการดูอากาศเฉพาะเจาะจง:</span>
+        <span>📍 เลือกจุดหมาย:</span>
         <span id="locWeatherStatusPill" style="font-size:10.5px; color:#0284c7; background:#e0f2fe; padding:2px 8px; border-radius:10px; font-weight:700;">🟢 โหลดข้อมูลสด</span>
       </div>
       <div class="weather-chip-row">
@@ -3081,7 +3070,7 @@
             <span style="font-weight:700;">บาท</span>
           </div>
         </div>
-        <div style="font-size:10px; opacity:0.8; margin-top:4px; text-align:right;">*สามารถแตะตัวเลขเพื่อแก้ไขตามเรตบัตรเครดิตหรือร้านแลกเงินจริง</div>
+        <div style="font-size:10px; opacity:0.8; margin-top:4px; text-align:right;">*แตะแก้เรตตามจริงได้</div>
       </div>
 
       <!-- Historical Trends Section (1, 3, 6, 12 Months) -->
@@ -3166,34 +3155,39 @@
         </div>
       </div>
 
-      <!-- Payment Tips Card -->
-      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:14px;">
-        <div style="font-weight:800; font-size:12.5px; color:#334155; margin-bottom:6px;">💳 คำแนะนำการชำระเงินในฮ่องกง (5 ท่าน):</div>
-        <div style="font-size:11.5px; color:#64748b; line-height:1.5; space-y:4px;">
-          <div>• <b>Travel Card (YouTrip / SCB Planet):</b> แนะนำใช้แตะจ่ายร้านสะดวกซื้อ 7-Eleven, ใน Disney, ห้าง และแตะผ่านเข้า MTR ได้เลย</div>
-          <div>• <b>เงินสด (Cash):</b> ควรมีติดตัวสำหรับร้านติ่มซำดั้งเดิม, ร้านสตรีทฟู้ดเล่ยหยู่มุน และแท็กซี่แดง (ส่วนใหญ่ไม่รับบัตร)</div>
-          <div>• <b>บัตร Octopus (ปลาหมึก):</b> หากมีติดตัว ใช้แตะซื้อของกินและตู้กดน้ำสะดวกมาก</div>
-        </div>
-      </div>
-
       </div> <!-- End currTabPaneCalc -->
 
       <!-- TAB 2: Expense Diary & Receipt Scanner -->
       <div id="currTabPaneDiary" style="display:none;">
         
         <!-- Expense Total Summary Card (Dynamic Grand vs Daily) -->
-        <div style="background:linear-gradient(135deg, #059669 0%, #047857 100%); color:#ffffff; border-radius:18px; padding:16px 18px; margin-bottom:12px; box-shadow:0 6px 18px rgba(5, 150, 105, 0.22); display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div id="expenseSummaryTitle" style="font-size:11.5px; opacity:0.9; font-weight:700;">💰 ยอดรวมรายจ่ายทั้งหมด (ทุกวัน)</div>
-            <div style="display:flex; align-items:baseline; gap:6px; margin:4px 0;">
-              <span id="expenseTotalHkd" style="font-size:30px; font-weight:900;">0.00</span>
-              <span style="font-size:14px; font-weight:700; opacity:0.9;">HKD</span>
+        <div style="background:linear-gradient(135deg, #059669 0%, #047857 100%); color:#ffffff; border-radius:18px; padding:16px 18px; margin-bottom:12px; box-shadow:0 6px 18px rgba(5, 150, 105, 0.22);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div id="expenseSummaryTitle" style="font-size:11.5px; opacity:0.9; font-weight:700;">💰 ยอดรวมรายจ่ายทั้งหมด (ทุกวัน)</div>
+              <div style="display:flex; align-items:baseline; gap:6px; margin:4px 0;">
+                <span id="expenseTotalHkd" style="font-size:30px; font-weight:900;">0.00</span>
+                <span style="font-size:14px; font-weight:700; opacity:0.9;">HKD</span>
+              </div>
+              <div id="expenseTotalThb" style="font-size:12px; opacity:0.92;">≈ 0.00 บาท (ตามเรตสด)</div>
             </div>
-            <div id="expenseTotalThb" style="font-size:12px; opacity:0.92;">≈ 0.00 บาท (ตามเรตสด)</div>
+            <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+              <span id="expenseCountBadge" style="font-size:11px; font-weight:800; background:rgba(255,255,255,0.22); padding:3px 9px; border-radius:10px;">0 รายการ</span>
+              <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
+                <button id="copyExpenseBtn" onclick="copyExpenseSummary()" style="background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.35); color:#ffffff; font-size:10px; font-weight:800; padding:3px 7px; border-radius:8px; cursor:pointer;">📋 คัดลอกสรุป</button>
+                <button onclick="setPersonalBudget()" style="background:rgba(250,204,21,0.25); border:1px solid rgba(254,240,138,0.45); color:#fef08a; font-size:10px; font-weight:800; padding:3px 7px; border-radius:8px; cursor:pointer;">🎯 ตั้งงบ</button>
+                <button onclick="resetAllExpenses()" style="background:rgba(239,68,68,0.28); border:1px solid rgba(255,255,255,0.35); color:#ffffff; font-size:10px; font-weight:800; padding:3px 7px; border-radius:8px; cursor:pointer;">🗑️</button>
+              </div>
+            </div>
           </div>
-          <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-            <span id="expenseCountBadge" style="font-size:11px; font-weight:800; background:rgba(255,255,255,0.22); padding:3px 9px; border-radius:10px;">0 รายการ</span>
-            <button onclick="resetAllExpenses()" style="background:rgba(239,68,68,0.28); border:1px solid rgba(255,255,255,0.35); color:#ffffff; font-size:10px; font-weight:800; padding:3px 8px; border-radius:8px; cursor:pointer;">🗑️ ล้างทั้งหมด</button>
+          <div id="expenseBudgetProgressWrap" style="display:none; margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.2);">
+            <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:700; margin-bottom:4px;">
+              <span id="expenseBudgetLabel">🎯 งบส่วนตัว: -</span>
+              <span id="expenseBudgetPct">0%</span>
+            </div>
+            <div style="height:6px; background:rgba(15,23,42,0.28); border-radius:6px; overflow:hidden;">
+              <div id="expenseBudgetBarFill" style="width:0%; height:100%; background:#fde047; border-radius:6px; transition:width 0.3s;"></div>
+            </div>
           </div>
         </div>
 
@@ -4388,201 +4382,132 @@
 
     <div class="fullscreen-container" style="padding:14px; max-width:680px; margin:0 auto;">
       
-      <!-- Title & Subtitle Banner -->
-      <div style="background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color:#ffffff; border-radius:14px; padding:14px 16px; margin-bottom:14px; box-shadow:0 4px 12px rgba(2, 132, 199, 0.2);">
-        <div style="font-size:16px; font-weight:900; margin-bottom:4px;">💳 คู่มือบัตร Octopus & วิธีชำระเงินในฮ่องกง</div>
-        <div style="font-size:12px; opacity:0.95; line-height:1.5;">
-          เปรียบเทียบบัตร Octopus, ตั๋ววัน MTR Tourist Pass, บัตร Travel Card ไทย, Apple Wallet, แตะบัตรเครดิตเข้า MTR, TrueMoney (Alipay+) และ PromptPay x FPS
-        </div>
-      </div>
-
-      <!-- Tab Buttons (4 Focused Tabs - Emergency removed!) -->
-      <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:14px; -webkit-overflow-scrolling:touch;">
+      <!-- Tab Buttons -->
+      <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; -webkit-overflow-scrolling:touch;">
         <button id="tabBtnPay-oct" class="weather-chip active" onclick="switchPaymentTab('oct')" style="white-space:nowrap;">💳 บัตร Octopus</button>
-        <button id="tabBtnPay-pass" class="weather-chip" onclick="switchPaymentTab('pass')" style="white-space:nowrap;">🎫 ตั๋ววัน MTR & Travel Pass</button>
-        <button id="tabBtnPay-mob" class="weather-chip" onclick="switchPaymentTab('mob')" style="white-space:nowrap;">📱 Apple Wallet & บัตรเครดิต</button>
+        <button id="tabBtnPay-pass" class="weather-chip" onclick="switchPaymentTab('pass')" style="white-space:nowrap;">🎫 ตั๋ววัน MTR & Travel Card</button>
+        <button id="tabBtnPay-mob" class="weather-chip" onclick="switchPaymentTab('mob')" style="white-space:nowrap;">📱 Apple Pay & บัตรเครดิต</button>
         <button id="tabBtnPay-alt" class="weather-chip" onclick="switchPaymentTab('alt')" style="white-space:nowrap;">📲 TrueMoney, FPS & เงินสด</button>
       </div>
 
       <!-- TAB 1: OCTOPUS CARD -->
       <div id="tabContentPay-oct" style="display:block;">
-        
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-            <span style="font-size:22px;">🐙</span>
-            <div style="font-size:14px; font-weight:800; color:#0f172a;">บัตร Octopus คืออะไร? ทำไมต้องมี?</div>
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:13px; margin-bottom:12px;">
+          <div style="font-size:13.5px; font-weight:800; color:#0284c7; margin-bottom:8px;">🐙 บัตร Octopus — ซื้อ & เติมเงิน</div>
+          <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:11px; padding:10px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <b style="font-size:12.5px; color:#0369a1;">1. On-Loan (มีมัดจำ - แนะนำ)</b>
+              <span style="font-size:10px; font-weight:700; background:#0284c7; color:#fff; padding:2px 7px; border-radius:8px;">คืนบัตรได้</span>
+            </div>
+            <div style="font-size:12px; color:#334155; line-height:1.55;">
+              • <b>200 HKD</b> (มัดจำ 50 + ใช้จริง 150) • ซื้อ/คืนที่เคาน์เตอร์ <b>MTR สนามบิน T1</b><br>
+              • คืนบัตรภายใน 90 วัน หักค่าธรรมเนียม 11 HKD
+            </div>
           </div>
-          <div style="font-size:12.5px; color:#475569; line-height:1.6;">
-            บัตร Octopus คือบัตรสมาร์ทการ์ดสารพัดประโยชน์อันดับ 1 ของฮ่องกง แตะผ่านประตูด่วนได้ทันที ใช้ขึ้นรถไฟฟ้า <b>MTR</b>, รถบัสทุกสาย (KMB / Citybus), รถราง Ding Ding, เรือเฟอร์รี่ Star Ferry, ร้านสะดวกซื้อ <b>7-Eleven / Circle K</b>, ซูเปอร์มาร์เก็ต, ร้านอาหารฟาสต์ฟู้ด (Café de Coral, Fairwood, McDonald's) และร้านค้าทั่วไปกว่า 95% ทั่วฮ่องกง
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:10px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <b style="font-size:12.5px; color:#334155;">2. Tourist Octopus (ซื้อขาด)</b>
+              <span style="font-size:10px; font-weight:700; background:#64748b; color:#fff; padding:2px 7px; border-radius:8px;">เก็บสะสม</span>
+            </div>
+            <div style="font-size:12px; color:#475569; line-height:1.55;">
+              • <b>39 HKD</b> (บัตรเปล่า) • ซื้อที่ <b>7-Eleven / Klook</b> • เติมเงินที่ 7-Eleven หรือตู้ MTR (รับเฉพาะแบงก์ 50/100) • ติดลบฉุกเฉินได้ 1 ครั้ง (-35 ถึง -50 HKD)
+            </div>
           </div>
         </div>
-
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:14px; margin-bottom:12px;">
-          <div style="font-size:13.5px; font-weight:800; color:#0284c7; margin-bottom:10px;">
-            📍 เลือกประเภทบัตร Octopus สำหรับนักท่องเที่ยว
-          </div>
-          
-          <!-- Option A -->
-          <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:12px; padding:12px; margin-bottom:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <div style="font-size:13px; font-weight:800; color:#0369a1;">1. On-Loan Octopus (บัตรมาตรฐาน มีมัดจำ - แนะนำที่สุด)</div>
-              <span style="font-size:10px; font-weight:700; background:#0284c7; color:#fff; padding:2px 8px; border-radius:10px;">คืนเงินได้</span>
-            </div>
-            <div style="font-size:12px; color:#334155; line-height:1.6;">
-              • <b>ราคา:</b> 200 HKD (แบ่งเป็นเงินมัดจำ 50 HKD + ยอดเงินใช้ได้ทันที 150 HKD)<br>
-              • <b>จุดซื้อที่สนามบิน HKG T1:</b> เดินออกจากโถง Arrivals Hall A หรือ B มองหาเคาน์เตอร์ <b>MTR Customer Service Centre</b> ตั้งอยู่กึ่งกลางโถง ซื้อด้วยเงินสดได้ทันที<br>
-              • <b>การคืนบัตร:</b> ก่อนบินกลับ นำบัตรไปคืนที่เคาน์เตอร์ MTR สนามบิน ได้รับเงินมัดจำ 50 HKD และเงินคงเหลือในบัตรคืนทั้งหมด (หักค่าธรรมเนียมคืนบัตร 11 HKD หากใช้งานน้อยกว่า 90 วัน)
-            </div>
-          </div>
-
-          <!-- Option B -->
-          <div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:12px; padding:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <div style="font-size:13px; font-weight:800; color:#334155;">2. Sold Tourist Octopus Card (บัตรซื้อขาด ไม่มีมัดจำ)</div>
-              <span style="font-size:10px; font-weight:700; background:#64748b; color:#fff; padding:2px 8px; border-radius:10px;">เก็บเป็นของสะสม</span>
-            </div>
-            <div style="font-size:12px; color:#334155; line-height:1.6;">
-              • <b>ราคา:</b> 39 HKD (เป็นบัตรเปล่า ไม่มีเงิน ต้องเติมเงินก่อนใช้งาน)<br>
-              • <b>จุดซื้อ:</b> ซื้อได้ที่ร้าน <b>7-Eleven / Relay</b> ในสนามบินฮ่องกง หรือจองผ่าน Klook / KKday ล่วงหน้า<br>
-              • <b>จุดเด่น:</b> ลวดลายสวยงาม ซื้อขาดเป็นของที่ระลึก นำกลับไทยได้ ไม่ต้องเสียเวลาต่อคิวคืนบัตร
-            </div>
-          </div>
-
+        <div style="background:#ffffff; border:1.5px solid #bae6fd; border-radius:14px; padding:13px;">
+          <div style="font-size:13px; font-weight:800; color:#0369a1; margin-bottom:8px;">🗣️ ป้ายจีนให้พนักงานอ่าน (Octopus)</div>
+          <div id="payPhrases-oct"></div>
         </div>
-
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:14px;">
-          <div style="font-size:13.5px; font-weight:800; color:#0f172a; margin-bottom:8px;">
-            🔄 วิธีเติมเงินในบัตร (Top-Up)
-          </div>
-          <div style="font-size:12px; color:#475569; line-height:1.6;">
-            • <b>ตู้ Add Value Machine (สถานี MTR ทุกแห่ง):</b> สอดบัตรเข้าตู้ และสอดธนบัตร 50 หรือ 100 HKD (ตู้ไม่รับเหรียญและไม่รับแบงก์ 20)<br>
-            • <b>เคาน์เตอร์ 7-Eleven และ Circle K:</b> ยื่นบัตรให้แคชเชียร์และบอก "Top-up 100" ใช้เงินสดเติมได้ทุกสาขาทั่วฮ่องกง<br>
-            • <b>วงเงินติดลบฉุกเฉิน:</b> บัตร Octopus อนุญาตให้แตะติดลบได้ 1 ครั้ง (สูงสุด -35 ถึง -50 HKD) เพื่อให้ออกจากสถานีได้โดยไม่ติดค้าง
-          </div>
-        </div>
-
       </div>
 
-      <!-- TAB 2: OTHER TOURIST PASSES & CARDS (NEW TAB!) -->
+      <!-- TAB 2: TOURIST PASSES & TRAVEL CARDS -->
       <div id="tabContentPay-pass" style="display:none;">
-        
-        <!-- Pass 1: MTR Tourist Day Pass -->
-        <div style="background:#ffffff; border:1.5px solid #fed7aa; border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <div style="font-size:14px; font-weight:900; color:#c2410c;">🎫 1. MTR Adult Tourist Day Pass (ตั๋ววัน MTR สุดคุ้ม)</div>
-            <span style="font-size:10px; font-weight:800; background:#ea580c; color:#fff; padding:2px 8px; border-radius:10px;">นั่งไม่อั้น 24 ชม.</span>
+        <div style="background:#ffffff; border:1.5px solid #fed7aa; border-radius:14px; padding:13px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <b style="font-size:13px; color:#c2410c;">🎫 1. MTR Tourist Day Pass</b>
+            <span style="font-size:10px; font-weight:800; background:#ea580c; color:#fff; padding:2px 7px; border-radius:8px;">24 ชม. ไม่อั้น</span>
           </div>
-          <div style="font-size:12px; color:#475569; line-height:1.6;">
-            • <b>ราคา:</b> ผู้ใหญ่ <b>65 HKD</b> (เด็กอายุ 3–11 ปี 30 HKD)<br>
-            • <b>สิทธิประโยชน์:</b> <b>นั่งรถไฟฟ้า MTR ทุกสาย และ Light Rail ได้ไม่จำกัดเที่ยวตลอด 24 ชั่วโมงเต็ม!</b> (เริ่มนับ 24 ชม. จากเวลาที่แตะผ่านประตูเกตครั้งแรก)<br>
-            • 💡 <b>คุ้มค่าเมื่อไหร่?:</b> เหมาะมากสำหรับวันที่มีโปรแกรมตะลุยเที่ยวหลายจุด เช่น <b>Day 3 ไหว้พระ 5–8 วัด</b> หรือวันที่มีการเดินทางข้ามเกาะฮ่องกง-เกาลูนหลายเที่ยว (ปกติค่า MTR ข้ามเกาะเที่ยวละ 12–15 HKD นั่งเพียง 4–5 เที่ยวก็คุ้มเกินค่าตั๋วแล้วครับ!)<br>
-            • <b>จุดซื้อ:</b> เคาน์เตอร์ MTR Customer Service ทุกสถานี หรือซื้อเวาเชอร์ล่วงหน้าผ่าน Klook / KKday<br>
-            • <i>ข้อยกเว้น:</i> ไม่รวมสาย Airport Express, East Rail Line First Class และ MTR Bus
+          <div style="font-size:12px; color:#475569; line-height:1.55;">
+            • <b>ผู้ใหญ่ 65 HKD / เด็ก 30 HKD</b> • คุ้มมากใน <b>Day 3 วันไหว้พระหลายจุด</b><br>
+            • ซื้อที่เคาน์เตอร์ MTR ทุกสถานี *(ไม่รวม Airport Express)*
           </div>
         </div>
-
-        <!-- Pass 2: Airport Express Travel Pass -->
-        <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:14px; margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <div style="font-size:13.5px; font-weight:800; color:#0f172a;">🚄 2. Airport Express Travel Pass</div>
-            <span style="font-size:10px; font-weight:700; background:#0284c7; color:#fff; padding:2px 8px; border-radius:10px;">รถไฟด่วน + MTR 3 วัน</span>
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:13px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <b style="font-size:13px; color:#0f172a;">🚄 2. Airport Express Travel Pass</b>
+            <span style="font-size:10px; font-weight:700; background:#0284c7; color:#fff; padding:2px 7px; border-radius:8px;">AE + MTR 3 วัน</span>
           </div>
-          <div style="font-size:12px; color:#475569; line-height:1.6;">
-            • <b>ราคา:</b> 250 HKD (รวม Airport Express 1 เที่ยว) หรือ 350 HKD (รวม Airport Express ไป-กลับ 2 เที่ยว)<br>
-            • <b>สิทธิประโยชน์:</b> รวมตั๋วรถไฟด่วน Airport Express เข้าเมือง + <b>นั่งรถไฟฟ้า MTR ฟรีไม่จำกัด 3 วันเต็ม (72 ชั่วโมง)</b><br>
-            • มีเงินมัดจำ 50 HKD รวมอยู่ในราคาตั๋ว นำบัตรไปคืนที่เคาน์เตอร์ MTR สนามบินขากลับเพื่อรับเงินคืน 50 HKD ได้เต็มจำนวน
+          <div style="font-size:12px; color:#475569; line-height:1.55;">
+            • <b>250 HKD</b> (AE 1 เที่ยว) / <b>350 HKD</b> (ไป-กลับ) + นั่ง MTR ฟรี 72 ชม. + คืนมัดจำ 50 HKD ได้
           </div>
         </div>
-
-        <!-- Pass 3: Thai Travel Cards -->
-        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:14px; padding:14px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <div style="font-size:13.5px; font-weight:800; color:#15803d;">💳 3. บัตร Travel Card จากไทย (YouTrip, Planet SCB, Journey)</div>
-            <span style="font-size:10px; font-weight:700; background:#16a34a; color:#fff; padding:2px 8px; border-radius:10px;">เรตแลกเงินดี</span>
+        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:14px; padding:13px; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <b style="font-size:13px; color:#15803d;">💳 3. บัตร Travel Card ไทย (YouTrip / Planet)</b>
+            <span style="font-size:10px; font-weight:700; background:#16a34a; color:#fff; padding:2px 7px; border-radius:8px;">เรตดี</span>
           </div>
-          <div style="font-size:12px; color:#166534; line-height:1.6;">
-            • คนไทยนิยมพกบัตร Travel Card (เช่น <b>YouTrip, Planet SCB, Krungthai Travel Card, KBank Journey</b>) แลกเงิน HKD เก็บไว้ในแอปตั้งแต่ก่อนบิน<br>
-            • <b>แตะจ่ายได้ทันที:</b> นำบัตรไปแตะที่ประตู MTR เกตสีฟ้า (Light Blue Gate) หรือแตะขึ้นรถบัส KMB / Citybus ได้โดยตรง เรตแลกเงินเทียบเท่า SuperRich และไม่มีค่าความเสี่ยงอัตราแลกเปลี่ยน FX 2.5%
+          <div style="font-size:12px; color:#166534; line-height:1.55;">
+            • แตะเข้า <b>เกตสีฟ้า (MTR)</b> และรถบัสได้ทันที ไม่มีค่า FX 2.5% *(ใช้ 1 บัตรต่อ 1 คน)*
           </div>
         </div>
-
+        <div style="background:#ffffff; border:1.5px solid #fed7aa; border-radius:14px; padding:13px;">
+          <div style="font-size:13px; font-weight:800; color:#c2410c; margin-bottom:8px;">🗣️ ป้ายจีนให้พนักงานอ่าน (ตั๋ววัน & เกตสีฟ้า)</div>
+          <div id="payPhrases-pass"></div>
+        </div>
       </div>
 
       <!-- TAB 3: MOBILE WALLET & CONTACTLESS -->
       <div id="tabContentPay-mob" style="display:none;">
-        
-        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:14px; padding:14px; margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <div style="font-size:14px; font-weight:800; color:#15803d;">📱 Mobile Octopus on iPhone (สะดวกที่สุด ไม่ต้องซื้อบัตรจริง!)</div>
-            <span style="font-size:10px; font-weight:700; background:#16a34a; color:#fff; padding:2px 8px; border-radius:10px;">ยอดฮิต</span>
-          </div>
-          <div style="font-size:12px; color:#166534; line-height:1.6;">
-            • <b>วิธีเปิดบัตรบน iPhone:</b><br>
-            &nbsp;&nbsp;1. เปิดแอป <b>Apple Wallet</b> ➔ กดเครื่องหมาย <b>+</b> มุมบนขวา<br>
-            &nbsp;&nbsp;2. เลือกเมนู <b>"Transit Cards" (บัตรโดยสาร)</b> ➔ ค้นหา <b>"Hong Kong" (Octopus)</b><br>
-            &nbsp;&nbsp;3. กด Continue และเลือกเติมเงินครั้งแรก (มัดจำ 50 HKD + เติมเงินเริ่มต้น 100 HKD)<br>
-            &nbsp;&nbsp;4. ชำระเงินผ่านบัตรเครดิตไทย หรือ Travel Card (YouTrip, Planet SCB) ได้ทันที!<br>
-            • ⚡ <b>ฟังก์ชัน Express Mode:</b> แตะโทรศัพท์ผ่านเกต MTR และร้าน 7-Eleven ได้ทันที <b>โดยไม่ต้องปลดล็อก Face ID หรือเปิดหน้าจอ</b> แม้แบตเตอรี่โทรศัพท์จะหมดก็ยังแตะได้อีก 5 ชั่วโมง!
+        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:14px; padding:13px; margin-bottom:10px;">
+          <b style="font-size:13.5px; color:#15803d; display:block; margin-bottom:4px;">📱 Mobile Octopus on iPhone</b>
+          <div style="font-size:12px; color:#166534; line-height:1.55;">
+            • Apple Wallet ➔ `+` ➔ Transit Cards ➔ Hong Kong (เติมขั้นต่ำมัดจำ 50 + เงิน 100 HKD)<br>
+            • ⚡ เปิด <b>Express Mode</b> แตะผ่านเกตได้เลยไม่ต้องสแกนหน้า
           </div>
         </div>
-
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:14px;">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-            <span style="font-size:20px;">💳</span>
-            <div style="font-size:13.5px; font-weight:800; color:#0f172a;">บัตรเครดิตแตะ Contactless (Visa / Mastercard)</div>
-          </div>
-          <div style="font-size:12px; color:#475569; line-height:1.6;">
-            • <b>ขึ้นรถไฟฟ้า MTR:</b> ปัจจุบันทุกสถานีมี <b>"Light Blue Gate" (เกตสีฟ้า)</b> สามารถใช้บัตรเครดิต Visa หรือ Mastercard แบบ Contactless (PayWave) แตะเข้า-ออกได้โดยตรง!<br>
-            • <b>ขึ้นรถบัส (KMB / Citybus):</b> หน้ารถมีเครื่องแตะบัตรเครดิต Contactless รองรับ Visa, Mastercard, JCB และ UnionPay<br>
-            • ⚠️ <b>ข้อจำกัดสำคัญ:</b><br>
-            &nbsp;&nbsp;- <b>1 บัตรต่อ 1 คน:</b> ไม่สามารถแตะซ้ำให้เพื่อนร่วมทางได้ (หากเดินทาง 5 ท่าน ต้องใช้ 5 บัตรแยกกัน)<br>
-            &nbsp;&nbsp;- คิดอัตราค่าโดยสารราคาผู้ใหญ่เต็มราคา (ไม่ได้รับส่วนลดเด็ก/ผู้สูงอายุ)
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:13px; margin-bottom:12px;">
+          <b style="font-size:13.5px; color:#0f172a; display:block; margin-bottom:4px;">💳 แตะบัตร Visa / Mastercard</b>
+          <div style="font-size:12px; color:#475569; line-height:1.55;">
+            • แตะเข้า MTR เกตสีฟ้า / รถบัส / ร้านค้าได้ *(1 บัตรต่อ 1 คน และคิดเรตผู้ใหญ่)*<br>
+            • 💡 บนเครื่องรูดร้านค้า <b>เลือกชำระเป็น HKD เสมอ</b> เพื่อเลี่ยงเรต DCC แพง
           </div>
         </div>
-
+        <div style="background:#ffffff; border:1.5px solid #86efac; border-radius:14px; padding:13px;">
+          <div style="font-size:13px; font-weight:800; color:#15803d; margin-bottom:8px;">🗣️ ป้ายจีนให้พนักงานอ่าน (Apple Pay / บัตรเครดิต)</div>
+          <div id="payPhrases-mob"></div>
+        </div>
       </div>
 
       <!-- TAB 4: TRUEMONEY, PROMPTPAY-FPS & CASH TIPS -->
       <div id="tabContentPay-alt" style="display:none;">
-        
-        <div style="background:#fff7ed; border:1.5px solid #fed7aa; border-radius:14px; padding:14px; margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <div style="font-size:14px; font-weight:800; color:#c2410c;">📲 TrueMoney Wallet (สแกนผ่าน Alipay+)</div>
-            <span style="font-size:10px; font-weight:700; background:#ea580c; color:#fff; padding:2px 8px; border-radius:10px;">ใช้เงินบาท</span>
+        <div style="background:#fff7ed; border:1.5px solid #fed7aa; border-radius:14px; padding:13px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <b style="font-size:13px; color:#c2410c;">📲 TrueMoney (Alipay+)</b>
+            <span style="font-size:10px; font-weight:700; background:#ea580c; color:#fff; padding:2px 7px; border-radius:8px;">หักเงินบาท</span>
           </div>
-          <div style="font-size:12px; color:#9a3412; line-height:1.6;">
-            • คนไทยที่มีแอป <b>TrueMoney</b> สามารถเปิดโหมดต่างประเทศสแกนจ่ายได้เลย!<br>
-            • <b>วิธีใช้:</b> เปิด TrueMoney ➔ กดเมนู "จ่ายเงินต่างประเทศ / Alipay+" ➔ สแกน QR ร้านค้า หรือให้ร้านยิงบาร์โค้ดหน้าจอ<br>
-            • <b>ร้านค้าที่รองรับ:</b> ร้านสะดวกซื้อ 7-Eleven, Mannings, Watsons, SaSa, ร้านค้าในห้าง Citygate Outlets, Disney Store และร้านอาหารแฟรนไชส์ที่มีสัญลักษณ์ <b>Alipay+</b><br>
-            • <b>ข้อดี:</b> หักเงินบาทจากบัญชี TrueMoney โดยตรงตามเรตสากล ไม่โดนชาร์จค่าธรรมเนียมรูดบัตรต่างประเทศ
+          <div style="font-size:12px; color:#9a3412; line-height:1.55;">
+            • กด "จ่ายเงินต่างประเทศ / Alipay+" สแกนจ่ายที่ 7-Eleven, Watsons, Mannings, Citygate, Disney ได้เลย
           </div>
         </div>
-
-        <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:14px; padding:14px; margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <div style="font-size:14px; font-weight:800; color:#0369a1;">🏦 PromptPay ข้ามแดน (PromptPay x FPS)</div>
-            <span style="font-size:10px; font-weight:700; background:#0284c7; color:#fff; padding:2px 8px; border-radius:10px;">สแกนแอปธนาคารไทย</span>
+        <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:14px; padding:13px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <b style="font-size:13px; color:#0369a1;">🏦 PromptPay x FPS</b>
+            <span style="font-size:10px; font-weight:700; background:#0284c7; color:#fff; padding:2px 7px; border-radius:8px;">แอปธนาคารไทย</span>
           </div>
-          <div style="font-size:12px; color:#075985; line-height:1.6;">
-            • ระบบความร่วมมือใหม่ล่าสุดระหว่างธนาคารแห่งประเทศไทยและฮ่องกง!<br>
-            • นักท่องเที่ยวไทยสามารถใช้แอปธนาคารไทย (เช่น <b>K PLUS, SCB EASY, Krungthai NEXT, Bangkok Bank</b>) สแกนจ่ายร้านค้าในฮ่องกงที่มีสัญลักษณ์ <b>FPS (Faster Payment System)</b> ได้โดยตรง<br>
-            • ระบบจะแปลงค่าเงิน HKD เป็นเงินบาทให้เห็นก่อนกดยืนยัน หักจากบัญชีเงินฝากไทยได้ทันที สะดวกมากไม่ต้องพกเงินสดเยอะ
+          <div style="font-size:12px; color:#075985; line-height:1.55;">
+            • ใช้ K PLUS / SCB / NEXT / BBL สแกนร้านที่มีป้าย <b>FPS</b> เห็นยอดเงินบาททันทีก่อนกดยืนยัน
           </div>
         </div>
-
-        <div style="background:#fef2f2; border:1.5px solid #fecaca; border-radius:14px; padding:14px;">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-            <span style="font-size:20px;">💵</span>
-            <div style="font-size:13.5px; font-weight:800; color:#b91c1c;">เงินสด (HKD Cash) — ทำไมยังจำเป็นมาก?</div>
-          </div>
-          <div style="font-size:12px; color:#7f1d1d; line-height:1.6;">
-            • 🚕 <b>รถแท็กซี่ฮ่องกง 90% รับเฉพาะ "เงินสด" เท่านั้น!</b> แท็กซี่ส่วนใหญ่ไม่รับบัตรเครดิต และไม่รับ Octopus<br>
-            • <b>เตรียมธนบัตรย่อย:</b> คนขับแท็กซี่ไม่มีเงินทอนสำหรับธนบัตร 500 หรือ 1,000 HKD ให้เตรียมธนบัตร <b>20, 50, 100 HKD</b> ไว้เสมอ<br>
-            • <b>ค่าสัมภาระกระเป๋า:</b> วางกระเป๋าเดินทางในกระโปรงท้ายรถ มีค่าธรรมเนียมใบละ <b>6 HKD</b> บวกเพิ่มในมิเตอร์อย่างถูกกฎหมาย<br>
-            • <b>ร้านอาหารริมทาง / Local:</b> ร้านชาชานเต็ง (Cha Chaan Teng) และร้านสตรีทฟู้ดดั้งเดิมหลายร้านรับเฉพาะเงินสด
+        <div style="background:#fef2f2; border:1.5px solid #fecaca; border-radius:14px; padding:13px; margin-bottom:12px;">
+          <b style="font-size:13px; color:#b91c1c; display:block; margin-bottom:4px;">💵 เงินสด (HKD Cash)</b>
+          <div style="font-size:12px; color:#7f1d1d; line-height:1.55;">
+            • จำเป็นสำหรับ <b>แท็กซี่ 90%</b>, ร้านติ่มซำดั้งเดิม และเล่ยหยู่มุน • ควรพกแบงก์ย่อย <b>20 / 50 / 100 HKD</b> *(แท็กซี่ไม่ทอนแบงก์ 500/1000)*
           </div>
         </div>
-
+        <div style="background:#ffffff; border:1.5px solid #fed7aa; border-radius:14px; padding:13px;">
+          <div style="font-size:13px; font-weight:800; color:#b91c1c; margin-bottom:8px;">🗣️ ป้ายจีนให้พนักงานอ่าน (TrueMoney / FPS / เงินสด)</div>
+          <div id="payPhrases-alt"></div>
+        </div>
       </div>
 
     </div>
@@ -4601,26 +4526,27 @@
     </div>
 
     <div class="fullscreen-container" style="padding:14px; max-width:680px; margin:0 auto;">
-      
-      <!-- Banner -->
-      <div style="background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color:#ffffff; border-radius:14px; padding:14px 16px; margin-bottom:14px; box-shadow:0 4px 12px rgba(239, 68, 68, 0.25);">
-        <div style="font-size:16px; font-weight:900; margin-bottom:4px;">🚨 ศูนย์รวมข้อมูลช่วยเหลือ & ติดต่อฉุกเฉิน</div>
-        <div style="font-size:12px; opacity:0.95; line-height:1.5;">
-          เบอร์โทรฉุกเฉิน 999, สถานกงสุลใหญ่ไทย, นามบัตรจีนโรงแรม B P, กฎแท็กซี่ 5 ที่นั่ง, โรงพยาบาลใกล้เคียง และขั้นตอนกรณีพาสปอร์ตหรือบัตรสูญหาย
-        </div>
+
+      <!-- Switch Tabs: SOS/Taxi vs Food/Shopping -->
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button id="tabBtnEmg-sos" class="weather-chip active" onclick="switchEmergencyTab('sos')" style="flex:1; justify-content:center;">🚨 แท็กซี่ & ฉุกเฉิน</button>
+        <button id="tabBtnEmg-food" class="weather-chip" onclick="switchEmergencyTab('food')" style="flex:1; justify-content:center;">🍜 สั่งอาหาร & ช้อปปิ้ง</button>
       </div>
 
+      <!-- TAB A: TAXI & EMERGENCY -->
+      <div id="tabContentEmg-sos" style="display:block;">
+
       <!-- Emergency Hotline Buttons -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-        <a href="tel:999" style="background:#fee2e2; border:1.5px solid #fca5a5; border-radius:12px; padding:12px; text-decoration:none; display:flex; flex-direction:column; align-items:center; text-align:center;">
-          <div style="font-size:24px; margin-bottom:4px;">🚨</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+        <a href="tel:999" style="background:#fee2e2; border:1.5px solid #fca5a5; border-radius:12px; padding:11px; text-decoration:none; display:flex; flex-direction:column; align-items:center; text-align:center;">
+          <div style="font-size:22px; margin-bottom:2px;">🚨</div>
           <div style="font-size:14px; font-weight:900; color:#b91c1c;">โทร 999 (ฟรี)</div>
-          <div style="font-size:11px; color:#7f1d1d; margin-top:2px;">ตำรวจ / ดับเพลิง / กู้ชีพ</div>
+          <div style="font-size:11px; color:#7f1d1d;">ตำรวจ / กู้ชีพ</div>
         </a>
-        <a href="tel:+85268214445" style="background:#dbeafe; border:1.5px solid #93c5fd; border-radius:12px; padding:12px; text-decoration:none; display:flex; flex-direction:column; align-items:center; text-align:center;">
-          <div style="font-size:24px; margin-bottom:4px;">🇹🇭</div>
+        <a href="tel:+85268214445" style="background:#dbeafe; border:1.5px solid #93c5fd; border-radius:12px; padding:11px; text-decoration:none; display:flex; flex-direction:column; align-items:center; text-align:center;">
+          <div style="font-size:22px; margin-bottom:2px;">🇹🇭</div>
           <div style="font-size:13px; font-weight:900; color:#1e40af;">+852 6821 4445</div>
-          <div style="font-size:11px; color:#1e3a8a; margin-top:2px;">สถานกงสุลใหญ่ไทย (24 ชม.)</div>
+          <div style="font-size:11px; color:#1e3a8a;">กงสุลไทย (24 ชม.)</div>
         </a>
       </div>
 
@@ -4695,61 +4621,54 @@
 
 
       <!-- Section 2: Taxi Rules & Baggage -->
-      <div style="background:#fff7ed; border:1.5px solid #fed7aa; border-radius:14px; padding:14px; margin-bottom:14px;">
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-          <span style="font-size:20px;">🚕</span>
-          <div style="font-size:13.5px; font-weight:800; color:#c2410c;">กฎระเบียบแท็กซี่ฮ่องกง & สิทธิผู้โดยสาร</div>
-        </div>
-        <div style="font-size:12px; color:#9a3412; line-height:1.6;">
-          • ⚠️ <b>สำหรับคณะ 5 ท่าน:</b> รถแท็กซี่ฮ่องกงปกติจะนั่งได้ 4 ท่าน หากต้องการนั่ง 5 ท่าน <b>ต้องมองหาป้ายวงกลมสีเขียวหลังรถที่เขียนว่า "5 SEATS" หรือ "5位" เท่านั้น</b> (หากขึ้นรถ 4 ที่นั่ง คนขับจะถูกปรับตามกฎหมาย)<br>
-          • <b>ค่ากระเป๋าสัมภาระ:</b> กระเป๋าเดินทางขนาดใหญ่วางกระโปรงท้ายรถ มีค่าธรรมเนียมใบละ <b>6 HKD</b> บวกเพิ่มในมิเตอร์อย่างถูกต้องตามกฎหมาย<br>
-          • <b>ขอใบเสร็จทุกครั้ง:</b> กดขอใบเสร็จ (Receipt / 收據) จากคนขับทุกครั้ง บนใบเสร็จจะมีเลขทะเบียนรถและเวลากำกับ ใช้ติดตามของหายหรือร้องเรียนได้
+      <div style="background:#fff7ed; border:1.5px solid #fed7aa; border-radius:14px; padding:13px; margin-bottom:12px;">
+        <div style="font-size:13px; font-weight:800; color:#c2410c; margin-bottom:6px;">🚕 กฎแท็กซี่ 5 ท่าน</div>
+        <div style="font-size:12px; color:#9a3412; line-height:1.55;">
+          • ต้องขึ้นรถที่มีป้ายเขียว <b>"5 SEATS / 5位"</b> เท่านั้น<br>
+          • กระเป๋าใหญ่ใส่ท้ายรถ <b>+6 HKD/ใบ</b> • กดขอใบเสร็จ (收據) ทุกครั้ง
         </div>
       </div>
 
-      <!-- Section 3: Hospital & Emergency Medical -->
-      <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:14px; margin-bottom:14px;">
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-          <span style="font-size:20px;">🏥</span>
-          <div style="font-size:13.5px; font-weight:800; color:#0f172a;">โรงพยาบาล & แผนกฉุกเฉิน 24 ชม. ใกล้โรงแรม B P</div>
-        </div>
-        <div style="font-size:12px; color:#475569; line-height:1.6;">
-          • <b>Queen Elizabeth Hospital (โรงพยาบาลควีนอลิซาเบธ):</b><br>
-          &nbsp;&nbsp;- โรงพยาบาลรัฐขนาดใหญ่ที่มีแผนกฉุกเฉิน A&E (Accident & Emergency) ตลอด 24 ชั่วโมง<br>
-          &nbsp;&nbsp;- <b>ระยะทาง:</b> ห่างจากโรงแรม B P เพียง 1.2 กม. (นั่งแท็กซี่ประมาณ 5 นาที ค่ารถ ~30 HKD)<br>
-          &nbsp;&nbsp;- <b>ภาษาจีน:</b> <code>伊利沙伯醫院 (加士居道30號)</code><br>
-          • <b>Tsim Sha Tsui Police Station (สถานีตำรวจจิมซาจุ่ย):</b><br>
-          &nbsp;&nbsp;- ตั้งอยู่ที่หัวมุมถนน Nathan Road ตัดกับ Austin Road <b>ห่างจากโรงแรม B P เพียง 300 เมตร (เดิน 4 นาที)</b>
+      <!-- Section 3: Hospital & Police -->
+      <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:13px; margin-bottom:12px;">
+        <div style="font-size:13px; font-weight:800; color:#0f172a; margin-bottom:6px;">🏥 รพ. & สถานีตำรวจใกล้ B P Hotel</div>
+        <div style="font-size:12px; color:#475569; line-height:1.55;">
+          • <b>Queen Elizabeth Hospital (24 ชม.):</b> ห่าง 5 นาที • <code>伊利沙伯醫院 (加士居道30號)</code><br>
+          • <b>TST Police Station:</b> แยก Nathan ตัด Austin (เดิน 4 นาที)
         </div>
       </div>
 
-      <!-- Section 4: Lost Passport & Cards Checklist -->
-      <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:14px; margin-bottom:14px;">
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-          <span style="font-size:20px;">🛂</span>
-          <div style="font-size:13.5px; font-weight:800; color:#0f172a;">ข้อปฏิบัติกรณีพาสปอร์ต หรือ บัตรสูญหาย</div>
-        </div>
-        <div style="font-size:12px; color:#475569; line-height:1.6;">
-          • <b>กรณีพาสปอร์ตหาย:</b><br>
-          &nbsp;&nbsp;1. ไปแจ้งความที่สถานีตำรวจจิมซาจุ่ย (ใกล้โรงแรม B P) เพื่อขอรับ <b>ใบแจ้งความ (Police Report)</b><br>
-          &nbsp;&nbsp;2. ติดต่อสถานกงสุลใหญ่ไทย (สายด่วน +852 6821 4445) เพื่อออกเอกสารเดินทางฉุกเฉิน (Emergency Certificate - CI)<br>
-          &nbsp;&nbsp;3. สถานที่ตั้งกงสุล: 8th Floor, Fairmont House, 8 Cotton Tree Drive, Central (สถานี MTR Central ทางออก J2)<br>
-          • <b>กรณีบัตรเครดิตหาย:</b> ให้เปิดแอปธนาคารไทย (เช่น YouTrip, KBank, SCB) แล้วกด <b>"ระงับบัตรชั่วคราว (Lock Card)"</b> ในแอปได้ทันทีตลอด 24 ชม.
+      <!-- Section 4: Lost Passport & Cards -->
+      <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:14px; padding:13px; margin-bottom:12px;">
+        <div style="font-size:13px; font-weight:800; color:#0f172a; margin-bottom:6px;">🛂 พาสปอร์ต / บัตรหาย</div>
+        <div style="font-size:12px; color:#475569; line-height:1.55;">
+          • <b>พาสปอร์ตหาย:</b> แจ้งความ TST Police ➔ โทร <b>+852 6821 4445</b> ➔ กงสุล (MTR Central Exit J2)<br>
+          • <b>บัตรหาย:</b> กด Lock Card ในแอปธนาคารไทยทันที
         </div>
       </div>
 
       <!-- Section 5: Other Essential Contacts -->
-      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px; font-size:11.5px; color:#64748b; line-height:1.5;">
-        📞 <b>เบอร์ติดต่อจำเป็นอื่นๆ:</b><br>
-        • ตำรวจท่องเที่ยวฮ่องกง (Tourist Police Hotline): +852 2527 7177<br>
-        • ศูนย์ข้อมูลการท่องเที่ยวฮ่องกง (HKTB Visitor Hotline): +852 2508 1234<br>
-        • ท่าอากาศยานนานาชาติฮ่องกง (HKG Airport Enquiries): +852 2181 8888
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:11px; font-size:11.5px; color:#64748b; line-height:1.5;">
+        📞 <b>Tourist Police:</b> +852 2527 7177 • <b>HKTB:</b> +852 2508 1234 • <b>สนามบิน:</b> +852 2181 8888
+      </div>
+
+      </div> <!-- End tabContentEmg-sos -->
+
+      <!-- TAB B: FOOD & SHOPPING PHRASES -->
+      <div id="tabContentEmg-food" style="display:none;">
+        <div style="background:#ffffff; border:1.5px solid #fed7aa; border-radius:14px; padding:13px; margin-bottom:12px;">
+          <div style="font-size:13.5px; font-weight:800; color:#c2410c; margin-bottom:8px;">🍜 สั่งอาหาร & ชาชานเต็ง / เล่ยหยู่มุน</div>
+          <div id="foodPhrases-eat"></div>
+        </div>
+        <div style="background:#ffffff; border:1.5px solid #bae6fd; border-radius:14px; padding:13px;">
+          <div style="font-size:13.5px; font-weight:800; color:#0369a1; margin-bottom:8px;">🛍️ ช้อปปิ้ง & ร้านสะดวกซื้อ</div>
+          <div id="foodPhrases-shop"></div>
+        </div>
       </div>
 
     </div>
   </div>
 
-  
 <!-- Temple Ritual Modal Overlay -->
 
 <!-- Add/Edit Expense Review Modal Overlay -->
@@ -8096,6 +8015,113 @@ function switchPaymentTab(tab) {
   });
 }
 
+function switchEmergencyTab(tab) {
+  ['sos', 'food'].forEach(t => {
+    const btn = document.getElementById('tabBtnEmg-' + t);
+    const content = document.getElementById('tabContentEmg-' + t);
+    if (btn) btn.classList.toggle('active', t === tab);
+    if (content) content.style.display = (t === tab) ? 'block' : 'none';
+  });
+}
+
+const CHINESE_PHRASE_REGISTRY = [];
+
+function showChinesePhraseById(idx) {
+  const item = CHINESE_PHRASE_REGISTRY[idx];
+  if (!item) return;
+  const box = document.getElementById('subInfoContent');
+  if (!box) return;
+  box.innerHTML = `
+    <div style="padding:10px 0; text-align:center;">
+      <div style="display:inline-block; background:#eff6ff; color:#1e40af; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:14px; margin-bottom:12px;">
+        🗣️ ป้ายสื่อสารภาษาจีน (ให้พนักงานอ่าน)
+      </div>
+      <div style="font-size:26px; font-weight:900; color:#0f172a; line-height:1.45; margin:6px 0 12px; letter-spacing:1px;">
+        ${item.zh}
+      </div>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; margin-bottom:14px;">
+        <div style="font-size:13.5px; font-weight:800; color:#1e293b;">${item.th}</div>
+        ${item.read ? `<div style="font-size:11.5px; color:#0284c7; margin-top:3px;">(${item.read})</div>` : ''}
+      </div>
+      <button class="taxi-speak-btn" style="width:100%; justify-content:center; padding:11px; font-size:13.5px;" onclick="speakCantonese(CHINESE_PHRASE_REGISTRY[${idx}].zh)">
+        <span>🔊</span> <span>กดฟังเสียงกวางตุ้ง</span>
+      </button>
+    </div>
+  `;
+  const overlay = document.getElementById('subInfoOverlay');
+  if (overlay) { overlay.classList.add('active'); pushModalHistory('subInfoOverlay'); }
+}
+
+function renderChinesePhraseGroup(containerId, items) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = items.map(it => {
+    const idx = CHINESE_PHRASE_REGISTRY.length;
+    CHINESE_PHRASE_REGISTRY.push(it);
+    return `
+      <div class="taxi-phrase-chip" style="gap:8px;">
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:13px; font-weight:800; color:#0f172a; line-height:1.35;">${it.zh}</div>
+          <div style="font-size:11px; color:#64748b; margin-top:2px;">${it.th}</div>
+        </div>
+        <div style="display:flex; gap:5px; flex-shrink:0;">
+          <button onclick="showChinesePhraseById(${idx})" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; border-radius:8px; padding:6px 8px; font-size:11px; font-weight:800; cursor:pointer;" title="ขยายเต็มจอ">🔍</button>
+          <button class="taxi-speak-btn" style="padding:6px 10px; font-size:11px;" onclick="speakCantonese(CHINESE_PHRASE_REGISTRY[${idx}].zh)">🔊</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function initAllChinesePhrasesAndCountdown() {
+  // 1. Live Trip Countdown (1-3 Jan 2027)
+  const badge = document.getElementById('tripCountdownBadge');
+  if (badge) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const start = new Date(2027, 0, 1);
+    const diffDays = Math.round((start - today) / 86400000);
+    if (diffDays > 0) badge.innerText = `⏳ อีก ${diffDays} วัน`;
+    else if (diffDays >= -2) badge.innerText = `🎉 Day ${1 - diffDays} ในฮ่องกง!`;
+    else badge.innerText = `✅ ทริปสำเร็จแล้ว`;
+  }
+
+  // 2. Payment Chinese Phrase Cards
+  renderChinesePhraseGroup('payPhrases-oct', [
+    { zh: '唔該，我想購買一張成人租用版八達通卡（200 港幣）。', th: 'ขอซื้อบัตร Octopus ผู้ใหญ่แบบมีมัดจำ 1 ใบ (200 HKD)' },
+    { zh: '唔該，八達通增值 100 港幣（現金），謝謝。', th: 'รบกวนเติมเงินบัตร Octopus 100 HKD ด้วยเงินสด' },
+    { zh: '唔該，請幫我查看這張八達通還有多少餘額？', th: 'ช่วยเช็กยอดเงินคงเหลือในบัตร Octopus ให้หน่อย' },
+    { zh: '唔該，我想退還這張八達通卡，並領回按金及餘額。', th: 'ต้องการคืนบัตร Octopus และรับมัดจำ+เงินคงเหลือคืน' }
+  ]);
+  renderChinesePhraseGroup('payPhrases-pass', [
+    { zh: '唔該，我想購買一張「港鐵遊客全日通」（成人 65 港幣／小童 30 港幣）。', th: 'ขอซื้อตั๋ววัน MTR Tourist Day Pass (ผู้ใหญ่ 65 / เด็ก 30 HKD)' },
+    { zh: '請問哪一個閘機可以使用信用卡或 Travel Card 拍卡入閘（藍色閘機）？', th: 'เกตสีฟ้าช่องไหนที่แตะบัตรเครดิต/Travel Card เข้าได้?' }
+  ]);
+  renderChinesePhraseGroup('payPhrases-mob', [
+    { zh: '請問收唔收八達通？我想用手機 Apple Pay 拍卡付款，謝謝。', th: 'รับ Octopus ไหม? ขอแตะจ่ายผ่านมือถือ / Apple Pay' },
+    { zh: '我想用 Visa／Mastercard 感應拍卡付款，請以港幣（HKD）結算，不要換成泰銖，謝謝。', th: 'จ่ายบัตรแตะ และขอคิดยอดเป็นสกุลเงิน HKD เท่านั้น (ไม่แปลงเป็นบาท)' }
+  ]);
+  renderChinesePhraseGroup('payPhrases-alt', [
+    { zh: '請問可以使用 Alipay+ 掃碼付款嗎？（我使用泰國 TrueMoney App）', th: 'สแกนจ่ายผ่าน Alipay+ (TrueMoney) ได้ไหมครับ?' },
+    { zh: '請問有「轉數快 FPS」二維碼嗎？我想用泰國銀行 App 掃碼付款。', th: 'มี QR ของระบบ FPS ไหม? ขอสแกนผ่านแอปธนาคารไทย' },
+    { zh: '請問只收現金，還是可以刷卡？請給我收據及多一點零錢，謝謝。', th: 'รับเฉพาะเงินสดหรือรูดบัตรได้? ขอใบเสร็จและทอนแบงก์ย่อยด้วย' }
+  ]);
+
+  // 3. Food & Shopping Phrase Cards
+  renderChinesePhraseGroup('foodPhrases-eat', [
+    { zh: '請問有沒有英文菜單或有圖片的菜單？我們有 5 位。', th: 'มีเมนูภาษาอังกฤษหรือเมนูมีรูปไหม? (มากัน 5 คน)' },
+    { zh: '唔該，不要辣，不要香菜。', th: 'รบกวนไม่ใส่พริก (ไม่เผ็ด) และไม่ใส่ผักชีครับ/ค่ะ' },
+    { zh: '唔該，請給我們五杯熱開水及紙巾。', th: 'ขอน้ำร้อน 5 แก้ว และกระดาษทิชชู่ด้วยครับ/ค่ะ' },
+    { zh: '唔該，埋單（結帳）。可以刷卡或拍八達通嗎？', th: 'เช็กบิลด้วยครับ จ่ายด้วยบัตร หรือ Octopus ได้ไหม?' }
+  ]);
+  renderChinesePhraseGroup('foodPhrases-shop', [
+    { zh: '請問這件多少錢？有沒有其他尺寸／顏色？', th: 'ชิ้นนี้ราคาเท่าไหร่? มีไซส์หรือสีอื่นอีกไหมครับ?' },
+    { zh: '唔該，請給我一個全新的。', th: 'รบกวนขอชิ้นใหม่ (ที่ยังไม่แกะ) ให้หน่อยครับ/ค่ะ' },
+    { zh: '請問有沒有袋子？可以幫忙包好（防撞）嗎？我要帶上飛機。', th: 'ขอถุงด้วยครับ ช่วยห่อกันกระแทกให้หน่อยจะพกขึ้นเครื่อง' }
+  ]);
+}
+initAllChinesePhrasesAndCountdown();
+
 var airinActiveStep = { car: null, mtr: null };
 
 function selectAirInStep(idx, mode) {
@@ -9430,6 +9456,7 @@ async function loadAndRenderExpenses() {
     const isAllDays = (currentDiaryDateFilter === 'all' || !dateGroups[currentDiaryDateFilter]);
     const scopedItems = isAllDays ? list : dateGroups[currentDiaryDateFilter].items;
     const scopedTotalHkd = isAllDays ? grandTotalHkd : dateGroups[currentDiaryDateFilter].totalHkd;
+    const scopedTotalThb = isAllDays ? grandTotalThb : dateGroups[currentDiaryDateFilter].totalThb;
 
     if (isAllDays) {
       if (titleEl) titleEl.innerText = '💰 ยอดรวมรายจ่ายทั้งหมด (ทุกวัน)';
@@ -9441,6 +9468,7 @@ async function loadAndRenderExpenses() {
       if (totalHkdEl) totalHkdEl.innerText = g.totalHkd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (totalThbEl) totalThbEl.innerText = '≈ ' + g.totalThb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' บาท';
     }
+    updateExpenseBudgetProgress(grandTotalThb);
 
     // Render Category Breakdown Card (Food, Transport, Shopping, Tickets, Hotel, Others)
     if (catBox) {
@@ -9562,6 +9590,69 @@ async function viewFullPhoto(id) {
 function closeFullPhoto() {
   const overlay = document.getElementById('fullPhotoOverlay');
   if (overlay) overlay.classList.remove('active');
+}
+
+function setPersonalBudget() {
+  const cur = parseFloat(localStorage.getItem('hk_personal_budget_thb') || '0') || 0;
+  const val = prompt('ตั้งงบประมาณส่วนตัวทั้งทริป (หน่วย: บาท — ใส่ 0 เพื่อซ่อนแถบงบ):', cur > 0 ? String(cur) : '30000');
+  if (val === null) return;
+  const num = Math.max(0, parseFloat(val.replace(/,/g, '')) || 0);
+  localStorage.setItem('hk_personal_budget_thb', String(num));
+  loadAndRenderExpenses();
+}
+
+function updateExpenseBudgetProgress(totalThb) {
+  const wrap = document.getElementById('expenseBudgetProgressWrap');
+  if (!wrap) return;
+  const budget = parseFloat(localStorage.getItem('hk_personal_budget_thb') || '0') || 0;
+  if (budget <= 0) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  const pct = Math.round((totalThb / budget) * 100);
+  const remain = budget - totalThb;
+  const lbl = document.getElementById('expenseBudgetLabel');
+  const pEl = document.getElementById('expenseBudgetPct');
+  const bar = document.getElementById('expenseBudgetBarFill');
+  if (lbl) lbl.innerText = remain >= 0 ? `🎯 เหลืองบ ${Math.round(remain).toLocaleString('th-TH')} ฿ (จาก ${Math.round(budget).toLocaleString('th-TH')} ฿)` : `⚠️ เกินงบ ${Math.round(-remain).toLocaleString('th-TH')} ฿`;
+  if (pEl) pEl.innerText = `${pct}%`;
+  if (bar) {
+    bar.style.width = `${Math.min(100, pct)}%`;
+    bar.style.background = pct > 100 ? '#fca5a5' : (pct > 80 ? '#fbbf24' : '#fde047');
+  }
+}
+
+async function copyExpenseSummary() {
+  const btn = document.getElementById('copyExpenseBtn');
+  try {
+    const list = await dbGetExpenses();
+    if (!list.length) { alert('ยังไม่มีรายการรายจ่ายให้คัดลอกครับ'); return; }
+    const catTotals = {};
+    EXPENSE_CATEGORY_META.forEach(m => { catTotals[m.key] = 0; });
+    let totHkd = 0, totThb = 0;
+    list.forEach(it => {
+      totHkd += (it.amountHkd || 0);
+      totThb += (it.amountThb || 0);
+      const k = it.category || '📦 อื่นๆ';
+      catTotals[k] = (catTotals[k] || 0) + (it.amountHkd || 0);
+    });
+    const lines = [
+      `🧾 สรุปรายจ่ายทริปฮ่องกง (${list.length} รายการ)`,
+      `💰 รวมทั้งหมด: ${totHkd.toLocaleString('en-US', { minimumFractionDigits: 2 })} HKD (≈ ${Math.round(totThb).toLocaleString('th-TH')} บาท)`,
+      '📊 แยกตามหมวดหมู่:'
+    ];
+    Object.entries(catTotals).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {
+      lines.push(`• ${k}: ${v.toLocaleString('en-US', { minimumFractionDigits: 2 })} HKD`);
+    });
+    const summaryText = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(summaryText);
+    } else {
+      const ta = document.createElement('textarea'); ta.value = summaryText;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    }
+    if (btn) { const orig = btn.innerText; btn.innerText = '✅ คัดลอกแล้ว!'; setTimeout(() => { btn.innerText = orig; }, 1800); }
+  } catch (e) {
+    alert('ไม่สามารถคัดลอกข้อความอัตโนมัติได้');
+  }
 }
 
 async function deleteExpenseItem(id) {
@@ -10506,9 +10597,14 @@ function toggleCloudLeaderboard() {
     body.innerHTML = '⏳ กำลังโหลด...';
     arcadeDb.ref('arcade/leaderboard').once('value').then(snap => {
       const data = snap.val() || {};
+      const totalPts = {};
       let html = '';
       ARCADE_GAMES_CATALOG.forEach(g => {
-        const entries = Object.values(data[g.id] || {}).sort((a, b) => (b.high || 0) - (a.high || 0)).slice(0, 3);
+        const allG = Object.values(data[g.id] || {});
+        allG.forEach(e => {
+          if (e && e.name) totalPts[e.name] = (totalPts[e.name] || 0) + (e.high || 0);
+        });
+        const entries = allG.sort((a, b) => (b.high || 0) - (a.high || 0)).slice(0, 3);
         if (entries.length > 0) {
           html += `<div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid #334155;">
             <div style="font-weight:800; color:#fef08a; margin-bottom:3px;">${g.icon} ${g.name}</div>
@@ -10516,7 +10612,14 @@ function toggleCloudLeaderboard() {
           </div>`;
         }
       });
-      body.innerHTML = html || '<div style="text-align:center; padding:8px; color:#94a3b8;">ยังไม่มีสถิติออนไลน์ ลองเล่นสักเกมส์ได้เลย!</div>';
+      const grandStandings = Object.entries(totalPts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const grandHtml = grandStandings.length > 0
+        ? `<div style="background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.45); border-radius:10px; padding:8px 10px; margin-bottom:10px;">
+             <div style="font-weight:900; color:#fef08a; margin-bottom:4px;">👑 คะแนนรวมทุกเกมส์ (แชมป์ทริป):</div>
+             ${grandStandings.map(([nm, pt], i) => `<div style="display:flex; justify-content:space-between; font-weight:800;"><span>${i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : '•'))} ${nm}</span><span style="color:#fde047;">${pt.toLocaleString('en-US')} pts</span></div>`).join('')}
+           </div>`
+        : '';
+      body.innerHTML = (grandHtml + html) || '<div style="text-align:center; padding:8px; color:#94a3b8;">ยังไม่มีสถิติออนไลน์ ลองเล่นสักเกมส์ได้เลย!</div>';
     }).catch(() => {
       body.innerHTML = '<div style="color:#f87171;">ไม่สามารถโหลดข้อมูลได้ในขณะนี้</div>';
     });
