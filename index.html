@@ -3197,16 +3197,24 @@
           </div>
         </div>
 
+        <!-- Category Breakdown Summary Card -->
+        <div id="expenseCategoryBreakdown" style="display:none; background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:12px 14px; margin-bottom:12px; box-shadow:0 2px 8px rgba(15,23,42,0.04);"></div>
+
         <!-- Date Filter Pills Row -->
         <div id="expenseDateChipsRow" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; -webkit-overflow-scrolling:touch; scrollbar-width:none;">
           <!-- Rendered dynamically by loadAndRenderExpenses() -->
         </div>
 
         <!-- Add Button & Hidden File Input -->
-        <input type="file" id="receiptFileInput" accept="image/*" capture="environment" style="display:none;" onchange="handleReceiptFile(event)">
-        <button class="add-expense-btn" onclick="triggerReceiptUpload()">
-          <span>📸</span> <span>ถ่ายรูปใบเสร็จ / บันทึกรายจ่าย</span>
-        </button>
+        <input type="file" id="receiptFileInput" accept="image/*" style="display:none;" onchange="handleReceiptFile(event)">
+        <div style="display:grid; grid-template-columns:1.35fr 1fr; gap:8px; margin-bottom:12px;">
+          <button class="add-expense-btn" style="margin-bottom:0;" onclick="triggerReceiptUpload()">
+            <span>📸</span> <span>ถ่าย/เลือกรูปบิล</span>
+          </button>
+          <button class="add-expense-btn" style="margin-bottom:0; background:linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); box-shadow:0 4px 12px rgba(37, 99, 235, 0.22);" onclick="openManualExpenseReview()">
+            <span>✍️</span> <span>จดไม่ใส่รูป</span>
+          </button>
+        </div>
 
         <!-- List of Expenses (Grouped by Date) -->
         <div id="expenseListContainer">
@@ -4756,13 +4764,13 @@
     <!-- Category Selector -->
     <div style="margin-bottom:10px;">
       <label style="font-size:11px; font-weight:800; color:#475569; display:block; margin-bottom:4px;">หมวดหมู่:</label>
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
-        <button type="button" class="weather-chip active" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🍜 อาหาร', this)">🍜 อาหาร</button>
-        <button type="button" class="weather-chip" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🚕 เดินทาง', this)">🚕 เดินทาง</button>
-        <button type="button" class="weather-chip" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🛍️ ช้อปปิ้ง', this)">🛍️ ช้อปปิ้ง</button>
-        <button type="button" class="weather-chip" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🎫 ตั๋ว/เข้าชม', this)">🎫 ตั๋ว/เข้าชม</button>
-        <button type="button" class="weather-chip" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🏨 ที่พัก', this)">🏨 ที่พัก</button>
-        <button type="button" class="weather-chip" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('📦 อื่นๆ', this)">📦 อื่นๆ</button>
+      <div id="expenseCategoryChips" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
+        <button type="button" class="weather-chip active" data-cat="🍜 อาหาร" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🍜 อาหาร', this)">🍜 อาหาร</button>
+        <button type="button" class="weather-chip" data-cat="🚕 เดินทาง" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🚕 เดินทาง', this)">🚕 เดินทาง</button>
+        <button type="button" class="weather-chip" data-cat="🛍️ ช้อปปิ้ง" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🛍️ ช้อปปิ้ง', this)">🛍️ ช้อปปิ้ง</button>
+        <button type="button" class="weather-chip" data-cat="🎫 ตั๋ว/เข้าชม" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🎫 ตั๋ว/เข้าชม', this)">🎫 ตั๋ว/เข้าชม</button>
+        <button type="button" class="weather-chip" data-cat="🏨 ที่พัก" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('🏨 ที่พัก', this)">🏨 ที่พัก</button>
+        <button type="button" class="weather-chip" data-cat="📦 อื่นๆ" style="padding:6px; font-size:11px; justify-content:center;" onclick="setExpenseCat('📦 อื่นๆ', this)">📦 อื่นๆ</button>
       </div>
     </div>
 
@@ -4787,7 +4795,7 @@
     </div>
 
     <!-- Save Button -->
-    <button class="add-expense-btn" style="margin-bottom:0;" onclick="saveCurrentExpense()">
+    <button id="saveExpenseBtn" class="add-expense-btn" style="margin-bottom:0;" onclick="saveCurrentExpense()">
       <span>💾</span> <span>บันทึกรายการ</span>
     </button>
   </div>
@@ -7872,17 +7880,6 @@ function showSubInfo(type) {
         • <b>รวมทั้งหมด 5 ท่าน:</b> <b>~137 - 152 HKD</b> (~585 - 650 บาท)
       </p>`,
     lymFareCar: `
-      <h3 style="margin-top:0; color:#ea580c;">🧾 ค่า UberXL / แท็กซี่ (Disneyland ➔ Lei Yue Mun)</h3>
-      <p style="font-size:13px; color:#475569; text-align:left; line-height:1.6;">
-        • <b>ค่าโดยสาร UberXL (รถใหญ่ 6 ที่นั่ง):</b> ~280 - 330 HKD<br>
-        • <b>เฉลี่ยตกคนละ (หาร 5 ท่าน):</b> <b>~56 - 66 HKD</b> (~240 - 280 บาท/คน)<br>
-        <small style="color:#16a34a;">*นั่งสบายรวดเดียว ไม่ต้องเปลี่ยนรถไฟ 3 สายหลังเดินเที่ยวสวนสนุกมาทั้งวัน</small>
-      </p>`,
-    lymChineseSign: `
-      <div style="padding:4px 0;">
-        <div style="display:inline-block; background:#fef3c7; color:#92400e; font-weight:700; font-size:12px; padding:3px 10px; border-radius:20px; margin-bottom:8px;">
-          👨‍👩‍👧‍👦 5 ท่าน (5位乘客)
-        </div>
         <div style="background:#fff7ed; border:1.5px solid #fdba74; border-radius:12px; padding:10px; margin-bottom:10px;">
           <div style="font-size:11px; color:#c2410c; font-weight:700;">ขาไปร้านอาหารทะเล:</div>
           <div style="font-size:28px; font-weight:800; color:#0f172a; margin:4px 0;">鯉魚門海鮮街</div>
@@ -9069,9 +9066,29 @@ function switchCurrencySubTab(tab) {
   }
 }
 
-// IndexedDB Helper
+// Expense Diary Globals & Safe IndexedDB + localStorage Fallback
+let currentExpenseCategory = '🍜 อาหาร';
+let currentReceiptDataUrl = '';
+const EXPENSE_FALLBACK_KEY = 'hk_expenses_fallback_v1';
+const EXPENSE_CATEGORY_META = [
+  { key: '🍜 อาหาร', label: 'อาหาร', color: '#ea580c', bg: '#fff7ed' },
+  { key: '🚕 เดินทาง', label: 'เดินทาง', color: '#0284c7', bg: '#f0f9ff' },
+  { key: '🛍️ ช้อปปิ้ง', label: 'ช้อปปิ้ง', color: '#db2777', bg: '#fdf2f8' },
+  { key: '🎫 ตั๋ว/เข้าชม', label: 'ตั๋ว/เข้าชม', color: '#7c3aed', bg: '#f5f3ff' },
+  { key: '🏨 ที่พัก', label: 'ที่พัก', color: '#059669', bg: '#ecfdf5' },
+  { key: '📦 อื่นๆ', label: 'อื่นๆ', color: '#475569', bg: '#f8fafc' }
+];
+
+function getFallbackExpenses() {
+  try { return JSON.parse(localStorage.getItem(EXPENSE_FALLBACK_KEY) || '[]'); } catch (e) { return []; }
+}
+function saveFallbackExpenses(arr) {
+  try { localStorage.setItem(EXPENSE_FALLBACK_KEY, JSON.stringify(arr)); } catch (e) {}
+}
+
 function openExpenseDB() {
   return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
     const request = indexedDB.open('hk_expenses_db', 1);
     request.onupgradeneeded = (e) => {
       const db = e.target.result;
@@ -9085,36 +9102,51 @@ function openExpenseDB() {
 }
 
 async function dbAddExpense(item) {
-  const db = await openExpenseDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('expenses', 'readwrite');
-    const store = tx.objectStore('expenses');
-    store.put(item);
-    tx.oncomplete = () => resolve();
-    tx.onerror = (e) => reject(e);
-  });
+  try {
+    const db = await openExpenseDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('expenses', 'readwrite');
+      tx.objectStore('expenses').put(item);
+      tx.oncomplete = () => resolve();
+      tx.onerror = (e) => reject(e);
+    });
+  } catch (e) {
+    const list = getFallbackExpenses().filter(x => x.id !== item.id);
+    list.push(item);
+    saveFallbackExpenses(list);
+  }
 }
 
 async function dbGetExpenses() {
-  const db = await openExpenseDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('expenses', 'readonly');
-    const store = tx.objectStore('expenses');
-    const req = store.getAll();
-    req.onsuccess = () => resolve(req.result || []);
-    req.onerror = (e) => reject(e);
-  });
+  try {
+    const db = await openExpenseDB();
+    const idbList = await new Promise((resolve, reject) => {
+      const tx = db.transaction('expenses', 'readonly');
+      const req = tx.objectStore('expenses').getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = (e) => reject(e);
+    });
+    const fbList = getFallbackExpenses();
+    if (fbList.length === 0) return idbList;
+    const seen = new Set(idbList.map(x => x.id));
+    return idbList.concat(fbList.filter(x => !seen.has(x.id)));
+  } catch (e) {
+    return getFallbackExpenses();
+  }
 }
 
 async function dbDeleteExpense(id) {
-  const db = await openExpenseDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('expenses', 'readwrite');
-    const store = tx.objectStore('expenses');
-    store.delete(id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = (e) => reject(e);
-  });
+  const fbList = getFallbackExpenses().filter(x => x.id !== id);
+  saveFallbackExpenses(fbList);
+  try {
+    const db = await openExpenseDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('expenses', 'readwrite');
+      tx.objectStore('expenses').delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = (e) => reject(e);
+    });
+  } catch (e) {}
 }
 
 function triggerReceiptUpload() {
@@ -9125,55 +9157,84 @@ function triggerReceiptUpload() {
   }
 }
 
+function openExpenseReviewModal(photoDataUrl) {
+  currentReceiptDataUrl = photoDataUrl || '';
+  currentExpenseCategory = '🍜 อาหาร';
+
+  const catWrap = document.getElementById('expenseCategoryChips');
+  if (catWrap) {
+    catWrap.querySelectorAll('button').forEach((b, idx) => {
+      b.classList.toggle('active', idx === 0);
+    });
+  }
+
+  const previewWrap = document.getElementById('receiptPreviewWrap');
+  const previewImg = document.getElementById('receiptPreviewImg');
+  if (previewWrap && previewImg) {
+    if (currentReceiptDataUrl) {
+      previewImg.src = currentReceiptDataUrl;
+      previewWrap.style.display = 'block';
+    } else {
+      previewImg.src = '';
+      previewWrap.style.display = 'none';
+    }
+  }
+
+  const timeDisplay = document.getElementById('expenseTimeDisplay');
+  const now = new Date();
+  const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' • ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+  if (timeDisplay) timeDisplay.innerText = '🕒 วันเวลา: ' + timeStr;
+
+  const amountInput = document.getElementById('expenseAmountInput');
+  if (amountInput) amountInput.value = '';
+  updateExpenseThbPreview();
+
+  const noteInput = document.getElementById('expenseNoteInput');
+  if (noteInput) noteInput.value = '';
+
+  const overlay = document.getElementById('expenseReviewOverlay');
+  if (overlay) overlay.classList.add('active');
+}
+
+function openManualExpenseReview() {
+  openExpenseReviewModal('');
+}
+
 function handleReceiptFile(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
 
   const reader = new FileReader();
+  reader.onerror = () => openExpenseReviewModal('');
   reader.onload = function(e) {
+    const rawDataUrl = e.target.result;
     const img = new Image();
+    img.onerror = () => openExpenseReviewModal(rawDataUrl || '');
     img.onload = function() {
-      // Compress image via canvas
-      const maxDim = 900;
-      let width = img.width;
-      let height = img.height;
-      if (width > maxDim || height > maxDim) {
-        if (width > height) {
-          height = Math.round((height * maxDim) / width);
-          width = maxDim;
-        } else {
-          width = Math.round((width * maxDim) / height);
-          height = maxDim;
+      try {
+        const maxDim = 900;
+        let width = img.width;
+        let height = img.height;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
         }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        openExpenseReviewModal(canvas.toDataURL('image/jpeg', 0.75));
+      } catch (err) {
+        openExpenseReviewModal(rawDataUrl || '');
       }
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, width, height);
-
-      currentReceiptDataUrl = canvas.toDataURL('image/jpeg', 0.75);
-
-      // Open review modal
-      const previewImg = document.getElementById('receiptPreviewImg');
-      if (previewImg) previewImg.src = currentReceiptDataUrl;
-
-      const timeDisplay = document.getElementById('expenseTimeDisplay');
-      const now = new Date();
-      const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' • ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
-      if (timeDisplay) timeDisplay.innerText = '🕒 วันเวลา: ' + timeStr;
-
-      const amountInput = document.getElementById('expenseAmountInput');
-      if (amountInput) amountInput.value = '';
-      updateExpenseThbPreview();
-
-      const noteInput = document.getElementById('expenseNoteInput');
-      if (noteInput) noteInput.value = '';
-
-      const overlay = document.getElementById('expenseReviewOverlay');
-      if (overlay) overlay.classList.add('active');
     };
-    img.src = e.target.result;
+    img.src = rawDataUrl;
   };
   reader.readAsDataURL(file);
 }
@@ -9201,32 +9262,49 @@ function closeExpenseReview() {
 }
 
 async function saveCurrentExpense() {
-  const amountInput = document.getElementById('expenseAmountInput');
-  const noteInput = document.getElementById('expenseNoteInput');
-  const rateInput = document.getElementById('calcExchangeRate');
-  const rate = rateInput ? parseFloat(rateInput.value) || 4.33 : 4.33;
+  const saveBtn = document.getElementById('saveExpenseBtn');
+  try {
+    const amountInput = document.getElementById('expenseAmountInput');
+    const noteInput = document.getElementById('expenseNoteInput');
+    const rateInput = document.getElementById('calcExchangeRate');
+    const rate = rateInput ? parseFloat(rateInput.value) || 4.33 : 4.33;
 
-  const hkd = amountInput ? parseFloat(amountInput.value) || 0 : 0;
-  const thb = parseFloat((hkd * rate).toFixed(2));
-  const note = (noteInput && noteInput.value.trim()) ? noteInput.value.trim() : currentExpenseCategory;
+    const rawVal = amountInput ? String(amountInput.value).replace(',', '.').trim() : '';
+    const hkd = parseFloat(rawVal) || 0;
+    if (hkd <= 0) {
+      alert('กรุณากรอกยอดเงิน (HKD) มากกว่า 0 ก่อนบันทึกครับ');
+      if (amountInput) amountInput.focus();
+      return;
+    }
 
-  const now = new Date();
-  const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' • ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+    if (saveBtn) saveBtn.disabled = true;
+    const thb = parseFloat((hkd * rate).toFixed(2));
+    const cat = currentExpenseCategory || '🍜 อาหาร';
+    const note = (noteInput && noteInput.value.trim()) ? noteInput.value.trim() : cat;
 
-  const item = {
-    id: 'exp_' + Date.now(),
-    photo: currentReceiptDataUrl,
-    category: currentExpenseCategory,
-    note: note,
-    amountHkd: hkd,
-    amountThb: thb,
-    dateStr: timeStr,
-    timestamp: Date.now()
-  };
+    const now = new Date();
+    const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' • ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
 
-  await dbAddExpense(item);
-  closeExpenseReview();
-  loadAndRenderExpenses();
+    const item = {
+      id: 'exp_' + Date.now(),
+      photo: currentReceiptDataUrl || '',
+      category: cat,
+      note: note,
+      amountHkd: hkd,
+      amountThb: thb,
+      dateStr: timeStr,
+      timestamp: Date.now()
+    };
+
+    await dbAddExpense(item);
+    closeExpenseReview();
+    await loadAndRenderExpenses();
+  } catch (err) {
+    console.error('Save expense error:', err);
+    alert('เกิดข้อผิดพลาดในการบันทึกรายการ กรุณาลองใหม่อีกครั้ง');
+  } finally {
+    if (saveBtn) saveBtn.disabled = false;
+  }
 }
 
 
@@ -9236,14 +9314,16 @@ let currentDiaryDateFilter = 'all';
 let openedDateGroups = {};
 
 async function dbClearExpenses() {
-  const db = await openExpenseDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('expenses', 'readwrite');
-    const store = tx.objectStore('expenses');
-    store.clear();
-    tx.oncomplete = () => resolve();
-    tx.onerror = (e) => reject(e);
-  });
+  saveFallbackExpenses([]);
+  try {
+    const db = await openExpenseDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction('expenses', 'readwrite');
+      tx.objectStore('expenses').clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = (e) => reject(e);
+    });
+  } catch (e) {}
 }
 
 async function resetAllExpenses() {
@@ -9272,6 +9352,7 @@ function toggleDateGroup(dateKey) {
 async function loadAndRenderExpenses() {
   const container = document.getElementById('expenseListContainer');
   const chipsRow = document.getElementById('expenseDateChipsRow');
+  const catBox = document.getElementById('expenseCategoryBreakdown');
   const totalHkdEl = document.getElementById('expenseTotalHkd');
   const totalThbEl = document.getElementById('expenseTotalThb');
   const badgeEl = document.getElementById('expenseCountBadge');
@@ -9296,12 +9377,13 @@ async function loadAndRenderExpenses() {
       if (totalHkdEl) totalHkdEl.innerText = '0.00';
       if (totalThbEl) totalThbEl.innerText = '≈ 0.00 บาท';
       if (titleEl) titleEl.innerText = '💰 ยอดรวมรายจ่ายทั้งหมด (ทุกวัน)';
+      if (catBox) { catBox.style.display = 'none'; catBox.innerHTML = ''; }
       if (chipsRow) chipsRow.innerHTML = '';
       container.innerHTML = `
         <div style="background:#ffffff; border:1.5px dashed #cbd5e1; border-radius:14px; padding:24px 16px; text-align:center; color:#64748b; margin-top:10px;">
           <div style="font-size:36px; margin-bottom:8px;">🧾</div>
           <div style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:4px;">ยังไม่มีรายการรายจ่าย</div>
-          <div style="font-size:12px; line-height:1.5;">แตะปุ่ม "ถ่ายรูปใบเสร็จ" ด้านบนเพื่อบันทึกบิล ค่าอาหาร ค่าแท็กซี่ หรือสลิปช้อปปิ้งได้เลย!</div>
+          <div style="font-size:12px; line-height:1.5;">แตะปุ่ม "ถ่าย/เลือกรูปบิล" หรือ "จดไม่ใส่รูป" ด้านบนเพื่อบันทึกค่าอาหาร ค่าแท็กซี่ ที่พัก หรือช้อปปิ้งได้เลย!</div>
         </div>
       `;
       return;
@@ -9338,8 +9420,12 @@ async function loadAndRenderExpenses() {
       }
     }
 
-    // Update Green Summary Card (Grand vs Daily)
-    if (currentDiaryDateFilter === 'all' || !dateGroups[currentDiaryDateFilter]) {
+    // Update Green Summary Card (Grand vs Daily) & pick scoped items for Category Breakdown
+    const isAllDays = (currentDiaryDateFilter === 'all' || !dateGroups[currentDiaryDateFilter]);
+    const scopedItems = isAllDays ? list : dateGroups[currentDiaryDateFilter].items;
+    const scopedTotalHkd = isAllDays ? grandTotalHkd : dateGroups[currentDiaryDateFilter].totalHkd;
+
+    if (isAllDays) {
       if (titleEl) titleEl.innerText = '💰 ยอดรวมรายจ่ายทั้งหมด (ทุกวัน)';
       if (totalHkdEl) totalHkdEl.innerText = grandTotalHkd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (totalThbEl) totalThbEl.innerText = '≈ ' + grandTotalThb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' บาท';
@@ -9348,6 +9434,50 @@ async function loadAndRenderExpenses() {
       if (titleEl) titleEl.innerText = '📅 ยอดรวมวันที่ ' + g.key;
       if (totalHkdEl) totalHkdEl.innerText = g.totalHkd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (totalThbEl) totalThbEl.innerText = '≈ ' + g.totalThb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' บาท';
+    }
+
+    // Render Category Breakdown Card (Food, Transport, Shopping, Tickets, Hotel, Others)
+    if (catBox) {
+      const catTotals = {};
+      EXPENSE_CATEGORY_META.forEach(m => {
+        catTotals[m.key] = { ...m, hkd: 0, thb: 0, count: 0 };
+      });
+      scopedItems.forEach(it => {
+        const k = it.category || '📦 อื่นๆ';
+        if (!catTotals[k]) {
+          catTotals[k] = { key: k, label: k, color: '#475569', bg: '#f8fafc', hkd: 0, thb: 0, count: 0 };
+        }
+        catTotals[k].hkd += (it.amountHkd || 0);
+        catTotals[k].thb += (it.amountThb || 0);
+        catTotals[k].count += 1;
+      });
+      const orderedCats = Object.values(catTotals).sort((a, b) => b.hkd - a.hkd);
+      catBox.style.display = 'block';
+      catBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div style="font-size:12.5px; font-weight:800; color:#0f172a;">📊 สรุปแยกตามหมวดหมู่</div>
+          <div style="font-size:10.5px; font-weight:700; color:#64748b;">${isAllDays ? 'รวมทุกวัน' : currentDiaryDateFilter}</div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+          ${orderedCats.map(c => {
+            const pct = scopedTotalHkd > 0 ? Math.round((c.hkd / scopedTotalHkd) * 100) : 0;
+            const dim = c.count === 0 ? 'opacity:0.48;' : '';
+            return `
+              <div style="background:${c.bg}; border:1px solid #e2e8f0; border-radius:11px; padding:8px 9px; ${dim}">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:800; color:${c.color}; margin-bottom:3px;">
+                  <span>${c.key}</span>
+                  <span>${c.count > 0 ? pct + '%' : '-'}</span>
+                </div>
+                <div style="font-size:13px; font-weight:900; color:#0f172a;">${c.hkd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} HKD</div>
+                <div style="font-size:10px; color:#64748b; margin-bottom:4px;">≈ ${c.thb.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 0 })} ฿ (${c.count} รายการ)</div>
+                <div style="height:4px; background:rgba(148,163,184,0.22); border-radius:4px; overflow:hidden;">
+                  <div style="width:${pct}%; height:100%; background:${c.color}; border-radius:4px;"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
     }
 
     // Render Filter Chips Row
@@ -9384,8 +9514,11 @@ async function loadAndRenderExpenses() {
           <div class="expense-date-group-body" style="display:${isOpen ? 'block' : 'none'};">
             ${g.items.map(item => `
               <div class="expense-card-item">
-                <img src="${item.photo || 'thumb_bg.png'}" class="expense-thumb" onclick="viewFullPhoto('${item.id}')" title="แตะเพื่อดูรูปเต็ม">
-                <div class="expense-details-col" onclick="viewFullPhoto('${item.id}')" style="cursor:pointer;">
+                ${item.photo
+                  ? `<img src="${item.photo}" class="expense-thumb" onclick="viewFullPhoto('${item.id}')" title="แตะเพื่อดูรูปเต็ม">`
+                  : `<div class="expense-thumb" style="display:flex; align-items:center; justify-content:center; font-size:22px; background:#f1f5f9;">🧾</div>`
+                }
+                <div class="expense-details-col" ${item.photo ? `onclick="viewFullPhoto('${item.id}')" style="cursor:pointer;"` : ''}>
                   <div class="expense-title-text">${item.category} • ${item.note}</div>
                   <div class="expense-meta-text">🕒 ${item.dateStr}</div>
                 </div>
