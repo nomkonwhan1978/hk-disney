@@ -3205,16 +3205,20 @@
           <!-- Rendered dynamically by loadAndRenderExpenses() -->
         </div>
 
-        <!-- Add Button & Hidden File Input -->
+        <!-- Add Buttons & Hidden File Inputs (Camera + Gallery + Manual) -->
+        <input type="file" id="receiptCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleReceiptFile(event)">
         <input type="file" id="receiptFileInput" accept="image/*" style="display:none;" onchange="handleReceiptFile(event)">
-        <div style="display:grid; grid-template-columns:1.35fr 1fr; gap:8px; margin-bottom:12px;">
-          <button class="add-expense-btn" style="margin-bottom:0;" onclick="triggerReceiptUpload()">
-            <span>📸</span> <span>ถ่าย/เลือกรูปบิล</span>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <button class="add-expense-btn" style="margin-bottom:0;" onclick="triggerReceiptCamera()">
+            <span>📸</span> <span>ถ่ายรูปบิล</span>
           </button>
-          <button class="add-expense-btn" style="margin-bottom:0; background:linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); box-shadow:0 4px 12px rgba(37, 99, 235, 0.22);" onclick="openManualExpenseReview()">
-            <span>✍️</span> <span>จดไม่ใส่รูป</span>
+          <button class="add-expense-btn" style="margin-bottom:0; background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow:0 4px 12px rgba(2, 132, 199, 0.22);" onclick="triggerReceiptGallery()">
+            <span>🖼️</span> <span>เลือกจากคลังภาพ</span>
           </button>
         </div>
+        <button class="add-expense-btn" style="margin-bottom:12px; padding:9px; font-size:12.5px; background:#eff6ff; color:#1d4ed8; border:1.5px solid #bfdbfe; box-shadow:none;" onclick="openManualExpenseReview()">
+          <span>✍️</span> <span>จดรายจ่ายด่วน (ไม่ใส่รูปบิล)</span>
+        </button>
 
         <!-- List of Expenses (Grouped by Date) -->
         <div id="expenseListContainer">
@@ -9149,13 +9153,15 @@ async function dbDeleteExpense(id) {
   } catch (e) {}
 }
 
-function triggerReceiptUpload() {
-  const fileInput = document.getElementById('receiptFileInput');
+function triggerReceiptUpload(inputId = 'receiptCameraInput') {
+  const fileInput = document.getElementById(inputId);
   if (fileInput) {
     fileInput.value = '';
     fileInput.click();
   }
 }
+function triggerReceiptCamera() { triggerReceiptUpload('receiptCameraInput'); }
+function triggerReceiptGallery() { triggerReceiptUpload('receiptFileInput'); }
 
 function openExpenseReviewModal(photoDataUrl) {
   currentReceiptDataUrl = photoDataUrl || '';
@@ -9383,7 +9389,7 @@ async function loadAndRenderExpenses() {
         <div style="background:#ffffff; border:1.5px dashed #cbd5e1; border-radius:14px; padding:24px 16px; text-align:center; color:#64748b; margin-top:10px;">
           <div style="font-size:36px; margin-bottom:8px;">🧾</div>
           <div style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:4px;">ยังไม่มีรายการรายจ่าย</div>
-          <div style="font-size:12px; line-height:1.5;">แตะปุ่ม "ถ่าย/เลือกรูปบิล" หรือ "จดไม่ใส่รูป" ด้านบนเพื่อบันทึกค่าอาหาร ค่าแท็กซี่ ที่พัก หรือช้อปปิ้งได้เลย!</div>
+          <div style="font-size:12px; line-height:1.5;">แตะปุ่ม "📸 ถ่ายรูปบิล", "🖼️ เลือกจากคลังภาพ" หรือ "✍️ จดรายจ่ายด่วน" ด้านบนเพื่อบันทึกค่าอาหาร ค่าแท็กซี่ ที่พัก หรือช้อปปิ้งได้เลย!</div>
         </div>
       `;
       return;
